@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "gdpr32",
+  "key": "GDPR32",
+  "name": "GDPR / UK GDPR Article 32",
+  "edition": "Regulation (EU) 2016/679 and the UK GDPR: Article 32, with the breach duties in Articles 33 and 34",
+  "version": "2026.12",
+  "effective": "2018-05-25",
+  "reviewBy": "2027-06-01",
+  "regions": ["UK", "EU"],
+  "verticals": ["any"],
+  "unit": "provisions",
+  "assessor": "the controller, its data protection officer and the supervisory authority",
+  "note": "Article 32 (security of processing) of the EU GDPR and the UK GDPR, plus the personal data breach duties in Articles 33 and 34. The UK and EU texts of these provisions are the same in substance; differences are named on each row.",
+  "lead": "Article 32 is risk-based: it asks for security \"appropriate to the risk\", not a fixed list of controls. Liongard shows the state of some technical measures on the systems that report to it. Whether those measures are appropriate for this client's processing is the controller's judgement, and the organisational measures are recorded as statements.",
+  "scope": "Assesses only the technical measures Liongard can see on the systems that report to it. It does not identify which systems process personal data, the categories of data or data subjects, or the client's role (controller or processor); those are declared by the client. It is not a data protection impact assessment, a legal opinion, or evidence of compliance with any other GDPR article. Article 32(3) (approved codes of conduct and certification as a means of demonstrating compliance) is not a requirement and is not scored. In the UK the Data (Use and Access) Act 2025 amended Article 32(3) and the regulator's name in Articles 33 and 34; the ICO's security guidance is under review as a result.",
+  "groups": {
+    "32": "Article 32 · Security of processing",
+    "33": "Articles 33 and 34 · Personal data breaches"
+  },
+  "strict": [],
+  "report": {
+    "view": "table",
+    "rowNoun": "Provision",
+    "refLabel": "ICO = the UK Information Commissioner’s security outcomes (A.1 to D.2). “see” marks our own cross-reference: the ICO does not map its outcomes to Article 32.",
+    "notOfficial": "Mapped to GDPR and UK GDPR Article 32 terms. Not a data protection impact assessment or a supervisory authority’s assessment.",
+    "disclaimers": [
+      "Does not establish compliance with the GDPR or the UK GDPR.",
+      "Whether these measures are appropriate to the risk is the controller’s judgement, with its data protection officer.",
+      "The ICO security outcomes are UK guidance and are under review after the Data (Use and Access) Act 2025 (checked 1 Dec 2026)."
+    ],
+    "lint": [
+      "GDPR compliant",
+      "GDPR certified",
+      "\\bDPIA\\b",
+      "data protection impact assessment",
+      "enforcement notice",
+      "ICO[- ]approved"
+    ]
+  },
+  "governance": [
+    { "lcc": "LCC-GV-01", "origin": "crosswalk", "refs": ["32(2)"] },
+    { "lcc": "LCC-GV-02", "origin": "crosswalk", "refs": ["32(4)"] },
+    { "lcc": "LCC-GV-03", "origin": "crosswalk", "refs": ["33"] },
+    { "lcc": "LCC-GV-04", "origin": "crosswalk", "refs": ["32(1)(c)"] },
+    { "lcc": "LCC-GV-07", "origin": "crosswalk", "refs": ["32(2)"] },
+    { "lcc": "LCC-GV-08", "origin": "crosswalk", "refs": ["32(1)(d)"] },
+    { "lcc": "LCC-GV-12", "origin": "crosswalk", "refs": ["33", "34"] }
+  ],
+  "sources": [
+    "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "https://www.legislation.gov.uk/eur/2016/679/article/32",
+    "https://www.legislation.gov.uk/eur/2016/679/article/33",
+    "https://www.legislation.gov.uk/eur/2016/679/article/34",
+    "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/"
+  ],
+  "corrections": [
+    {
+      "ref": "M6",
+      "control": "32(1)(b)",
+      "fields": ["caveats", "gap"],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on the row the MFA checks back (LCC-ID-01, LCC-ID-02)."
+    }
+  ]
+}

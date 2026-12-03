@@ -1,0 +1,101 @@
+[
+  {
+    "id": "32(1)(a)",
+    "xref": "see ICO security outcome B.3",
+    "name": "Pseudonymisation and encryption of personal data",
+    "summary": "Appropriate technical and organisational measures include, as appropriate, the pseudonymisation and encryption of personal data.",
+    "rating": "partial",
+    "lccs": ["LCC-EP-07"],
+    "tested": "Disk encryption state (for example BitLocker or FileVault) on the managed endpoints that report it. This covers personal data at rest on laptops and desktops only.",
+    "gap": "Not tested: pseudonymisation; encryption in transit (TLS, VPN, email); encryption of servers, databases, file shares, cloud storage and backups; removable media; key management. Liongard can't tell which devices hold personal data, so an unencrypted device is reported whatever it holds.",
+    "source": "Regulation (EU) 2016/679, Article 32(1)(a); UK GDPR Article 32(1)(a), same wording. https://www.legislation.gov.uk/eur/2016/679/article/32 (UK revised text and EU text as adopted, both checked 30 Nov 2026). EU official text: https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "group": "32"
+  },
+  {
+    "id": "32(1)(b)",
+    "xref": "see ICO security outcomes B.2, B.4, C.1",
+    "name": "Ongoing confidentiality, integrity, availability and resilience of processing systems and services",
+    "summary": "The ability to ensure the ongoing confidentiality, integrity, availability and resilience of the systems and services that process personal data.",
+    "rating": "partial",
+    "lccs": ["LCC-ID-01", "LCC-ID-02", "LCC-ID-07", "LCC-EP-02", "LCC-EP-04", "LCC-EP-05"],
+    "tested": "A selection of the technical measures behind confidentiality and integrity, on the systems that report to Liongard: MFA on people's and admin accounts, leavers' accounts disabled, anti-malware active, supported operating systems, and security updates installed.",
+    "gap": "Article 32 does not list controls; which measures are appropriate depends on the risk of the processing. Not tested: access rights to personal data (least privilege), logging and monitoring, network segmentation, physical security, availability and resilience of servers and cloud services (redundancy, capacity), and the security of processors and their sub-processors. MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read.",
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
+    ],
+    "source": "Regulation (EU) 2016/679, Article 32(1)(b); UK GDPR Article 32(1)(b), same wording. https://www.legislation.gov.uk/eur/2016/679/article/32 (checked 30 Nov 2026). The choice of measures is this pack's mapping, guided by the ICO's \"A guide to data security\": https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/",
+    "group": "32"
+  },
+  {
+    "id": "32(1)(c)",
+    "xref": "see ICO security outcome D.1",
+    "name": "Restore the availability of and access to personal data in a timely manner after an incident",
+    "summary": "The ability to restore the availability and access to personal data in a timely manner in the event of a physical or technical incident.",
+    "rating": "partial",
+    "lccs": ["LCC-BK-01"],
+    "tested": "Backup jobs reported by backup inspectors: failed jobs, and jobs with no recent success.",
+    "gap": "A successful backup job doesn't prove a timely restore. Not tested: restore tests, recovery time and recovery point objectives, whether every system holding personal data is backed up, offline or immutable copies, and SaaS data (for example Microsoft 365) unless a backup inspector reports it. Restore testing is recorded as a statement (governance: restore tested).",
+    "source": "Regulation (EU) 2016/679, Article 32(1)(c); UK GDPR Article 32(1)(c), same wording. https://www.legislation.gov.uk/eur/2016/679/article/32 (checked 30 Nov 2026). The ICO guide covers backups and restore: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/",
+    "group": "32"
+  },
+  {
+    "id": "32(1)(d)",
+    "xref": "see ICO security outcomes B.4, A.2",
+    "name": "Regularly testing, assessing and evaluating the effectiveness of security measures",
+    "summary": "A process for regularly testing, assessing and evaluating the effectiveness of technical and organisational measures for ensuring the security of the processing.",
+    "rating": "attest",
+    "lccs": ["LCC-GV-08"],
+    "tested": "Nothing technical. A repeated Liongard report shows the state of some measures over time, but it is not the client's testing process.",
+    "gap": "A process: who tests, how often (for example vulnerability scans, penetration tests, control reviews), and what is done with the results. Recorded as a statement by the MSP or the client.",
+    "source": "Regulation (EU) 2016/679, Article 32(1)(d); UK GDPR Article 32(1)(d), same wording. https://www.legislation.gov.uk/eur/2016/679/article/32 (checked 30 Nov 2026). The ICO guide names vulnerability scanning and penetration testing as examples: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/",
+    "group": "32"
+  },
+  {
+    "id": "32(2)",
+    "xref": "see ICO security outcome A.2",
+    "name": "Level of security assessed against the risks of the processing",
+    "summary": "In assessing the appropriate level of security, account is taken of the risks of the processing, in particular from accidental or unlawful destruction, loss, alteration, unauthorised disclosure of, or access to, personal data.",
+    "rating": "attest",
+    "lccs": ["LCC-GV-01", "LCC-GV-07"],
+    "tested": "Nothing technical: Liongard can't see what personal data is processed or how risky the processing is.",
+    "gap": "A documented information risk assessment that covers the personal data processed, and a record of what data is held and where. Recorded as statements (governance: risk assessment; data inventoried and classified).",
+    "source": "Regulation (EU) 2016/679, Article 32(2); UK GDPR Article 32(2), same wording. https://www.legislation.gov.uk/eur/2016/679/article/32 (checked 30 Nov 2026)",
+    "group": "32"
+  },
+  {
+    "id": "32(4)",
+    "xref": "see ICO security outcomes B.2, B.5",
+    "name": "People with access to personal data process it only on the controller's instructions",
+    "summary": "The controller and processor take steps to ensure that anyone acting under their authority who has access to personal data processes it only on the controller's instructions, unless the law requires otherwise.",
+    "rating": "attest",
+    "lccs": ["LCC-GV-02"],
+    "tested": "Nothing technical. Account and training data show who has access, not what they are instructed to do.",
+    "gap": "Organisational steps: policies, confidentiality terms, staff instructions and training, and processor contracts. Recorded as a statement (governance: information security policy). Wording differs: the EU text says \"Union or Member State law\", the UK text says \"domestic law\".",
+    "source": "Regulation (EU) 2016/679, Article 32(4) (\"Union or Member State law\"); UK GDPR Article 32(4) (\"domestic law\", substituted 31 Dec 2020 by S.I. 2019/419). https://www.legislation.gov.uk/eur/2016/679/article/32 and https://www.legislation.gov.uk/eur/2016/679/article/32/adopted (checked 30 Nov 2026)",
+    "group": "32"
+  },
+  {
+    "id": "33",
+    "xref": "see ICO security outcomes D.2, D.1",
+    "name": "Personal data breaches notified to the regulator within 72 hours, and every breach documented",
+    "summary": "A controller notifies a personal data breach to the regulator without undue delay and, where feasible, within 72 hours of becoming aware of it, unless the breach is unlikely to result in a risk to people. Every breach is documented: facts, effects and remedial action.",
+    "rating": "attest",
+    "lccs": ["LCC-GV-12", "LCC-GV-03"],
+    "tested": "Nothing technical. Liongard alerts can help an MSP notice an incident, but they are not the client's breach process.",
+    "gap": "A breach response and notification process, an incident response plan, and a breach log (Article 33(5)). Recorded as statements (governance: breach notification process; incident response plan). The EU text notifies the competent supervisory authority; the revised UK text names \"the Commission\" (amended 30 Sep 2026).",
+    "source": "Regulation (EU) 2016/679, Article 33(1) and 33(5); UK GDPR Article 33. https://www.legislation.gov.uk/eur/2016/679/article/33 (UK revised text, amended 30 Sep 2026 by S.I. 2026/386 and S.I. 2026/1015) and https://www.legislation.gov.uk/eur/2016/679/article/33/adopted (EU text as adopted), both checked 30 Nov 2026",
+    "group": "33"
+  },
+  {
+    "id": "34",
+    "xref": "see ICO security outcome D.2",
+    "name": "People told without undue delay when a breach is likely to put them at high risk",
+    "summary": "When a personal data breach is likely to result in a high risk to people's rights and freedoms, the controller tells the people affected without undue delay.",
+    "rating": "attest",
+    "lccs": ["LCC-GV-12"],
+    "tested": "Nothing technical.",
+    "gap": "A process for deciding when a breach is high risk and for telling the people affected. Recorded as a statement (governance: breach notification process).",
+    "source": "Regulation (EU) 2016/679, Article 34(1); UK GDPR Article 34(1), same substance. https://www.legislation.gov.uk/eur/2016/679/article/34 (checked 30 Nov 2026; the UK amendments touch Article 34(4) only)",
+    "group": "33"
+  }
+]
