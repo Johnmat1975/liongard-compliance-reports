@@ -1,0 +1,133 @@
+{
+  "note": "Frozen vendored copy of the Ops Portal compliance engine (D1). Never edit by hand: change the Ops Portal, then run scripts/vendor-sync.js.",
+  "source": "~/Documents/Claude/MSP_Ops_Portal_App/src/main",
+  "opsPortalVersion": "0.7.1",
+  "commit": "d136f6f",
+  "algorithm": "sha256",
+  "files": {
+    "api.js": {
+      "source": "src/main/api.js",
+      "sha256": "86b966169b19f126c77bba88c7a8c4a3274005fc6bba039950b7e43fc277cd8a",
+      "upstreamSha256": "d4c3b0c42400117f7944948c76bfb72f337d88631131af59bfb1831dd9812cc9",
+      "localPatches": [
+        "L16"
+      ]
+    },
+    "catalog.js": {
+      "source": "src/main/catalog.js",
+      "sha256": "f6d446d5ba91b9f71207bda08831abd045ee5b342e702b58ae18bec741a016d7"
+    },
+    "frameworks/ce.json": {
+      "source": "src/main/frameworks/ce.json",
+      "sha256": "c7242d6e82608ba99c43203eff9be14482c3bba40eebc3148e1e799441fdcc0c"
+    },
+    "frameworks/cis-ig1.json": {
+      "source": "src/main/frameworks/cis-ig1.json",
+      "sha256": "2746036250af3b3373461ddaf935857230d13fef4285dc53d0dd8a4755abf08b"
+    },
+    "frameworks/csf.json": {
+      "source": "src/main/frameworks/csf.json",
+      "sha256": "a4e37466d717555327084bf4492cd32d4bfdbed8abf38bd8744c3d16f1a09629"
+    },
+    "frameworks/dora.json": {
+      "source": "src/main/frameworks/dora.json",
+      "sha256": "31a7fa5fe0f67e30f043ecdb864cdce0e811ff77523165b513e186512784b3b0"
+    },
+    "frameworks/e8.json": {
+      "source": "src/main/frameworks/e8.json",
+      "sha256": "7db982fdf1a375fb525c7782cc5abca2b670ba94420a6942677ab0245c476b27"
+    },
+    "frameworks/hipaa.json": {
+      "source": "src/main/frameworks/hipaa.json",
+      "sha256": "8ffd8eec3395b750a75f34d6235d7052c205907353423ad2056b5da03eea645f"
+    },
+    "frameworks/ins.json": {
+      "source": "src/main/frameworks/ins.json",
+      "sha256": "59d55d9576ecd9ddf500d41a4beab7190aabf0ed7d73e8d8a836657c9b80ed78"
+    },
+    "frameworks/iso.json": {
+      "source": "src/main/frameworks/iso.json",
+      "sha256": "5df280db500e71b1e36cb11af6999eff1c087bf35864a1c8f34bc42d6b68d3a8"
+    },
+    "frameworks/nis2.json": {
+      "source": "src/main/frameworks/nis2.json",
+      "sha256": "f5c39950b977a7e98fced1fcb74bb45668649e2da30115f762bcd5b600157218"
+    },
+    "frameworks/pci.json": {
+      "source": "src/main/frameworks/pci.json",
+      "sha256": "5cd9b052e3150f5a945069de0121a79b2435ba4324207ee6fa2d39ccc6e1df1f"
+    },
+    "frameworks/popia.json": {
+      "source": "src/main/frameworks/popia.json",
+      "sha256": "e1b30d98b94e39b2c3dee4c1f0cabcebdeffacde45a71a534876b70b28e954de"
+    },
+    "metric-signals.js": {
+      "source": "src/main/metric-signals.js",
+      "sha256": "e09c3ffaace1fa6ff97f9fd42fb400760bdca026b3f9fc0523af405d7dbdbb49"
+    },
+    "panels/compliance.js": {
+      "source": "src/main/panels/compliance.js",
+      "sha256": "1dcd583ef97f38239b16d2b82df799347fbc97d207d8692fdd794d7df4a0445f"
+    },
+    "panels/coverage.js": {
+      "source": "src/main/panels/coverage.js",
+      "sha256": "6caddf8956d5c743827ef80b72fdc2c29a055a260593c14ec78de4a912366027"
+    },
+    "panels/email.js": {
+      "source": "src/main/panels/email.js",
+      "sha256": "350506bf4af6d37a6aacef857f0a94b6d1f49bf274fa4063941ca9480f9192fa"
+    },
+    "panels/identity.js": {
+      "source": "src/main/panels/identity.js",
+      "sha256": "b48564ffb42ab1e1d24b3c1ceae8bcb9e961ffb02f0a15d9c3fc5ce50bfc251c"
+    },
+    "panels/inspectors.js": {
+      "source": "src/main/panels/inspectors.js",
+      "sha256": "c5cd45ef237a52e9f144f713e93a2f024382c101285021f5a7e7fa784fc2f532"
+    },
+    "panels/licences-people.js": {
+      "source": "src/main/panels/licences-people.js",
+      "sha256": "2395225250bd0cccfc540395292b4aed2ee4636233f0f6d315f829cea8191123"
+    },
+    "panels/licences-queries.js": {
+      "source": "src/main/panels/licences-queries.js",
+      "sha256": "f71d9297177b37351e07daf0139614eeb3f686b6e608f45d8189fb70e01c9ba6"
+    },
+    "panels/licences-rules.js": {
+      "source": "src/main/panels/licences-rules.js",
+      "sha256": "e6d2c5e2b150d61a81335653356472d00df4b8196cb70ddc012e140abd3ddd9e"
+    },
+    "panels/licences-seats.js": {
+      "source": "src/main/panels/licences-seats.js",
+      "sha256": "a56afdd27903327aa8314e816eb85b9c363049ddeafa773c64707a1a4870bf50"
+    },
+    "panels/licences.js": {
+      "source": "src/main/panels/licences.js",
+      "sha256": "8d469dbb230fe38ec560290de3c1dc2dcdf1ecf5a59b8020edc6bdf25e7fcd5a",
+      "upstreamSha256": "69f0466ffab77fad35e9c04aead848aa82512dafdf7228675f03c73828dd8c87",
+      "localPatches": [
+        "L16"
+      ]
+    },
+    "panels/network.js": {
+      "source": "src/main/panels/network.js",
+      "sha256": "db288dc50776c6be0cac08b43d0a26dde79c006d897529780e38b18ee2a13daa"
+    },
+    "panels/user-devices.js": {
+      "source": "src/main/panels/user-devices.js",
+      "sha256": "6adf29c9ae395898eb8464f19d62e607dd8f715c57e1b846055fcdfe23f6b49c"
+    },
+    "seat-catalog.json": {
+      "source": "src/main/seat-catalog.json",
+      "sha256": "a9bceb7b8494aa5d40f680dbf2a87af40054bddf54211a6ae11c18130fd76709"
+    },
+    "stack-catalog.js": {
+      "source": "src/main/stack-catalog.js",
+      "sha256": "d3d42f4bfcfdc0e997b981735249588b7df46f8d6e069601d3ba44ef1ccc12d8"
+    },
+    "stack.js": {
+      "source": "src/main/stack.js",
+      "sha256": "ae52f3756078c84a9621ad5882bb668bed6f4fbea80a23899f3773946217c0bb"
+    }
+  }
+}
