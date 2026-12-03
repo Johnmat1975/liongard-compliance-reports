@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "id": "popia",
+  "key": "POPIA",
+  "name": "POPIA (South Africa)",
+  "edition": "Act 4 of 2013, with the Regulations 2018",
+  "version": "2026.12",
+  "effective": "2021-07-01",
+  "reviewBy": "2027-06-01",
+  "regions": [
+    "ZA"
+  ],
+  "verticals": [
+    "any"
+  ],
+  "unit": "sections and regulations",
+  "assessor": "the Information Officer; the Information Regulator enforces",
+  "note": "Protection of Personal Information Act 4 of 2013: the conditions for lawful processing, with security safeguards in s19–22",
+  "scope": "POPIA applies to the systems that hold personal information. The client declares which those are; Liongard can’t tell which systems process personal information. The MSP is usually itself an operator under sections 20–21.",
+  "groups": {
+    "acc": "Accountability (s8)",
+    "lim": "Processing limitation (s9–12)",
+    "pur": "Purpose specification (s13–14)",
+    "fur": "Further processing limitation (s15)",
+    "qual": "Information quality (s16)",
+    "open": "Openness (s17–18)",
+    "sec": "Security safeguards (s19–22)",
+    "dsp": "Data subject participation (s23–24)",
+    "io": "Information Officer (s55)",
+    "reg": "Regulations 2018 (reg 4)"
+  },
+  "strict": [],
+  "report": {
+    "view": "table",
+    "rowNoun": "Section",
+    "notOfficial": "Mapped to POPIA (Act 4 of 2013) terms. Not a personal information impact assessment or an Information Regulator assessment.",
+    "disclaimers": [
+      "Does not establish compliance with POPIA.",
+      "Decisions are the responsible party’s and its Information Officer’s."
+    ],
+    "lint": [
+      "POPIA compliant",
+      "POPIA certified",
+      "\\bPIIA\\b",
+      "enforcement notice"
+    ]
+  },
+  "governance": [
+    {
+      "lcc": "LCC-GV-06",
+      "origin": "crosswalk",
+      "refs": [
+        "s55(1)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-07",
+      "origin": "crosswalk",
+      "refs": [
+        "s17"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-12",
+      "origin": "crosswalk",
+      "refs": [
+        "22(1)-(2)"
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf",
+    "https://inforegulator.org.za/popia/",
+    "https://www.golegal.co.za/popia-regulations-compliance/"
+  ],
+  "corrections": [
+    {
+      "ref": "F4",
+      "control": "19(2)(a)",
+      "fields": [
+        "checks",
+        "tested",
+        "gap"
+      ],
+      "affectsStatus": true,
+      "why": "An identification control was mapped to finding checks, so finding a risk failed the identification control. Now unmanaged-device discovery only."
+    },
+    {
+      "ref": "C18",
+      "control": null,
+      "fields": [
+        "assessor"
+      ],
+      "affectsStatus": false,
+      "why": "Spec 2026-12-01 S2a: the basis box labelled this field \"Who certifies\", which is false for frameworks with no certification. Rewritten to say who carries out a formal assessment."
+    },
+    {
+      "ref": "C12",
+      "control": "s16",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "s17",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "19(1)(b)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "19(2)(b)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "19(2)(c)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "s20",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "21(1)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "22(1)-(2)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C27",
+      "control": "19(3)",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Re-check 2 Dec 2026: coverage wording; Liongard tests part of a framework, it does not evidence it."
+    },
+    {
+      "ref": "N1",
+      "control": "s20",
+      "fields": [
+        "outside"
+      ],
+      "affectsStatus": false,
+      "why": "Re-check N1/M7 (2 Dec 2026): the outside-view type and owner were inferred and contradicted the row text; the row now states who closes it and with what evidence."
+    },
+    {
+      "ref": "N1",
+      "control": "21(2)",
+      "fields": [
+        "outside"
+      ],
+      "affectsStatus": false,
+      "why": "Re-check N1/M7 (2 Dec 2026): the outside-view type and owner were inferred and contradicted the row text; the row now states who closes it and with what evidence."
+    },
+    {
+      "ref": "M6",
+      "control": "19(1)(b)",
+      "fields": [
+        "caveats",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    },
+    {
+      "ref": "M6",
+      "control": "19(2)(b)",
+      "fields": [
+        "caveats",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    }
+  ],
+  "generatedFrom": {
+    "file": "src/main/engine/frameworks/popia.json",
+    "sha256": "e1b30d98b94e39b2c3dee4c1f0cabcebdeffacde45a71a534876b70b28e954de",
+    "opsPortal": "0.7.0"
+  }
+}
