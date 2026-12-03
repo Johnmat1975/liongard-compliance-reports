@@ -1,0 +1,18 @@
+{
+  "id": "qbr",
+  "name": "QBR / Board",
+  "description": "For the client's quarterly review or board: controls collapse to one-line rows (every control still prints), recommendations show price when the MSP adds one.",
+  "sections": [
+    { "id": "summary", "on": true },
+    { "id": "changes", "on": true },
+    { "id": "findings", "on": true },
+    { "id": "recommendations", "on": true },
+    { "id": "needs", "on": true },
+    { "id": "signoff", "on": true }
+  ],
+  "controls": { "rows": "collapsed" },
+  "recommendations": { "price": true },
+  "attestationRegister": false,
+  "evidenceTimestamps": false,
+  "clientColumns": false
+}

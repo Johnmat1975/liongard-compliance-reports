@@ -1,0 +1,18 @@
+{
+  "id": "auditor",
+  "name": "Auditor evidence pack",
+  "description": "For an assessor or auditor: every control expanded with its evidence, the attestation register and evidence timestamps; prices hidden.",
+  "sections": [
+    { "id": "summary", "on": true },
+    { "id": "changes", "on": true },
+    { "id": "findings", "on": true },
+    { "id": "recommendations", "on": true },
+    { "id": "needs", "on": true },
+    { "id": "signoff", "on": true }
+  ],
+  "controls": { "rows": "expanded" },
+  "recommendations": { "price": false },
+  "attestationRegister": true,
+  "evidenceTimestamps": true,
+  "clientColumns": true
+}
