@@ -1,0 +1,280 @@
+[
+  {
+    "id": "Art 5",
+    "name": "Governance and organisation",
+    "summary": "Management body defines, approves and oversees the ICT risk management framework.",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Policy question (security policy maps to Art 5(2)).",
+    "gap": "Governance.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 5. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_5.html Scope rationale:.",
+    "group": ""
+  },
+  {
+    "id": "Art 6",
+    "name": "ICT risk management framework",
+    "summary": "A sound, documented ICT risk management framework, reviewed at least yearly; digital operational resilience strategy.",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Policy question (risk assessment maps to Art 6(8)).",
+    "gap": "Governance.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 6. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_6.html Scope rationale:.",
+    "group": "",
+    "xref": "RTS 2024/1774 Art 2, 3, 27"
+  },
+  {
+    "id": "Art 7",
+    "name": "ICT systems, protocols and tools",
+    "summary": "Use and maintain up-to-date, reliable ICT systems with sufficient capacity and resilience.",
+    "rating": "partial",
+    "checks": [
+      "os"
+    ],
+    "tested": "Every endpoint seen (managed and unmanaged) whose operating system is past its vendor end-of-support date.",
+    "gap": "Capacity and resilience are not tested.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 7. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_7.html Scope rationale:.",
+    "group": "",
+    "xref": "see RTS 2024/1774 Art 9"
+  },
+  {
+    "id": "Art 8(1)",
+    "name": "Identify and classify ICT-supported business functions and assets",
+    "summary": "Identify, classify and document functions, roles, information and ICT assets and dependencies; review yearly.",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing scored.",
+    "gap": "Business-function classification is a document.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 8. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_8.html Scope rationale:.",
+    "group": "",
+    "xref": "RTS 2024/1774 Art 4, 5"
+  },
+  {
+    "id": "Art 8(4)",
+    "name": "Identify all information and ICT assets and map critical ones",
+    "summary": "Identify all information and ICT assets, including remote sites, network resources and hardware; map critical ones.",
+    "rating": "attest",
+    "checks": [
+      "assets"
+    ],
+    "tested": "Supporting only: the endpoints Liongard sees (managed and unmanaged), which shows an asset identification source exists. Whether all information and ICT assets (including remote sites, network resources and hardware) are identified, and the critical ones mapped, is not tested.",
+    "gap": "The financial entity confirms its identification of information and ICT assets and the mapping of the critical ones and their dependencies. Unmanaged devices Liongard sees are listed as supporting evidence, not scored here.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 8. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_8.html Scope rationale:.",
+    "group": "",
+    "proposedChecks": [
+      "assetInventory"
+    ],
+    "ratingWithProposed": "partial",
+    "xref": "see RTS 2024/1774 Art 4, 5"
+  },
+  {
+    "id": "Art 8(7)",
+    "name": "Yearly ICT risk assessment on legacy ICT systems",
+    "summary": "Non-microenterprises assess risk on all legacy ICT systems at least yearly.",
+    "rating": "attest",
+    "checks": [
+      "os"
+    ],
+    "tested": "Supporting only: every endpoint seen (managed and unmanaged) whose operating system is past its vendor end-of-support date. It lists legacy systems the assessment should cover; it does not show whether the assessment was done.",
+    "gap": "The financial entity confirms that it carries out a specific ICT risk assessment of all legacy ICT systems at least yearly, and before and after connecting technologies, applications or systems. Out-of-support endpoints Liongard sees are supporting input, not scored here.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 8. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_8.html Scope rationale:.",
+    "group": "",
+    "xref": "RTS 2024/1774 Art 4, 8"
+  },
+  {
+    "id": "Art 9(2)",
+    "name": "ICT security policies, procedures, protocols and tools for resilience, continuity and availability",
+    "summary": "Design and implement ICT security measures ensuring resilience, continuity and availability, and data security at rest, in use and in transit.",
+    "rating": "partial",
+    "checks": [
+      "malware",
+      "hostFw"
+    ],
+    "tested": "Managed endpoints (Windows agent, RMM or EDR seen) with an EDR product reported, or Microsoft Defender antivirus and real-time protection on. Fails on any endpoint where protection is off or absent. Windows Firewall on for the domain, private and public profiles on agent-reporting Windows endpoints.",
+    "gap": "Generic article; these checks are illustrative technical measures, not proof of the policy set.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 9. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_9.html Scope rationale:.",
+    "group": "",
+    "xref": "RTS 2024/1774 Art 2, 8, 9, 10, 11"
+  },
+  {
+    "id": "Art 9(3)",
+    "name": "Secure data transfer; minimise data loss, unauthorised access and administration risk",
+    "summary": "ICT solutions that secure data transfer and protect against poor administration and human error.",
+    "rating": "not_assessed",
+    "checks": [],
+    "tested": "Nothing scored.",
+    "gap": "TLS findings and DLP policies where collected.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 9. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_9.html Scope rationale:.",
+    "group": "",
+    "xref": "see RTS 2024/1774 Art 11, 14"
+  },
+  {
+    "id": "Art 9(4)(a)",
+    "name": "Information security policy",
+    "summary": "Develop and document an information security policy.",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Answered as a governance question in this report.",
+    "gap": "Document.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 9. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_9.html Scope rationale:.",
+    "group": "",
+    "xref": "see RTS 2024/1774 Art 2"
+  },
+  {
+    "id": "Art 9(4)(b)",
+    "name": "Network and infrastructure management, with ability to isolate and segment",
+    "summary": "Risk-based network and infrastructure management; connections can be severed or segmented.",
+    "rating": "partial",
+    "checks": [
+      "boundary"
+    ],
+    "tested": "Firewall inspectors that could be read, failed if any row is \"bad\" (for example support or security subscription expired, HA not configured, health errors, warranty ended). It does not read rules, admin exposure or admin credentials.",
+    "gap": "Segmentation and isolation capability are not tested.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 9. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_9.html Scope rationale:.",
+    "group": "",
+    "xref": "see RTS 2024/1774 Art 13"
+  },
+  {
+    "id": "Art 9(4)(c)",
+    "name": "Limit physical and logical access; sound administration of access rights",
+    "summary": "Limit access to what is required; policies and controls for access rights.",
+    "rating": "partial",
+    "checks": [
+      "leavers",
+      "stale",
+      "adminAcct"
+    ],
+    "tested": "Accounts disabled in at least one system but still present or holding admin rights in another inspected tool (excluding AD, Microsoft 365, KnowBe4, dark web). Enabled accounts with no sign-in for 90+ days or reported stale by a source; accounts with no sign-in data are named, not passed. Enabled personal accounts that hold a top-level admin role (global admin, super admin, owner, domain admin) instead of a separate admin account.",
+    "gap": "Physical access not seen; policy is a document.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 9. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_9.html Scope rationale:.",
+    "group": "",
+    "xref": "see RTS 2024/1774 Art 20, 21"
+  },
+  {
+    "id": "Art 9(4)(d)",
+    "name": "Strong authentication and protection of cryptographic keys; encryption by data classification",
+    "summary": "Strong authentication mechanisms and protection of cryptographic keys; encryption based on classification and risk assessment.",
+    "rating": "partial",
+    "checks": [
+      "privMfa",
+      "mfa",
+      "encrypt"
+    ],
+    "tested": "Enabled accounts with admin rights in any inspected identity system, and whether each has MFA reported in every system it exists in. MFA here is registration as reported by the source (for Microsoft 365, isMFARegistered, which needs Entra ID P1 and stays \"Enabled\" after MFA is switched off). Share of enabled people and admin accounts with MFA reported in every system they exist in. Pass at 98% or more, partial at 80% or more. Registration, not enforcement. Open BitLocker or \"not encrypted\" alerts on Windows devices, plus any current encryption-off finding from other tools. A device with no alert counts as encrypted.",
+    "gap": "MFA registration; disk encryption alert-based; key management not seen. MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 9. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_9.html Scope rationale:.",
+    "group": "",
+    "xref": "see RTS 2024/1774 Art 6, 7, 21",
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
+    ]
+  },
+  {
+    "id": "Art 9(4)(e)",
+    "name": "ICT change management",
+    "summary": "Documented, risk-based change management for software, hardware, firmware and security parameters.",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing scored.",
+    "gap": "Process; Liongard change detection (Change pulse page) can support it.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 9. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_9.html Scope rationale:.",
+    "group": "",
+    "xref": "RTS 2024/1774 Art 17"
+  },
+  {
+    "id": "Art 9(4)(f)",
+    "name": "Patches and updates",
+    "summary": "Appropriate and comprehensive documented policies for patches and updates.",
+    "rating": "partial",
+    "checks": [
+      "patch"
+    ],
+    "tested": "Agent-reporting Windows endpoints with any update waiting in Windows Update (AvailableUpdates). No severity, no age, no third-party applications, no firmware.",
+    "gap": "No severity or age; Windows only. Detail in RTS (EU) 2024/1774 Art 10 (Unverified wording).",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 9. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_9.html Scope rationale:.",
+    "group": "",
+    "xref": "RTS 2024/1774 Art 10"
+  },
+  {
+    "id": "Art 10",
+    "name": "Detection",
+    "summary": "Mechanisms to promptly detect anomalous activities, network performance issues and ICT incidents.",
+    "rating": "partial",
+    "checks": [
+      "edrAll"
+    ],
+    "tested": "Managed endpoints with a non-Defender EDR product reported. Devices whose EDR tool does not list devices are \"to confirm\".",
+    "gap": "EDR presence, not that alerts are generated and handled. Liongard's own inspector freshness is not detection of anomalies and is not counted here.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 10. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_10.html Scope rationale:.",
+    "group": "",
+    "proposedChecks": [
+      "siemHealth"
+    ],
+    "xref": "RTS 2024/1774 Art 12, 23"
+  },
+  {
+    "id": "Art 11",
+    "name": "Response and recovery",
+    "summary": "ICT business continuity policy, response and recovery plans, tested.",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Policy question (incident response plan).",
+    "gap": "Documents and tests.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 11. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_11.html Scope rationale:.",
+    "group": "",
+    "xref": "RTS 2024/1774 Art 22, 24, 25, 26"
+  },
+  {
+    "id": "Art 12",
+    "name": "Backup policies, restoration and recovery procedures",
+    "summary": "Backup policies and procedures; restoration tested; segregated backup systems; recovery objectives.",
+    "rating": "partial",
+    "checks": [
+      "backup"
+    ],
+    "tested": "Backup inspectors (by stack capability or product name) that are fresh, plus current job findings that read failed, missed or stale. Does not test per-job recency, offsite copies or restore tests.",
+    "gap": "Monitoring only; restoration testing (12(2)) is a question; segregation and RTO/RPO not tested.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 12. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_12.html Scope rationale:.",
+    "group": "",
+    "proposedChecks": [
+      "backupRecency",
+      "backupOffsite"
+    ],
+    "xref": "see RTS 2024/1774 Art 8, 25, 26"
+  },
+  {
+    "id": "Art 13",
+    "name": "Learning and evolving",
+    "summary": "Post-incident reviews, lessons learned, awareness programmes, monitoring of technology developments.",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing scored.",
+    "gap": "Process.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 13. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_13.html Scope rationale:.",
+    "group": ""
+  },
+  {
+    "id": "Art 13(6)",
+    "name": "ICT security awareness programmes and digital operational resilience training for all staff",
+    "summary": "Awareness programmes and resilience training as compulsory modules for all employees and senior management.",
+    "rating": "partial",
+    "checks": [
+      "training"
+    ],
+    "tested": "Licensed users not enrolled in KnowBe4 and KnowBe4 seats never used. KnowBe4 only.",
+    "gap": "Enrolment, not completion; senior management not distinguished.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 13. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_13.html Scope rationale:.",
+    "group": ""
+  },
+  {
+    "id": "Art 14",
+    "name": "Communication",
+    "summary": "Crisis communication plans for disclosure of major ICT incidents.",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing scored.",
+    "gap": "Document.",
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 14. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_14.html Scope rationale:.",
+    "group": "",
+    "xref": "RTS 2024/1774 Art 24"
+  }
+]

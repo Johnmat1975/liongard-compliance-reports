@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "id": "dora",
+  "key": "DORA",
+  "name": "DORA (EU) 2022/2554",
+  "edition": "Regulation (EU) 2022/2554",
+  "version": "2026.12",
+  "effective": "2025-01-17",
+  "reviewBy": "2027-06-01",
+  "regions": [
+    "EU"
+  ],
+  "verticals": [
+    "finance"
+  ],
+  "unit": "articles",
+  "assessor": "the financial entity’s management body and internal audit",
+  "note": "ICT risk management framework, Articles 5–15",
+  "scope": "Applies to EU financial entities; the client confirms it is in scope. The detailed requirements are in Commission Delegated Regulation (EU) 2024/1774.",
+  "groups": {},
+  "strict": [],
+  "report": {
+    "view": "table",
+    "rowNoun": "Article",
+    "refLabel": "RTS 2024/1774 = Commission Delegated Regulation (EU) 2024/1774. “see” marks our own cross-reference; without it the RTS article cites the DORA provision itself.",
+    "notOfficial": "Mapped to DORA (Regulation (EU) 2022/2554) terms. Not the review report on the ICT risk management framework or a register of information.",
+    "disclaimers": [
+      "Does not establish compliance with DORA.",
+      "Approval and review of the ICT risk management framework are for the financial entity’s management body."
+    ],
+    "lint": [
+      "DORA compliant",
+      "DORA certified",
+      "register of information",
+      "Article 27 report",
+      "enforcement notice"
+    ]
+  },
+  "governance": [
+    {
+      "lcc": "LCC-GV-01",
+      "origin": "policy",
+      "refs": [
+        "Art 6(8)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-02",
+      "origin": "policy",
+      "refs": [
+        "Art 5(2)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-03",
+      "origin": "policy",
+      "refs": [
+        "Art 11"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-04",
+      "origin": "policy",
+      "refs": [
+        "Art 12(2)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-05",
+      "origin": "policy",
+      "refs": [
+        "Art 28"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-06",
+      "origin": "crosswalk",
+      "refs": [
+        "Art 5"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-07",
+      "origin": "crosswalk",
+      "refs": [
+        "Art 8(1)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-10",
+      "origin": "crosswalk",
+      "refs": [
+        "Art 9(4)(e)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-12",
+      "origin": "crosswalk",
+      "refs": [
+        "Art 14"
+      ]
+    }
+  ],
+  "sources": [
+    "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+    "https://www.digital-operational-resilience-act.com/Article_5.html",
+    "https://www.digital-operational-resilience-act.com/Article_6.html",
+    "https://www.digital-operational-resilience-act.com/Article_7.html",
+    "https://www.digital-operational-resilience-act.com/Article_8.html",
+    "https://www.digital-operational-resilience-act.com/Article_9.html",
+    "https://www.digital-operational-resilience-act.com/Article_10.html",
+    "https://www.digital-operational-resilience-act.com/Article_11.html",
+    "https://www.digital-operational-resilience-act.com/Article_12.html",
+    "https://www.digital-operational-resilience-act.com/Article_13.html",
+    "https://www.digital-operational-resilience-act.com/Article_14.html"
+  ],
+  "corrections": [
+    {
+      "ref": "F7",
+      "control": "Art 15",
+      "fields": [
+        "name"
+      ],
+      "affectsStatus": false,
+      "why": "Article 15 is the mandate for the RTS, not an obligation on the financial entity. Renamed; still not assessed."
+    },
+    {
+      "ref": "C18",
+      "control": null,
+      "fields": [
+        "assessor"
+      ],
+      "affectsStatus": false,
+      "why": "Spec 2026-12-01 S2a: the basis box labelled this field \"Who certifies\", which is false for frameworks with no certification. Rewritten to say who carries out a formal assessment."
+    },
+    {
+      "ref": "M1",
+      "control": "Art 8(7)",
+      "fields": [
+        "rating",
+        "checks",
+        "tested",
+        "gap"
+      ],
+      "affectsStatus": true,
+      "why": "Article 8(7) requires a yearly ICT risk assessment of legacy systems. An unsupported operating system does not show that the assessment is missing, so the os check no longer fails the row (2 Dec review M1). The out-of-support list stays as supporting input; the entity confirms the assessment."
+    },
+    {
+      "ref": "M2",
+      "control": "Art 8(4)",
+      "fields": [
+        "rating",
+        "checks",
+        "proposedChecks",
+        "ratingWithProposed",
+        "tested",
+        "gap"
+      ],
+      "affectsStatus": true,
+      "why": "Article 8(4) is an identification and mapping duty. Liongard found the devices, so they are identified; not being managed is not proof that they are missing from the inventory (2 Dec review M2, the pattern already applied to PCI 12.5.1 and CIS 1.1 by C16). The asset check is supporting input only; the entity confirms the identification and mapping."
+    },
+    {
+      "ref": "M8",
+      "control": "Art 15",
+      "fields": [
+        "removed"
+      ],
+      "affectsStatus": true,
+      "why": "Article 15 mandates the regulatory technical standards; it places no obligation on the financial entity, so it is not a control to report (2 Dec review M8). Removed: the RTS 2024/1774 articles are cited on the rows they refine (Arts 6-14, reference line), so nothing the RTS asks is lost."
+    },
+    {
+      "ref": "C12",
+      "control": "Art 7",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "Art 9(4)(a)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "Art 9(4)(b)",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "Art 9(4)(d)",
+      "fields": [
+        "tested",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "Art 9(4)(f)",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "Art 10",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "M6",
+      "control": "Art 9(4)(d)",
+      "fields": [
+        "caveats",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    }
+  ],
+  "generatedFrom": {
+    "file": "src/main/engine/frameworks/dora.json",
+    "sha256": "31a7fa5fe0f67e30f043ecdb864cdce0e811ff77523165b513e186512784b3b0",
+    "opsPortal": "0.7.0"
+  }
+}
