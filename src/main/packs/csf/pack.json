@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "id": "csf",
+  "key": "CSF",
+  "name": "NIST CSF 2.0",
+  "edition": "2.0",
+  "version": "2026.12",
+  "effective": "2024-02-26",
+  "reviewBy": "2027-06-01",
+  "regions": [
+    "US",
+    "Other"
+  ],
+  "verticals": [
+    "any"
+  ],
+  "unit": "categories and subcategories",
+  "assessor": "no formal scheme exists; the organisation itself or an independent assessor it chooses",
+  "note": "Categories, with subcategories where Liongard has evidence",
+  "scope": "CSF 2.0 is an outcomes framework, not a certification. Liongard tests part of the technical outcomes, on the systems that report to it.",
+  "groups": {
+    "GV": "Govern",
+    "ID": "Identify",
+    "PR": "Protect",
+    "DE": "Detect",
+    "RS": "Respond",
+    "RC": "Recover"
+  },
+  "strict": [],
+  "report": {
+    "view": "profile",
+    "rowNoun": "Outcome",
+    "notOfficial": "Mapped to NIST CSF 2.0 terms. Not a NIST assessment; NIST does not review or endorse it.",
+    "disclaimers": [
+      "The CSF is voluntary and outcome-based: its outcomes are not a checklist.",
+      "The Target Profile, priorities and any Tier are the client’s choices; this report does not set them."
+    ],
+    "vocab": {
+      "label": "Suggested status (your Current Profile)",
+      "owner": "client",
+      "map": {
+        "pass": "Met, on what Liongard tested",
+        "inpart": "Partly met",
+        "fail": "Not met",
+        "risk": "Not met (risk accepted)",
+        "attested": "Client to decide",
+        "awaiting": "Client to decide",
+        "na": "Client to decide",
+        "noEvidence": "Client to decide"
+      }
+    },
+    "lint": [
+      "NIST compliant",
+      "CSF compliant",
+      "NIST certified",
+      "CSF certified",
+      "\\bTier \\d\\b",
+      "NIST[- ]approved"
+    ]
+  },
+  "governance": [
+    {
+      "lcc": "LCC-GV-01",
+      "origin": "policy",
+      "refs": [
+        "ID.RA-01"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-02",
+      "origin": "policy",
+      "refs": [
+        "GV.PO-01"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-03",
+      "origin": "policy",
+      "refs": [
+        "RS.MA-01"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-04",
+      "origin": "policy",
+      "refs": [
+        "PR.DS-11"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-05",
+      "origin": "policy",
+      "refs": [
+        "GV.SC-07"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-06",
+      "origin": "crosswalk",
+      "refs": [
+        "GV.RR"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-07",
+      "origin": "crosswalk",
+      "refs": [
+        "ID.AM-07"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-08",
+      "origin": "crosswalk",
+      "refs": [
+        "ID.RA-08"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-09",
+      "origin": "crosswalk",
+      "refs": [
+        "PR.AA-06"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-10",
+      "origin": "crosswalk",
+      "refs": [
+        "ID.RA-07"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-12",
+      "origin": "crosswalk",
+      "refs": [
+        "RS.CO"
+      ]
+    }
+  ],
+  "sources": [
+    "https://doi.org/10.6028/NIST.CSWP.29"
+  ],
+  "corrections": [
+    {
+      "ref": "F4",
+      "control": "ID.RA-01",
+      "fields": [
+        "checks",
+        "tested",
+        "gap"
+      ],
+      "affectsStatus": true,
+      "why": "An identification subcategory was mapped to finding checks (os, patch). Now unmanaged-device discovery only."
+    },
+    {
+      "ref": "C18",
+      "control": null,
+      "fields": [
+        "assessor"
+      ],
+      "affectsStatus": false,
+      "why": "Spec 2026-12-01 S2a: the basis box labelled this field \"Who certifies\", which is false for frameworks with no certification. Rewritten to say who carries out a formal assessment."
+    },
+    {
+      "ref": "C27",
+      "control": null,
+      "fields": [
+        "scope"
+      ],
+      "affectsStatus": false,
+      "why": "Re-check 2 Dec 2026: the scope line over-claimed coverage of technical outcomes; Liongard tests part of them."
+    },
+    {
+      "ref": "C26",
+      "control": "ID.AM-03",
+      "fields": [
+        "name"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CSF): name made verbatim to CSWP 29 (verification.md §4)."
+    },
+    {
+      "ref": "C26",
+      "control": "ID.IM-02",
+      "fields": [
+        "name"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CSF): name made verbatim to CSWP 29 (verification.md §4)."
+    },
+    {
+      "ref": "C26",
+      "control": "PR.AA-05",
+      "fields": [
+        "name"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CSF): name made verbatim to CSWP 29 (verification.md §4)."
+    },
+    {
+      "ref": "C26",
+      "control": "PR.AT-02",
+      "fields": [
+        "name"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CSF): name made verbatim to CSWP 29 (verification.md §4)."
+    },
+    {
+      "ref": "C12",
+      "control": "GV.OC",
+      "fields": [
+        "note"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "GV.PO",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "GV.SC",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "RS.MA",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "ID.AM-02",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "PR.AA-03",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "PR.AA-04",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "PR.DS-02",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "PR.DS-10",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "PR.IR-03",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "DE.CM-01",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "DE.CM-06",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C26",
+      "control": "GV.OC",
+      "fields": [
+        "note"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CSF): row names checked against CSWP 29 and the CSF 2.0 Reference Tool (verification.md §4, V12, V13)."
+    },
+    {
+      "ref": "M6",
+      "control": "PR.AA-03",
+      "fields": [
+        "caveats",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    }
+  ],
+  "generatedFrom": {
+    "file": "src/main/engine/frameworks/csf.json",
+    "sha256": "a4e37466d717555327084bf4492cd32d4bfdbed8abf38bd8744c3d16f1a09629",
+    "opsPortal": "0.7.0"
+  }
+}
