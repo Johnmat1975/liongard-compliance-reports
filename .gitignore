@@ -1,0 +1,32 @@
+node_modules/
+dist/
+# Test data captured from a Liongard environment: keep it local, never publish it
+fixtures/
+.DS_Store
+# Secrets and signing material: never commit
+.env*
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.provisionprofile
+*.mobileprovision
+credentials.bin
+/settings.json
+# Copies of the app's local data (caches, backups)
+cache-*.json
+*.bak
+*.corrupt-*
+*.tmp
+*.log
+.claude/settings.local.json
+test/fixtures-real/
+# Test data and internal working papers: kept on this computer, never published
+test/fixtures-synth/
+test/fixtures-attack/
+docs/reviews/
+mockups/
+
+# Headless QA profiles and screenshots (synthetic data only)
+.qa/

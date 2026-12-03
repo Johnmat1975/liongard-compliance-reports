@@ -1,0 +1,78 @@
+{
+  "name": "liongard-compliance-reports",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop app that builds MSP-branded cyber compliance reports from Liongard data (REST API, no MCP credits).",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:tz": "TZ=Europe/Helsinki npm test && TZ=Australia/Sydney npm test && TZ=America/Los_Angeles npm test && TZ=UTC npm test && TZ=Asia/Kolkata npm test && TZ=Pacific/Chatham npm test",
+    "test:golden:update": "UPDATE_GOLDEN=1 node --test test/golden/golden.test.js",
+    "qa:pdf": "LGCR_QA=1 node --test test/pdf.smoke.test.js",
+    "qa:e2e": "node test/golden/e2e-synth.js",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "electron": "44.4.5",
+    "electron-builder": "26.16.1",
+    "jsdom": "^29.1.1"
+  },
+  "productName": "Liongard Compliance Reports",
+  "author": "John O Mahony, Liongard",
+  "build": {
+    "appId": "com.liongard.compliancereports",
+    "productName": "Liongard Compliance Reports",
+    "copyright": "Liongard, Inc.",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "enableCookieEncryption": true,
+      "resetAdHocDarwinSignature": true
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.business",
+      "icon": "build/icon.png",
+      "identity": null
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Liongard Compliance Reports"
+    }
+  }
+}
