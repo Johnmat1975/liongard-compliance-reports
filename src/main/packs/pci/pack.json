@@ -1,0 +1,437 @@
+{
+  "schema": 1,
+  "id": "pci",
+  "key": "PCI",
+  "name": "PCI DSS v4.0.1",
+  "edition": "v4.0.1",
+  "version": "2026.12",
+  "effective": "2024-06",
+  "reviewBy": "2027-06-01",
+  "regions": [
+    "UK",
+    "EU",
+    "US",
+    "AU",
+    "ZA",
+    "Other"
+  ],
+  "verticals": [
+    "retail",
+    "any"
+  ],
+  "unit": "requirements and selected sub-requirements",
+  "assessor": "a QSA or ISA, or the entity’s own SAQ, as the acquirer decides",
+  "note": "Requirements 1–12, with the sub-requirements Liongard tests part of",
+  "scope": "Liongard does not identify which systems are in the cardholder data environment. Results cover all systems Liongard observed and must be reconciled to the CDE by the assessor.",
+  "groups": {
+    "1": "Req 1 · Network security controls",
+    "2": "Req 2 · Secure configurations",
+    "3": "Req 3 · Protect stored account data",
+    "4": "Req 4 · Protect data in transmission",
+    "5": "Req 5 · Malicious software",
+    "6": "Req 6 · Secure systems and software",
+    "7": "Req 7 · Restrict access by need to know",
+    "8": "Req 8 · Identify and authenticate",
+    "9": "Req 9 · Physical access",
+    "10": "Req 10 · Log and monitor",
+    "11": "Req 11 · Test security regularly",
+    "12": "Req 12 · Policies and programs"
+  },
+  "strict": [
+    "mfa",
+    "privMfa"
+  ],
+  "lead": "Coverage is over the 12 principal requirements and the sub-requirements Liongard can test, not every PCI DSS requirement.",
+  "report": {
+    "view": "grid",
+    "rowNoun": "Requirement",
+    "notOfficial": "Mapped to PCI DSS v4.0.1 terms. Not a Report on Compliance, Self-Assessment Questionnaire or Attestation of Compliance.",
+    "disclaimers": [
+      "Only the PCI Security Standards Council’s own forms, completed as the acquirer or payment brand requires, validate PCI DSS compliance.",
+      "The acquirer or payment brand decides whether the entity validates through an assessor or a self-assessment.",
+      "Liongard and the MSP are not acting as a QSA, ISA or ASV.",
+      "The cardholder data environment (CDE) has not been identified or validated: results cover every system Liongard sees.",
+      "PCI DSS is a standard of the PCI Security Standards Council."
+    ],
+    "vocab": {
+      "label": "Nearest PCI DSS finding",
+      "owner": "assessor",
+      "map": {
+        "pass": "In Place, pending the assessor’s testing",
+        "inpart": "Not in Place (PCI DSS has no partial result)",
+        "fail": "Not in Place",
+        "risk": "Not in Place (PCI DSS has no risk acceptance)",
+        "attested": "Entity statement, not tested",
+        "awaiting": "Not evidenced here",
+        "na": "Not evidenced here (not the same as Not Tested)",
+        "noEvidence": "Not evidenced here (not the same as Not Tested)"
+      },
+      "notes": {
+        "inpart": "PCI DSS has no partial result: read IN PART as not met until it is fixed.",
+        "risk": "PCI DSS has no risk acceptance; the route is a compensating control, which the assessor validates.",
+        "attested": "A client statement recorded by the MSP; not the attestation in an Attestation of Compliance."
+      }
+    },
+    "superGroups": [
+      {
+        "title": "Goal 1 · Build and maintain a secure network and systems",
+        "groups": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "title": "Goal 2 · Protect account data",
+        "groups": [
+          "3",
+          "4"
+        ]
+      },
+      {
+        "title": "Goal 3 · Maintain a vulnerability management program",
+        "groups": [
+          "5",
+          "6"
+        ]
+      },
+      {
+        "title": "Goal 4 · Implement strong access control measures",
+        "groups": [
+          "7",
+          "8",
+          "9"
+        ]
+      },
+      {
+        "title": "Goal 5 · Regularly monitor and test networks",
+        "groups": [
+          "10",
+          "11"
+        ]
+      },
+      {
+        "title": "Goal 6 · Maintain an information security policy",
+        "groups": [
+          "12"
+        ]
+      }
+    ],
+    "lint": [
+      "PCI compliant",
+      "PCI DSS compliant",
+      "PCI certified",
+      "PCI DSS certified",
+      "In Place with CCW",
+      "QSA[- ]approved",
+      "Compensating Controls? Worksheet"
+    ]
+  },
+  "governance": [
+    {
+      "lcc": "LCC-GV-01",
+      "origin": "policy",
+      "refs": [
+        "12.3.1"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-02",
+      "origin": "policy",
+      "refs": [
+        "12.1.1"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-03",
+      "origin": "policy",
+      "refs": [
+        "12.10.1"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-05",
+      "origin": "policy",
+      "refs": [
+        "12.8.1"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-08",
+      "origin": "crosswalk",
+      "refs": [
+        "11"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-09",
+      "origin": "crosswalk",
+      "refs": [
+        "9"
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.pcisecuritystandards.org/document_library/",
+    "https://pcisecuritystandards.org/faq/articles/Frequently_Asked_Question/how-should-pci-dss-v4-x-requirements-noted-as-superseded-by-another-requirement-be-reported-after-31-march-2025"
+  ],
+  "corrections": [
+    {
+      "ref": "F5",
+      "control": null,
+      "fields": [
+        "unit",
+        "lead"
+      ],
+      "affectsStatus": false,
+      "why": "PCI mixes the 12 principal requirements with selected sub-requirements, so \"N of 32 requirements\" read as a share of all of PCI DSS."
+    },
+    {
+      "ref": "C13",
+      "control": "1",
+      "fields": [
+        "checks",
+        "tested",
+        "gap"
+      ],
+      "affectsStatus": true,
+      "why": "Requirement 1 rolls up 1.2.1 and 1.5.1; the boundary check (licence, HA, health, warranty) no longer scores it (live review L17, F5). Now host firewall only."
+    },
+    {
+      "ref": "C13",
+      "control": "1.2.1",
+      "fields": [
+        "rating",
+        "checks",
+        "tested",
+        "gap",
+        "proposedChecks",
+        "ratingWithProposed"
+      ],
+      "affectsStatus": true,
+      "why": "1.2.1 is about configuration standards for network security control rule sets; the boundary check reads support, licence, HA, health and warranty, none of which bears on it (live review L17, F5). Now answered by the client."
+    },
+    {
+      "ref": "C14",
+      "control": "6.3.3",
+      "fields": [
+        "proposedChecks",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Unsupported firewall firmware belongs here (live review L17, F5); patch results without age or severity print IN PART (R5, F4)."
+    },
+    {
+      "ref": "C16",
+      "control": "12.5.1",
+      "fields": [
+        "rating",
+        "ratingWithProposed",
+        "tested",
+        "gap"
+      ],
+      "affectsStatus": true,
+      "why": "Unmanaged devices are not proof that the inventory of in-scope components is missing (live review L17, F6). The asset check stays as supporting evidence; the client confirms the inventory."
+    },
+    {
+      "ref": "C16",
+      "control": "12",
+      "fields": [
+        "checks",
+        "tested"
+      ],
+      "affectsStatus": true,
+      "why": "Requirement 12 (policies and programs) no longer fails on unmanaged devices (live review L17, F6): 12.5.1 is answered by the client. Now training only."
+    },
+    {
+      "ref": "C18",
+      "control": null,
+      "fields": [
+        "assessor"
+      ],
+      "affectsStatus": false,
+      "why": "Spec 2026-12-01 S2a: the basis box labelled this field \"Who certifies\", which is false for frameworks with no certification. Rewritten to say who carries out a formal assessment."
+    },
+    {
+      "ref": "C27",
+      "control": null,
+      "fields": [
+        "note"
+      ],
+      "affectsStatus": false,
+      "why": "Re-check 2 Dec 2026: the scope note over-claimed coverage; Liongard tests part of these sub-requirements."
+    },
+    {
+      "ref": "M3",
+      "control": "12.3.4",
+      "fields": [
+        "rating",
+        "checks",
+        "tested",
+        "gap"
+      ],
+      "affectsStatus": true,
+      "why": "Requirement 12.3.4 is a 12-monthly review of hardware and software technologies. The end-of-support list is input to that review, not the review, so the os check no longer fails the requirement (2 Dec review M3). Supporting input only; the review is an attestation."
+    },
+    {
+      "ref": "C12",
+      "control": "3",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "4",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "5.2.1",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "5.4.1",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.4.1",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "10",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "12",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "12.6.3",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "12.1.1",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "12.3.1",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "12.8.1",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "12.10.1",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "N1",
+      "control": "9",
+      "fields": [
+        "outside"
+      ],
+      "affectsStatus": false,
+      "why": "Re-check N1/M7 (2 Dec 2026): the outside-view type and owner were inferred and contradicted the row text; the row now states who closes it and with what evidence."
+    },
+    {
+      "ref": "N1",
+      "control": "11",
+      "fields": [
+        "outside"
+      ],
+      "affectsStatus": false,
+      "why": "Re-check N1/M7 (2 Dec 2026): the outside-view type and owner were inferred and contradicted the row text; the row now states who closes it and with what evidence."
+    },
+    {
+      "ref": "M6",
+      "control": "8",
+      "fields": [
+        "caveats",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    },
+    {
+      "ref": "M6",
+      "control": "8.4.1",
+      "fields": [
+        "caveats",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    },
+    {
+      "ref": "M6",
+      "control": "8.4.2",
+      "fields": [
+        "caveats",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    }
+  ],
+  "generatedFrom": {
+    "file": "src/main/engine/frameworks/pci.json",
+    "sha256": "5cd9b052e3150f5a945069de0121a79b2435ba4324207ee6fa2d39ccc6e1df1f",
+    "opsPortal": "0.7.0"
+  }
+}
