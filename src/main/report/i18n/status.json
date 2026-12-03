@@ -1,0 +1,11 @@
+{
+  "_about": "Review state per report language (owner decision 2). Every translation is machine-drafted and stays reviewed:false until a native speaker signs it off: set reviewed:true with the reviewer's name and the date (YYYY-MM-DD). Until then the app and the report's About page say \"machine-translated, not yet reviewed\". English (en.json) is the source and needs no entry.",
+  "fr": { "reviewed": false, "reviewer": null, "date": null, "machine": true, "drafted": "2026-12-01" },
+  "de": { "reviewed": false, "machine": true, "reviewer": null, "date": null, "drafted": "2026-12-01" },
+  "es": { "reviewed": false, "reviewer": null, "date": null, "machine": true, "drafted": "2026-12-01" },
+  "nl": { "reviewed": false, "machine": true, "reviewer": null, "date": null, "drafted": "2026-12-01" },
+  "it": { "reviewed": false, "machine": true, "reviewer": null, "date": null, "drafted": "2026-12-01" },
+  "pt": { "reviewed": false, "machine": true, "reviewer": null, "date": null, "drafted": "2026-12-01" },
+  "ja": { "reviewed": false, "machine": true, "reviewer": null, "date": null },
+  "ar": { "reviewed": false, "machine": true, "reviewer": null, "date": null, "drafted": "2026-12-01" }
+}
