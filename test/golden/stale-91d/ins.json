@@ -1,0 +1,380 @@
+{
+  "checks": [
+    {
+      "band": "stale",
+      "key": "privMfa",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "leavers",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "stale",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "mfa",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "malware",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "edrAll",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "os",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "patch",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "encrypt",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "boundary",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "dmarc",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "training",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "unknown",
+      "key": "backup",
+      "modifier": null,
+      "status": "none"
+    }
+  ],
+  "controls": [
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "INS-17",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "stale",
+      "checks": [
+        "dmarc"
+      ],
+      "id": "INS-09",
+      "modifier": "STALE",
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No evidence: the data behind this control is over 90 days old, or the inspector has never produced data",
+      "word": "NO EVIDENCE · STALE"
+    },
+    {
+      "assessorTest": false,
+      "band": "stale",
+      "checks": [
+        "mfa"
+      ],
+      "id": "INS-01",
+      "modifier": "STALE",
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No evidence: the data behind this control is over 90 days old, or the inspector has never produced data",
+      "word": "NO EVIDENCE · STALE"
+    },
+    {
+      "assessorTest": false,
+      "band": "stale",
+      "checks": [
+        "privMfa"
+      ],
+      "id": "INS-03",
+      "modifier": "STALE",
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No evidence: the data behind this control is over 90 days old, or the inspector has never produced data",
+      "word": "NO EVIDENCE · STALE"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [
+        "adminAcct"
+      ],
+      "id": "INS-11",
+      "modifier": null,
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No data: the tool behind this control isn’t connected to Liongard or couldn’t be read",
+      "word": "NO EVIDENCE"
+    },
+    {
+      "assessorTest": false,
+      "band": "stale",
+      "checks": [
+        "leavers",
+        "stale"
+      ],
+      "id": "INS-14",
+      "modifier": "STALE",
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No evidence: the data behind this control is over 90 days old, or the inspector has never produced data",
+      "word": "NO EVIDENCE · STALE"
+    },
+    {
+      "assessorTest": false,
+      "band": "stale",
+      "checks": [
+        "edrAll"
+      ],
+      "id": "INS-04",
+      "modifier": "STALE",
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No evidence: the data behind this control is over 90 days old, or the inspector has never produced data",
+      "word": "NO EVIDENCE · STALE"
+    },
+    {
+      "assessorTest": false,
+      "band": "stale",
+      "checks": [
+        "malware"
+      ],
+      "id": "INS-05",
+      "modifier": "STALE",
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No evidence: the data behind this control is over 90 days old, or the inspector has never produced data",
+      "word": "NO EVIDENCE · STALE"
+    },
+    {
+      "assessorTest": false,
+      "band": "stale",
+      "checks": [
+        "encrypt"
+      ],
+      "id": "INS-12",
+      "modifier": "STALE",
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No evidence: the data behind this control is over 90 days old, or the inspector has never produced data",
+      "word": "NO EVIDENCE · STALE"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "INS-16",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "INS-02",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "stale",
+      "checks": [
+        "boundary"
+      ],
+      "id": "INS-13",
+      "modifier": "STALE",
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No evidence: the data behind this control is over 90 days old, or the inspector has never produced data",
+      "word": "NO EVIDENCE · STALE"
+    },
+    {
+      "assessorTest": false,
+      "band": "stale",
+      "checks": [
+        "patch"
+      ],
+      "id": "INS-07",
+      "modifier": "STALE",
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No evidence: the data behind this control is over 90 days old, or the inspector has never produced data",
+      "word": "NO EVIDENCE · STALE"
+    },
+    {
+      "assessorTest": false,
+      "band": "stale",
+      "checks": [
+        "os"
+      ],
+      "id": "INS-08",
+      "modifier": "STALE",
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No evidence: the data behind this control is over 90 days old, or the inspector has never produced data",
+      "word": "NO EVIDENCE · STALE"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [
+        "backup"
+      ],
+      "id": "INS-06",
+      "modifier": null,
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No data: the tool behind this control isn’t connected to Liongard or couldn’t be read",
+      "word": "NO EVIDENCE"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "INS-15",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "stale",
+      "checks": [
+        "training"
+      ],
+      "id": "INS-10",
+      "modifier": "STALE",
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No evidence: the data behind this control is over 90 days old, or the inspector has never produced data",
+      "word": "NO EVIDENCE · STALE"
+    }
+  ],
+  "counts": {
+    "aging": 0,
+    "attested": 0,
+    "awaiting": 1,
+    "evidenced": 0,
+    "expired": 0,
+    "fail": 0,
+    "na": 16,
+    "noEvidence": 13,
+    "notAssessed": 3,
+    "part": 0,
+    "pass": 0,
+    "provisional": true,
+    "recorded": 0,
+    "risk": 0,
+    "stale": 11,
+    "total": 17,
+    "unread": 12
+  },
+  "pack": {
+    "edition": "Liongard insurer question set",
+    "id": "ins",
+    "key": "INS",
+    "unit": "questions",
+    "version": "2026.12"
+  },
+  "policy": {
+    "answered": 0,
+    "total": 4,
+    "yes": 0
+  }
+}

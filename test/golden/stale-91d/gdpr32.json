@@ -1,0 +1,208 @@
+{
+  "checks": [
+    {
+      "band": "stale",
+      "key": "privMfa",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "leavers",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "mfa",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "malware",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "os",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "patch",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "stale",
+      "key": "encrypt",
+      "modifier": "STALE",
+      "status": "none"
+    },
+    {
+      "band": "unknown",
+      "key": "backup",
+      "modifier": null,
+      "status": "none"
+    }
+  ],
+  "controls": [
+    {
+      "assessorTest": false,
+      "band": "stale",
+      "checks": [
+        "encrypt"
+      ],
+      "id": "32(1)(a)",
+      "modifier": "STALE",
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No evidence: the data behind this control is over 90 days old, or the inspector has never produced data",
+      "word": "NO EVIDENCE · STALE"
+    },
+    {
+      "assessorTest": false,
+      "band": "stale",
+      "checks": [
+        "mfa",
+        "privMfa",
+        "leavers",
+        "malware",
+        "os",
+        "patch"
+      ],
+      "id": "32(1)(b)",
+      "modifier": "STALE",
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No evidence: the data behind this control is over 90 days old, or the inspector has never produced data",
+      "word": "NO EVIDENCE · STALE"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [
+        "backup"
+      ],
+      "id": "32(1)(c)",
+      "modifier": null,
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No data: the tool behind this control isn’t connected to Liongard or couldn’t be read",
+      "word": "NO EVIDENCE"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "32(1)(d)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "32(2)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "32(4)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "33",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "34",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    }
+  ],
+  "counts": {
+    "aging": 0,
+    "attested": 0,
+    "awaiting": 5,
+    "evidenced": 0,
+    "expired": 0,
+    "fail": 0,
+    "na": 3,
+    "noEvidence": 3,
+    "notAssessed": 0,
+    "part": 0,
+    "pass": 0,
+    "provisional": true,
+    "recorded": 0,
+    "risk": 0,
+    "stale": 2,
+    "total": 8,
+    "unread": 7
+  },
+  "pack": {
+    "edition": "Regulation (EU) 2016/679 and the UK GDPR: Article 32, with the breach duties in Articles 33 and 34",
+    "id": "gdpr32",
+    "key": "GDPR32",
+    "unit": "provisions",
+    "version": "2026.12"
+  },
+  "policy": {
+    "answered": 0,
+    "total": 0,
+    "yes": 0
+  }
+}
