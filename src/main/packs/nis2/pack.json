@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "id": "nis2",
+  "key": "NIS2",
+  "name": "NIS2 Article 21",
+  "edition": "Directive (EU) 2022/2555, Article 21",
+  "version": "2026.12",
+  "effective": "2024-10-18",
+  "reviewBy": "2027-06-01",
+  "regions": [
+    "EU"
+  ],
+  "verticals": [
+    "healthcare",
+    "finance",
+    "publicSector",
+    "criticalInfra",
+    "defence"
+  ],
+  "unit": "measures",
+  "assessor": "the competent authority or an independent reviewer",
+  "note": "Cybersecurity risk-management measures, Art. 21(2)(a)–(j)",
+  "scope": "Whether the client is an essential or important entity is set by the member state’s transposition; the client confirms it. Liongard tests part of the technical measures only.",
+  "groups": {},
+  "strict": [],
+  "report": {
+    "view": "table",
+    "rowNoun": "Measure",
+    "refLabel": "IR 2024/2690 Annex = section of the Annex to Commission Implementing Regulation (EU) 2024/2690, for the entity types listed in its Article 1.",
+    "notOfficial": "Mapped to NIS2 Article 21(2) terms. Not a supervisory or audit report.",
+    "disclaimers": [
+      "Does not establish compliance with NIS2 or its national transposition.",
+      "Decisions and approvals of the management body are the client’s."
+    ],
+    "lint": [
+      "NIS2 compliant",
+      "NIS2 certified",
+      "enforcement notice"
+    ]
+  },
+  "governance": [
+    {
+      "lcc": "LCC-GV-01",
+      "origin": "policy",
+      "refs": [
+        "21(2)(a)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-02",
+      "origin": "policy",
+      "refs": [
+        "21(2)(a)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-03",
+      "origin": "policy",
+      "refs": [
+        "21(2)(b)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-04",
+      "origin": "policy",
+      "refs": [
+        "21(2)(c)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-05",
+      "origin": "policy",
+      "refs": [
+        "21(2)(d)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-08",
+      "origin": "crosswalk",
+      "refs": [
+        "21(2)(f)"
+      ]
+    }
+  ],
+  "sources": [
+    "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202402690"
+  ],
+  "corrections": [
+    {
+      "ref": "F6",
+      "control": "21(2)(e)",
+      "fields": [
+        "checks",
+        "tested",
+        "gap"
+      ],
+      "affectsStatus": true,
+      "why": "Host firewall, boundary firewall and malware protection are protective safeguards, not acquisition, development and maintenance. Now os and patch only."
+    },
+    {
+      "ref": "C18",
+      "control": null,
+      "fields": [
+        "assessor"
+      ],
+      "affectsStatus": false,
+      "why": "Spec 2026-12-01 S2a: the basis box labelled this field \"Who certifies\", which is false for frameworks with no certification. Rewritten to say who carries out a formal assessment."
+    },
+    {
+      "ref": "C27",
+      "control": null,
+      "fields": [
+        "scope"
+      ],
+      "affectsStatus": false,
+      "why": "Re-check 2 Dec 2026: the scope line over-claimed coverage of technical measures; Liongard tests part of them."
+    },
+    {
+      "ref": "C12",
+      "control": "21(2)(a)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "21(2)(f)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "21(2)(g)",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "21(2)(j)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C24",
+      "control": "21(2)(a)",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (NIS2): Annex section numbers checked against the Official Journal (verification.md §2, V6)."
+    },
+    {
+      "ref": "C24",
+      "control": "21(2)(b)",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (NIS2): Annex section numbers checked against the Official Journal (verification.md §2, V6)."
+    },
+    {
+      "ref": "C24",
+      "control": "21(2)(c)",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (NIS2): Annex section numbers checked against the Official Journal (verification.md §2, V6)."
+    },
+    {
+      "ref": "C24",
+      "control": "21(2)(d)",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (NIS2): Annex section numbers checked against the Official Journal (verification.md §2, V6)."
+    },
+    {
+      "ref": "C24",
+      "control": "21(2)(e)",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (NIS2): Annex section numbers checked against the Official Journal (verification.md §2, V6)."
+    },
+    {
+      "ref": "C24",
+      "control": "21(2)(f)",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (NIS2): Annex section numbers checked against the Official Journal (verification.md §2, V6)."
+    },
+    {
+      "ref": "C24",
+      "control": "21(2)(g)",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (NIS2): Annex section numbers checked against the Official Journal (verification.md §2, V6)."
+    },
+    {
+      "ref": "C24",
+      "control": "21(2)(h)",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (NIS2): Annex section numbers checked against the Official Journal (verification.md §2, V6)."
+    },
+    {
+      "ref": "C24",
+      "control": "21(2)(i)",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (NIS2): Annex section numbers checked against the Official Journal (verification.md §2, V6)."
+    },
+    {
+      "ref": "C24",
+      "control": "21(2)(j)",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (NIS2): Annex section numbers checked against the Official Journal (verification.md §2, V6)."
+    },
+    {
+      "ref": "M6",
+      "control": "21(2)(j)",
+      "fields": [
+        "caveats",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    }
+  ],
+  "generatedFrom": {
+    "file": "src/main/engine/frameworks/nis2.json",
+    "sha256": "f5c39950b977a7e98fced1fcb74bb45668649e2da30115f762bcd5b600157218",
+    "opsPortal": "0.7.0"
+  }
+}
