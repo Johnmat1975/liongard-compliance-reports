@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "version": "2026.12",
+  "note": "Framework recommender (spec: Framework strategy). Data only: report/recommend.js interprets it with three-valued logic (yes / no / not sure) and never evaluates code. A rule whose `when` is definitely true puts its framework in its tier; one that is only true if a 'Not sure' answer turns out yes puts it under 'Possibly applies'. `unless` skips a rule only when it is definitely true. A framework takes the strongest tier any rule gives it; with none, it is 'Not applicable' with its `notApplicable` reason.",
+
+  "regions": [
+    { "id": "UK", "label": "United Kingdom", "countries": ["GB"] },
+    { "id": "EU", "label": "European Union", "countries": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"] },
+    { "id": "US", "label": "United States", "countries": ["US"] },
+    { "id": "AU", "label": "Australia", "countries": ["AU"] },
+    { "id": "ZA", "label": "South Africa", "countries": ["ZA"] },
+    { "id": "Other", "label": "Other (CIS baseline)", "countries": [] }
+  ],
+
+  "countries": [
+    { "code": "GB", "label": "United Kingdom" }, { "code": "IE", "label": "Ireland" },
+    { "code": "AT", "label": "Austria" }, { "code": "BE", "label": "Belgium" }, { "code": "BG", "label": "Bulgaria" }, { "code": "HR", "label": "Croatia" },
+    { "code": "CY", "label": "Cyprus" }, { "code": "CZ", "label": "Czechia" }, { "code": "DK", "label": "Denmark" }, { "code": "EE", "label": "Estonia" },
+    { "code": "FI", "label": "Finland" }, { "code": "FR", "label": "France" }, { "code": "DE", "label": "Germany" }, { "code": "GR", "label": "Greece" },
+    { "code": "HU", "label": "Hungary" }, { "code": "IT", "label": "Italy" }, { "code": "LV", "label": "Latvia" }, { "code": "LT", "label": "Lithuania" },
+    { "code": "LU", "label": "Luxembourg" }, { "code": "MT", "label": "Malta" }, { "code": "NL", "label": "Netherlands" }, { "code": "PL", "label": "Poland" },
+    { "code": "PT", "label": "Portugal" }, { "code": "RO", "label": "Romania" }, { "code": "SK", "label": "Slovakia" }, { "code": "SI", "label": "Slovenia" },
+    { "code": "ES", "label": "Spain" }, { "code": "SE", "label": "Sweden" },
+    { "code": "US", "label": "United States" }, { "code": "AU", "label": "Australia" }, { "code": "ZA", "label": "South Africa" },
+    { "code": "NZ", "label": "New Zealand" }, { "code": "CA", "label": "Canada" },
+    { "code": "OTHER", "label": "Somewhere else" }
+  ],
+
+  "questions": [
+    { "id": "countries", "label": "Countries the client operates in", "type": "multi", "optionsFrom": "countries" },
+    { "id": "vertical", "label": "Sector", "type": "single", "options": [
+      { "id": "healthcare", "label": "Healthcare" }, { "id": "finance", "label": "Finance and insurance" },
+      { "id": "retail", "label": "Payments, retail and hospitality" }, { "id": "publicSector", "label": "Public sector" },
+      { "id": "criticalInfra", "label": "Critical infrastructure and utilities" }, { "id": "legal", "label": "Legal and professional services" },
+      { "id": "education", "label": "Education" }, { "id": "defence", "label": "Defence supply chain" },
+      { "id": "general", "label": "General business (other)" } ] },
+    { "id": "size", "label": "Size", "type": "single", "options": [
+      { "id": "micro", "label": "Fewer than 10 staff" }, { "id": "small", "label": "10 to 49 staff" },
+      { "id": "medium", "label": "50 to 249 staff" }, { "id": "large", "label": "250 staff or more" } ] },
+    { "id": "cards", "label": "Takes card payments", "type": "yesno" },
+    { "id": "insurance", "label": "Holds or is renewing cyber insurance", "type": "yesno" },
+    { "id": "certifications", "label": "Certifications held or targeted", "type": "multi", "options": [
+      { "id": "ce", "label": "Cyber Essentials" }, { "id": "ce-plus", "label": "Cyber Essentials Plus" },
+      { "id": "iso27001", "label": "ISO 27001" }, { "id": "soc2", "label": "SOC 2" }, { "id": "none", "label": "None" } ] },
+    { "id": "nis2Entity", "label": "An essential or important entity under EU NIS2", "type": "yesno" },
+    { "id": "regulatedFinancial", "label": "A regulated financial entity (bank, insurer, payment or investment firm)", "type": "yesno" },
+    { "id": "publicSectorSupplier", "label": "Supplies the NHS or the public sector", "type": "yesno" },
+    { "id": "usFederalSupplier", "label": "Supplies the US federal government or DoD", "type": "yesno" }
+  ],
+
+  "tiers": [
+    { "id": "baseline", "label": "Baseline" },
+    { "id": "required", "label": "Likely required" },
+    { "id": "recommended", "label": "Recommended" },
+    { "id": "possible", "label": "Possibly applies: confirm" },
+    { "id": "notApplicable", "label": "Not applicable" }
+  ],
+
+  "frameworks": [
+    { "id": "ce", "name": "Cyber Essentials v3.3", "pack": "ce", "notApplicable": "For UK organisations, or clients that hold or want Cyber Essentials." },
+    { "id": "ce-plus", "name": "Cyber Essentials Plus", "pack": "ce-plus", "notApplicable": "For UK clients whose customers, panels or insurers ask for it, or that hold or want CE+." },
+    { "id": "cis-ig1", "name": "CIS Controls v8.1 (IG1)", "pack": "cis-ig1", "notApplicable": "Cyber Essentials (UK) or the Essential Eight (Australia) is this client's baseline. Add CIS if you want a wider technical baseline." },
+    { "id": "csf", "name": "NIST CSF 2.0", "pack": "csf", "notApplicable": "Offered as a baseline for US clients and US federal suppliers." },
+    { "id": "iso", "name": "ISO/IEC 27001:2022 Annex A", "pack": "iso", "notApplicable": "For clients that hold or want ISO 27001, or sectors where customers expect it." },
+    { "id": "pci", "name": "PCI DSS v4.0.1", "pack": "pci", "notApplicable": "The client doesn't take card payments." },
+    { "id": "hipaa", "name": "HIPAA Security Rule", "pack": "hipaa", "notApplicable": "Only for healthcare organisations in the US." },
+    { "id": "nis2", "name": "NIS2 Article 21", "pack": "nis2", "notApplicable": "Only for essential or important entities in the EU." },
+    { "id": "dora", "name": "DORA", "pack": "dora", "notApplicable": "Only for EU financial entities." },
+    { "id": "e8", "name": "Essential Eight (ML1)", "pack": "e8", "notApplicable": "For Australian organisations." },
+    { "id": "popia", "name": "POPIA (South Africa)", "pack": "popia", "notApplicable": "Only for organisations processing personal information in South Africa." },
+    { "id": "ins", "name": "Cyber insurance readiness", "pack": "ins", "notApplicable": "The client doesn't hold or plan cyber insurance." },
+    { "id": "gdpr32", "name": "GDPR / UK GDPR Article 32", "pack": "gdpr32", "notApplicable": "Only for organisations processing personal data in the UK or EU." },
+    { "id": "soc2", "name": "SOC 2 readiness", "pack": null, "wave": "v0.2" },
+    { "id": "dspt", "name": "NHS Data Security and Protection Toolkit", "pack": null, "wave": "v0.2" },
+    { "id": "cmmc-l1", "name": "CMMC Level 1", "pack": null, "wave": "v0.2" },
+    { "id": "glba", "name": "GLBA Safeguards Rule", "pack": null, "wave": "v0.2" }
+  ],
+
+  "rules": [
+    { "framework": "ce", "tier": "baseline", "when": { "region": ["UK"] }, "because": "UK organisation: Cyber Essentials is the UK baseline.", "possibly": "If the client operates in the UK: Cyber Essentials is the UK baseline." },
+    { "framework": "e8", "tier": "baseline", "when": { "region": ["AU"] }, "because": "Australian organisation: the Essential Eight (ML1) is the Australian baseline.", "possibly": "If the client operates in Australia: the Essential Eight (ML1) is the Australian baseline." },
+    { "framework": "cis-ig1", "tier": "baseline", "when": { "region": ["EU", "US", "ZA", "Other"] }, "because": "CIS v8.1 IG1 is the technical baseline outside the UK and Australia.", "possibly": "If the client operates outside the UK and Australia: CIS v8.1 IG1 is the technical baseline there." },
+    { "framework": "csf", "tier": "baseline", "alongside": true, "when": { "region": ["US"] }, "because": "US organisation: NIST CSF 2.0 is offered alongside CIS.", "possibly": "If the client operates in the US: NIST CSF 2.0 is offered alongside CIS." },
+
+    { "framework": "hipaa", "tier": "required", "when": { "all": [{ "region": ["US"] }, { "vertical": ["healthcare"] }] }, "because": "Healthcare in the US.", "possibly": "If the client is a healthcare organisation in the US: the HIPAA Security Rule applies." },
+    { "framework": "gdpr32", "tier": "required", "when": { "region": ["UK", "EU"] }, "because": "Processes personal data in the UK or EU: Article 32 (security of processing) applies.", "possibly": "If the client processes personal data in the UK or EU: Article 32 (security of processing) applies." },
+    { "framework": "pci", "tier": "required", "when": { "yes": "cards" }, "because": "Takes card payments.", "possibly": "If the client takes card payments: PCI DSS applies." },
+    { "framework": "dora", "tier": "required", "leads": true,
+      "when": { "all": [{ "region": ["EU"] }, { "any": [{ "vertical": ["finance"] }, { "yes": "regulatedFinancial" }] }] },
+      "unless": { "no": "regulatedFinancial" },
+      "because": "EU financial entity.",
+      "answered": { "regulatedFinancial": "You said the client is a regulated financial entity, and it operates in the EU: DORA applies." }, "possibly": "If the client is a financial entity in the EU: DORA applies.",
+      "confirm": "Confirm: is the client a financial entity in scope of DORA Article 2(1) (for example a bank, insurer, payment or investment firm), or an ICT third-party provider to one?" },
+    { "framework": "nis2", "tier": "required",
+      "when": { "all": [{ "region": ["EU"] }, { "any": [
+        { "yes": "nis2Entity" },
+        { "all": [{ "vertical": ["healthcare", "finance", "publicSector", "criticalInfra", "defence"] }, { "size": ["medium", "large"] }] } ] }] },
+      "unless": { "no": "nis2Entity" },
+      "because": "EU organisation in a NIS2 sector, medium-sized or larger.",
+      "answered": { "nis2Entity": "You said the client is an essential or important entity under NIS2, and it operates in the EU." }, "possibly": "If the client is an essential or important entity under NIS2 (an EU organisation in a NIS2 sector, medium-sized or larger): Article 21 applies.",
+      "confirm": "Confirm: is the client an essential or important entity under NIS2 (an Annex I or II sector, medium-sized or larger, or designated by the member state)?" },
+    { "framework": "popia", "tier": "required", "when": { "region": ["ZA"] }, "because": "Processes personal information in South Africa.", "possibly": "If the client processes personal information in South Africa: POPIA applies." },
+
+    { "framework": "ins", "tier": "recommended", "when": { "yes": "insurance" }, "because": "Holds or is renewing cyber insurance.", "possibly": "If the client holds or is renewing cyber insurance: insurers ask these questions." },
+    { "framework": "ce-plus", "tier": "recommended", "when": { "cert": ["ce-plus"] }, "because": "Holds or is working towards Cyber Essentials Plus.", "possibly": "If the client holds or is working towards Cyber Essentials Plus." },
+    { "framework": "ce-plus", "tier": "recommended", "when": { "all": [{ "region": ["UK"] }, { "vertical": ["finance", "retail", "publicSector", "legal", "defence"] }] },
+      "because": "UK client in a sector where customers, panels and insurers commonly ask for Cyber Essentials Plus.", "possibly": "If the client is a UK organisation in a sector where customers, panels and insurers commonly ask for Cyber Essentials Plus." },
+    { "framework": "ce-plus", "tier": "recommended", "when": { "all": [{ "region": ["UK"] }, { "yes": "publicSectorSupplier" }] }, "because": "UK public-sector contracts often ask for Cyber Essentials Plus.", "possibly": "If the client supplies the UK public sector: those contracts often ask for Cyber Essentials Plus." },
+    { "framework": "ce", "tier": "recommended", "when": { "cert": ["ce", "ce-plus"] }, "because": "Holds or is working towards Cyber Essentials.", "possibly": "If the client holds or is working towards Cyber Essentials." },
+    { "framework": "iso", "tier": "recommended", "when": { "cert": ["iso27001"] }, "because": "Holds or is working towards ISO 27001.", "possibly": "If the client holds or is working towards ISO 27001." },
+    { "framework": "iso", "tier": "recommended",
+      "when": { "any": [
+        { "all": [{ "region": ["UK", "AU"] }, { "vertical": ["healthcare", "finance", "legal"] }] },
+        { "all": [{ "region": ["EU"] }, { "vertical": ["healthcare", "finance", "legal", "defence"] }] },
+        { "all": [{ "region": ["Other"] }, { "vertical": ["healthcare", "finance", "defence"] }] } ] },
+      "because": "Customers in this sector commonly expect ISO 27001.", "possibly": "If the client is in a sector where customers commonly expect ISO 27001." },
+    { "framework": "csf", "tier": "recommended", "when": { "yes": "usFederalSupplier" }, "because": "Supplies the US federal government: NIST CSF 2.0 is the common reference.", "possibly": "If the client supplies the US federal government: NIST CSF 2.0 is the common reference." },
+
+    { "framework": "soc2", "tier": "recommended", "when": { "cert": ["soc2"] }, "because": "Holds or is working towards SOC 2.", "possibly": "If the client holds or is working towards SOC 2." },
+    { "framework": "dspt", "tier": "required", "when": { "all": [{ "region": ["UK"] }, { "vertical": ["healthcare"] }, { "yes": "publicSectorSupplier" }] }, "because": "UK healthcare supplier to the NHS.", "possibly": "If the client is a UK healthcare organisation that supplies the NHS." },
+    { "framework": "cmmc-l1", "tier": "required", "when": { "yes": "usFederalSupplier" }, "because": "US federal or DoD supplier (FAR 52.204-21).", "possibly": "If the client supplies the US federal government or DoD (FAR 52.204-21)." },
+    { "framework": "glba", "tier": "required", "when": { "all": [{ "region": ["US"] }, { "vertical": ["finance"] }] }, "because": "US financial institution: the FTC Safeguards Rule applies.", "possibly": "If the client is a US financial institution: the FTC Safeguards Rule applies." }
+  ],
+
+  "supersedes": [
+    { "framework": "nis2", "by": "dora", "when": { "yes": "regulatedFinancial" },
+      "because": "Covered by DORA for this entity (NIS2 Art 4).",
+      "override": "DORA is the sector-specific act for EU financial entities, so NIS2 Article 21 gives way to it. Tick NIS2 to report it as well." }
+  ],
+  "secondBaseline": "{lead} is this client’s lead baseline, so this second baseline is recommended rather than pre-selected.",
+  "alsoRelevant": "Also relevant, available on request.",
+
+  "fallbackBaseline": { "framework": "cis-ig1", "because": "No region confirmed yet: CIS v8.1 IG1 is the default technical baseline." },
+
+  "coverage": {
+    "lowShare": 0.15,
+    "text": "Liongard can evidence {n} of {m} {unit} for this client's stack",
+    "lowWarning": "Liongard can evidence under 15% of this framework for this client's stack: this will be mostly an attestation workbook."
+  }
+}
