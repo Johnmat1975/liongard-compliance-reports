@@ -1,0 +1,623 @@
+{
+  "schema": 1,
+  "id": "ce",
+  "key": "CE",
+  "name": "Cyber Essentials v3.3 (Danzell)",
+  "edition": "v3.3 (Danzell)",
+  "version": "2026.12",
+  "effective": "2026-04",
+  "reviewBy": "2027-06-01",
+  "regions": [
+    "UK"
+  ],
+  "verticals": [
+    "any"
+  ],
+  "unit": "requirements",
+  "assessor": "an IASME-licensed Certification Body",
+  "note": "Requirements for IT infrastructure, v3.3 (April 2026)",
+  "scope": "Certification scope is agreed with the Certification Body. Cloud services cannot be excluded from scope under v3.3.",
+  "groups": {
+    "A2": "A2 · Scope",
+    "A4": "A4 · Firewalls",
+    "A5": "A5 · Secure configuration",
+    "A6": "A6 · Security update management",
+    "A7": "A7 · User access control",
+    "A8": "A8 · Malware protection"
+  },
+  "strict": [
+    "mfa",
+    "privMfa"
+  ],
+  "report": {
+    "view": "table",
+    "rowNoun": "Requirement",
+    "refLabel": "Q = question numbers in IASME’s Danzell v16 self-assessment question set (numbers only; the question wording is IASME’s).",
+    "notOfficial": "Mapped to Cyber Essentials v3.3 terms. Not the IASME self-assessment, its marking or a certificate.",
+    "disclaimers": [
+      "The client’s board, or an equivalent senior person, approves and signs the self-assessment; this report does not answer it for them.",
+      "These results do not predict whether a Certification Body will certify the client.",
+      "Some answers in the question set are marked as automatic fail; the rows they relate to are flagged."
+    ],
+    "vocab": {
+      "label": "Nearest Cyber Essentials marking",
+      "owner": "assessor",
+      "map": {
+        "pass": "Compliant, if the assessor agrees",
+        "inpart": "Non-compliant until fixed (no partial answer)",
+        "fail": "Non-compliant",
+        "risk": "Non-compliant (no risk acceptance)",
+        "attested": "The client’s answer; the assessor marks it",
+        "awaiting": "Not yet answered",
+        "na": "Outside this report",
+        "noEvidence": "Not evidenced here"
+      },
+      "notes": {
+        "inpart": "The self-assessment has no partial answer: read IN PART as not met until it is fixed.",
+        "risk": "Cyber Essentials has no risk acceptance: an accepted risk is still a No answer.",
+        "attested": "A client statement recorded by the MSP; the Certification Body decides whether the answer is acceptable."
+      }
+    },
+    "lint": [
+      "Cyber Essentials ready",
+      "\\bCE ready\\b",
+      "\\bCE certified",
+      "Cyber Essentials certified",
+      "passed CE\\b",
+      "passed Cyber Essentials",
+      "will pass Cyber Essentials",
+      "Readiness Action Plan"
+    ]
+  },
+  "governance": [
+    {
+      "lcc": "LCC-GV-11",
+      "origin": "crosswalk",
+      "refs": [
+        "A2.R1"
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf"
+  ],
+  "corrections": [
+    {
+      "ref": "C8",
+      "control": "A8.R1",
+      "fields": [
+        "rating",
+        "gap"
+      ],
+      "affectsStatus": true,
+      "why": "The malware check tests managed Windows endpoints only, so it can't show protection on \"every in-scope device\": full → partial."
+    },
+    {
+      "ref": "C12",
+      "control": "A7.R4",
+      "fields": [
+        "tested",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: the 98% pass threshold text described the engine, not this report, which fails the requirement on any account without MFA."
+    },
+    {
+      "ref": "C12",
+      "control": "A7.R9",
+      "fields": [
+        "tested",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: the text cited source files."
+    },
+    {
+      "ref": "C12",
+      "control": "A8.R2",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: the text cited source files and raw field names."
+    },
+    {
+      "ref": "C12",
+      "control": "A8.R5",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: the text cited a skill file and raw field names."
+    },
+    {
+      "ref": "C13",
+      "control": "A4.R1",
+      "fields": [
+        "checks",
+        "tested",
+        "gap",
+        "proposedChecks"
+      ],
+      "affectsStatus": true,
+      "why": "The boundary check fails on licence, HA, health and warranty items, none of which is a Cyber Essentials firewall requirement (live review L17, F5). Now host firewall only; boundary firewalls wait for a check that a firewall exists and reports."
+    },
+    {
+      "ref": "C14",
+      "control": "A6.R1",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Unsupported firewall and router firmware belongs here, not under A4.R1 (live review L17, F5). Not scored until the engine has a firmware check (proposed fwFirmwareSupport)."
+    },
+    {
+      "ref": "C15",
+      "control": "A6.R3",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Wording: a patch result with no age or severity prints IN PART (roll-up rule R5, live review L17, F4)."
+    },
+    {
+      "ref": "C17",
+      "control": "A8.R1",
+      "fields": [
+        "context",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Context: the asset check (endpoints seen with no management) is shown beside A8.R1 and never scored there (live review L17, F3)."
+    },
+    {
+      "ref": "C18",
+      "control": null,
+      "fields": [
+        "assessor"
+      ],
+      "affectsStatus": false,
+      "why": "Spec 2026-12-01 S2a: the basis box labelled this field \"Who certifies\", which is false for frameworks with no certification. Rewritten to say who carries out a formal assessment."
+    },
+    {
+      "ref": "C21",
+      "control": "A6.R3",
+      "fields": [
+        "summary",
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S7c, S26: the automatic-fail note was \"(Unverified)\"; checked against IASME’s Danzell v16 question set (verification.md §1)."
+    },
+    {
+      "ref": "C21",
+      "control": "A6.R4",
+      "fields": [
+        "summary",
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S7c, S26: the automatic-fail note was \"Unverified\"; checked against IASME’s Danzell v16 question set (verification.md §1)."
+    },
+    {
+      "ref": "C21",
+      "control": "A7.R4",
+      "fields": [
+        "summary",
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S7c, S26: the automatic-fail note rested on a vendor summary; checked against IASME’s Danzell v16 question set (verification.md §1)."
+    },
+    {
+      "ref": "C12",
+      "control": "A2.R2",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "A4.R3",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "A5.R4",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "A6.R2",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "A7.R2",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "A7.R10",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C21",
+      "control": "A2.R1",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A2.R2",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A2.R3",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A4.R1",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A4.R2",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A4.R3",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A4.R4",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A4.R5",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A4.R6",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A4.R7",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A5.R1",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A5.R2",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A5.R3",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A5.R4",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A5.R5",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A5.R6",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A5.R7",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A5.R8",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A6.R1",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A6.R2",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A7.R1",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A7.R2",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A7.R3",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A7.R5",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A7.R6",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A7.R7",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A7.R8",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A7.R9",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A7.R10",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A8.R1",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A8.R2",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A8.R3",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A8.R4",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "C21",
+      "control": "A8.R5",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (CE): Danzell v16 question numbers checked (verification.md §1, V1-V3)."
+    },
+    {
+      "ref": "N1",
+      "control": "A4.R2",
+      "fields": [
+        "outside"
+      ],
+      "affectsStatus": false,
+      "why": "Re-check N1/M7 (2 Dec 2026): the outside-view type and owner were inferred and contradicted the row text; the row now states who closes it and with what evidence."
+    },
+    {
+      "ref": "N1",
+      "control": "A7.R9",
+      "fields": [
+        "outside"
+      ],
+      "affectsStatus": false,
+      "why": "Re-check N1/M7 (2 Dec 2026): the outside-view type and owner were inferred and contradicted the row text; the row now states who closes it and with what evidence."
+    },
+    {
+      "ref": "N1",
+      "control": "A8.R2",
+      "fields": [
+        "outside"
+      ],
+      "affectsStatus": false,
+      "why": "Re-check N1/M7 (2 Dec 2026): the outside-view type and owner were inferred and contradicted the row text; the row now states who closes it and with what evidence."
+    },
+    {
+      "ref": "N1",
+      "control": "A8.R5",
+      "fields": [
+        "outside"
+      ],
+      "affectsStatus": false,
+      "why": "Re-check N1/M7 (2 Dec 2026): the outside-view type and owner were inferred and contradicted the row text; the row now states who closes it and with what evidence."
+    },
+    {
+      "ref": "M6",
+      "control": "A7.R4",
+      "fields": [
+        "caveats"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    }
+  ],
+  "generatedFrom": {
+    "file": "src/main/engine/frameworks/ce.json",
+    "sha256": "c7242d6e82608ba99c43203eff9be14482c3bba40eebc3148e1e799441fdcc0c",
+    "opsPortal": "0.7.0"
+  }
+}
