@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP from the Ops Portal (index.html:6), tightened: nothing loads from the network, no plugins, no <base>, no form posts.
+     style-src keeps 'unsafe-inline' and img-src/font-src allow data: because the report preview is an
+     <iframe sandbox srcdoc>, which inherits this policy and carries inline CSS, data: images and data: fonts (D9). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Liongard Compliance Reports</title>
+<!-- Load order: tokens (the one colour source), fonts, Liongard chrome, then the app's screens. -->
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="liongard-theme.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="app-skip" href="#main">Skip to content</a>
+<!-- Top bar (navy, both themes): Home (the logo), a dev-only synthetic-data flag and the theme switch. The client
+     switcher, Settings and the rest of the navigation live in the left nav (UI review 2026-12-01 §2.7).
+     With no key only the logo shows (body.is-firstrun): every screen but Connect is locked (AC-01). -->
+<header class="app-bar">
+  <button type="button" class="app-bar-menu" id="navMenuBtn" aria-controls="appNav" aria-expanded="false">
+    <span>Menu</span>
+  </button>
+  <button type="button" class="app-brand" id="homeBtn" aria-label="Home: Liongard Compliance Reports">
+    <img src="logo.png" alt="" width="122" height="28"><span class="app-brand-t">Compliance Reports</span>
+  </button>
+  <span class="app-bar-sp"></span>
+  <span class="app-flag" id="synthFlag" hidden>Synthetic data · development</span>
+  <span id="themeSlot"></span>
+</header>
+<!-- The left nav sits between the header and main in the DOM (tab order: skip link, bar, nav, content); the shell
+     builds its items once from one NAV list (shell.js) and marks the current one with aria-current="page". -->
+<div class="app-frame">
+  <nav id="appNav" class="app-nav" aria-label="Main"></nav>
+  <div class="app-col">
+    <div class="app-banners" id="banners"></div>
+    <main id="main" tabindex="-1">
+      <div id="view" class="app-view"></div>
+    </main>
+    <footer class="app-foot">Evidence comes straight from Liongard with your read-only key. Reports are technical pre-assessments, never a certification.</footer>
+  </div>
+</div>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<!-- Shared vocabulary and the shell first, then one file per screen. WP12 (builder) and WP13 (history, brand) add
+     their screen scripts after these and register 'builder', 'history', 'brand'; until then the shell shows a
+     "later build" placeholder for those three. -->
+<script src="status.js"></script>
+<script src="shell.js"></script>
+<script src="lang-picker.js"></script><!-- must-fix language-picker: the one report-language control -->
+<script src="connect.js"></script>
+<script src="home.js"></script>
+<script src="client.js"></script>
+<script src="profile.js"></script>
+<script src="frameworks.js"></script>
+<script src="collect.js"></script>
+<script src="settings.js"></script>
+<!-- WP12: the report builder (S6) and Issue and export (S7). dialogs → outline → editor → preview → screen → issue. -->
+<script src="builder/dialogs.js"></script>
+<script src="builder/outline.js"></script>
+<script src="builder/editor.js"></script>
+<script src="builder/preview.js"></script>
+<script src="builder/screen.js"></script>
+<script src="builder/issue.js"></script>
+<script src="builder/exclusions.js"></script><!-- L22: accounts excluded from MFA counts -->
+<!-- WP13: Report history (S8: history, version, compare) and Brand (S9). After the builder: history reuses its exports. -->
+<script src="history.js"></script>
+<script src="drift.js"></script><!-- 3 Dec: drift report (what changed since the last report) -->
+<script src="brand.js"></script>
+</body>
+</html>

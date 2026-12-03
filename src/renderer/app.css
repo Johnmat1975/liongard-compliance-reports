@@ -1,0 +1,566 @@
+/* Screen styles for S0-S5 and S10 (WP11). Every class starts app- (UI §2: app- for the shell, rpt- for the report,
+   so report CSS in the preview iframe never collides with these). Colours only from tokens.css; no raw colours here
+   (test/renderer-contrast.test.js checks). Status colours mean status only, and every chip carries a word. */
+
+/* ---------- Page frame: bar on top, then the left nav and the content column side by side (UI review 2026-12-01 §2.1) ---------- */
+.app-frame{flex:1 0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}
+body.is-firstrun .app-frame{grid-template-columns:minmax(0,1fr)}
+.app-col{min-width:0;min-height:calc(100vh - var(--bar-h));display:flex;flex-direction:column}
+main{flex:1 0 auto;outline:none}
+/* One page container for every screen (§2.6): 1120px, centred in the content column, 32px gutters. The view is a size
+   container, so the builder's columns follow the room it really has (the nav takes some), not the window. */
+.app-view{max-width:1120px;margin:0 auto;padding:24px 32px 48px;container-type:inline-size;container-name:view}
+.app-foot{padding:14px 32px 20px;text-align:center;font-size:var(--fs-sm);color:var(--text-muted)}
+.app-banners{max-width:1120px;width:100%;margin:0 auto;padding:0 32px}
+.app-banners:not(:empty){padding-top:16px;display:grid;gap:8px}
+@media (max-width:620px){.app-view{padding:16px 16px 40px}.app-banners{padding:0 16px}}
+
+/* ---------- Left nav (§2): the v2 menu colour in both themes; tokens only ---------- */
+.app-nav{--nav-current-w:var(--nav-w);position:sticky;top:var(--bar-h);z-index:30;width:var(--nav-current-w);height:calc(100vh - var(--bar-h));display:flex;flex-direction:column;gap:6px;padding:12px;background:var(--chrome-menu);color:var(--chrome-menu-ink);border-right:1px solid var(--chrome-menu-edge);transition:width .15s ease}
+.app-nav :focus-visible{outline:var(--focus-w) solid var(--chrome-focus);outline-offset:-2px}
+.app-nav-top{display:flex;flex-direction:column;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--chrome-menu-line)}
+.app-nav-g{display:flex;flex-direction:column;gap:2px;padding-top:6px}
+.app-nav-g--workspace{margin-top:auto;padding-top:10px;border-top:1px solid var(--chrome-menu-line)}
+.app-nav-h{margin:0;padding:6px 10px 4px;font:700 var(--fs-xs)/1.2 var(--f-app);letter-spacing:.08em;text-transform:uppercase;color:var(--chrome-menu-muted);white-space:nowrap}
+.app-nav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.app-nav-b{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:100%;min-height:40px;display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:8px;font:400 15px/1.2 var(--f-app);color:var(--chrome-menu-ink);white-space:nowrap}
+.app-nav-b .app-ic{width:20px;height:20px}
+.app-nav-b:hover{background:var(--chrome-menu-hover);color:var(--chrome-focus)}
+.app-nav-b:focus-visible{outline:var(--focus-w) solid var(--chrome-focus);outline-offset:-2px}
+/* The active item: semantics and looks from one attribute. Gold bar + fill + white bold text; gold is never alone. */
+.app-nav-b[aria-current="page"]{background:var(--chrome-menu-active);color:var(--chrome-focus);font-weight:700;box-shadow:inset 3px 0 0 var(--accent)}
+.app-nav-l{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.app-nav-badge{margin-left:auto;min-width:22px;padding:1px 7px;border-radius:999px;font:700 12px/1.5 var(--f-app);text-align:center;background:var(--chrome-menu-active);color:var(--chrome-focus)}
+.app-nav-foot{padding-top:6px;border-top:1px solid var(--chrome-menu-line)}
+.app-nav-toggle{font-size:13.5px;color:var(--chrome-menu-muted)}
+.app-nav-toggle-ic{transition:transform .15s ease}
+
+/* New report: the primary job, a filled blue button (U4 fill, white text in both themes). */
+.app-nav-new{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:100%;min-height:40px;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;font:700 15px/1.2 var(--f-app);background:var(--action-fill);color:var(--on-action-fill);white-space:nowrap}
+.app-nav-new:hover{background:var(--action-fill-hover)}
+.app-nav-new:focus-visible{outline:var(--focus-w) solid var(--chrome-focus);outline-offset:2px}
+.app-nav-new .app-ic{width:20px;height:20px}
+.app-nav-new[aria-current="page"]{box-shadow:inset 3px 0 0 var(--accent)}
+.app-nav-step{margin-left:auto;padding:1px 7px;border-radius:999px;font:700 12px/1.5 var(--f-app);background:var(--chrome-menu-active);color:var(--on-action-fill)}
+
+/* Client switcher (§2.3): eyebrow, name, environment, chevron. Collapsed: a circle with the initials. */
+.app-nav-cw{position:relative}
+.app-nav-client{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:56px;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;border:1px solid var(--chrome-menu-line);color:var(--chrome-focus)}
+.app-nav-client:hover,.app-nav-client[aria-expanded="true"]{background:var(--chrome-menu-hover)}
+.app-nav-client:focus-visible{outline:var(--focus-w) solid var(--chrome-focus);outline-offset:-2px}
+.app-nav-client-ic{width:20px;height:20px;color:var(--chrome-menu-ink)}
+.app-nav-client-av{display:none}
+.app-nav-client-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.app-nav-eyebrow{font:700 var(--fs-xs)/1.2 var(--f-app);letter-spacing:.08em;text-transform:uppercase;color:var(--chrome-menu-muted)}
+.app-nav-client-n{font:700 15px/1.25 var(--f-app);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-nav-client-m{font-size:12px;line-height:1.3;color:var(--chrome-menu-ink)}
+.app-nav-client-chev{width:16px;height:16px;color:var(--chrome-menu-ink)}
+.app-nav-client.is-empty .app-nav-client-n{font-weight:400}
+/* The popover is a card (page colours, not menu colours), anchored under the switcher. Non-modal. */
+.app-nav-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:60;width:300px;max-width:calc(100vw - 24px);padding:12px 14px 14px;background:var(--surface-card);color:var(--text);border:1px solid var(--line-frame);border-radius:var(--radius-card);box-shadow:var(--shadow-pop);white-space:normal}
+.app-nav-pop :focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px}
+.app-nav-pop label{display:block;margin-bottom:4px}
+.app-nav-pop .app-search{width:100%;max-width:none}
+.app-nav-pop .app-hint{font-size:12.5px;margin:6px 0 4px}
+.app-nav-pop-h{margin:8px 0 4px;font:700 var(--fs-xs)/1.2 var(--f-app);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.app-nav-pop-list{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:300px;overflow:auto}
+.app-nav-pop-b{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:40px;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:6px 10px;border-radius:6px}
+.app-nav-pop-b:hover{background:var(--surface-sunken)}
+.app-nav-pop-b:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:-2px}
+.app-nav-pop-b.is-current{box-shadow:inset 3px 0 0 var(--action)}
+.app-nav-pop-n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-nav-pop-m{font-size:12.5px;color:var(--text-muted)}
+.app-nav-pop-a{margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.app-nav-pop-a .app-btn{width:100%}
+
+/* Rail (64px): the user's choice, a window under 1180px, and always on the builder and Issue (§2.5). Labels become
+   tooltips on hover and keyboard focus (WCAG 1.4.13; Esc hides them). Not at ≤ 900px, where the nav is a drawer. */
+@media (min-width:901px){
+  body:is(.nav-collapsed,.nav-narrow,.is-builder,[data-screen="builder"],[data-screen="issue"]) .app-nav{--nav-current-w:var(--nav-w-collapsed);padding:12px}
+  body:is(.nav-collapsed,.nav-narrow,.is-builder,[data-screen="builder"],[data-screen="issue"]) .app-nav :is(.app-nav-h,.app-nav-client-t,.app-nav-client-chev,.app-nav-client-ic,.app-nav-step){display:none}
+  body:is(.nav-collapsed,.nav-narrow,.is-builder,[data-screen="builder"],[data-screen="issue"]) .app-nav :is(.app-nav-b,.app-nav-new){justify-content:center;padding:8px 0;gap:0}
+  body:is(.nav-collapsed,.nav-narrow,.is-builder,[data-screen="builder"],[data-screen="issue"]) .app-nav .app-nav-client{min-height:40px;padding:4px 0;justify-content:center;border-color:transparent}
+  body:is(.nav-collapsed,.nav-narrow,.is-builder,[data-screen="builder"],[data-screen="issue"]) .app-nav .app-nav-client-av{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--chrome-menu-active);border:1px solid var(--chrome-menu-line);font:700 12px/1 var(--f-app);color:var(--chrome-focus)}
+  body:is(.nav-collapsed,.nav-narrow,.is-builder,[data-screen="builder"],[data-screen="issue"]) .app-nav .app-nav-pop{top:0;left:calc(100% + 10px)}
+  body:is(.nav-collapsed,.nav-narrow,.is-builder,[data-screen="builder"],[data-screen="issue"]) .app-nav .app-nav-badge{position:absolute;top:2px;right:2px;min-width:18px;padding:0 5px;font-size:11px;background:var(--action-fill);color:var(--on-action-fill)}
+  /* The label as a tooltip: off-screen until hover or keyboard focus (still the button's accessible name). */
+  body:is(.nav-collapsed,.nav-narrow,.is-builder,[data-screen="builder"],[data-screen="issue"]) .app-nav :is(.app-nav-b,.app-nav-new)>.app-nav-l{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);z-index:70;padding:5px 10px;border-radius:6px;background:var(--chrome-bar);color:var(--chrome-focus);font:700 13px/1.3 var(--f-app);box-shadow:var(--shadow-pop);clip-path:inset(50%);pointer-events:none;opacity:0}
+  body:is(.nav-collapsed,.nav-narrow,.is-builder,[data-screen="builder"],[data-screen="issue"]) .app-nav:not(.is-tips-off) :is(.app-nav-b,.app-nav-new):is(:hover,:focus-visible)>.app-nav-l{clip-path:none;opacity:1}
+  body.nav-collapsed .app-nav-toggle-ic{transform:rotate(180deg)}
+  /* Forced rail (narrow window, builder, Issue): there is nothing to expand into, so the toggle goes. */
+  body:is(.nav-narrow,.is-builder,[data-screen="builder"],[data-screen="issue"]) .app-nav-foot{display:none}
+}
+
+/* Menu button in the bar and the nav as an overlay drawer, only at ≤ 900px CSS width (high zoom). Esc closes it. */
+.app-bar-menu{display:none}
+@media (max-width:900px){
+  .app-frame{grid-template-columns:minmax(0,1fr)}
+  .app-nav{display:none;position:fixed;left:0;top:var(--bar-h);z-index:50;width:min(280px,calc(100vw - 32px));overflow-y:auto;box-shadow:var(--shadow-pop)}
+  body.nav-open .app-nav{display:flex}
+  .app-nav .app-nav-pop{position:static;width:auto;margin-top:6px}
+  .app-nav-foot{display:none}
+  .app-bar-menu{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--chrome-menu-line);font:700 13px/1 var(--f-app);color:var(--chrome-focus)}
+  .app-bar-menu:hover{background:var(--chrome-menu-hover)}
+  .app-bar-menu:focus-visible{outline:var(--focus-w) solid var(--chrome-focus);outline-offset:2px}
+}
+
+/* ---------- U4: filled primaries use --action-fill (a saturated blue with white text in both themes); --action stays
+   for links, outlines and focus. Overrides liongard-theme.css (loaded first). ---------- */
+.app-btn--primary{background:var(--action-fill);color:var(--on-action-fill)}
+.app-btn--primary:not(:disabled):hover{background:var(--action-fill-hover)}
+.app-lc--wide{background:var(--action-fill);color:var(--on-action-fill);border-color:var(--action-fill)}
+.app-lc--wide:hover{background:var(--action-fill-hover);border-color:var(--action-fill-hover)}
+.app-lc--wide .app-lc-d,.app-lc--wide .app-lc-ft{color:var(--on-action-fill)}
+.app-lc--wide .app-lc-ic{background:var(--on-action-fill);color:var(--action-fill)}
+.app-lc--wide:hover .app-lc-go{background:var(--on-action-fill);color:var(--action-fill)}
+/* Gold top rule on the hero card only; the other cards keep the plain frame (§2.9, gold for accents only). */
+.app-lc:not(.app-lc--wide){border-top:1px solid var(--line-frame);padding-top:19px}
+.app-lc:not(.app-lc--wide):hover{border-top-color:var(--action)}
+.app-step-n{background:var(--action-fill);color:var(--on-action-fill)}
+/* Theme switch, pressed option (a11y #5): a white chip with a navy icon on the bar; a filled chip in Settings. */
+.app-bar .app-theme-b[aria-pressed="true"]{background:var(--chrome-focus);color:var(--chrome-bar)}
+.app-theme-b[aria-pressed="true"]{background:var(--action-fill);color:var(--on-action-fill)}
+
+/* Page header: one h1 per screen, a lead line, actions on the right. */
+.app-head{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;justify-content:space-between;margin:4px 0 18px}
+.app-head-t{flex:1 1 420px;min-width:0}
+.app-head h1{font:700 var(--fs-h1)/1.2 var(--f-app);margin:0 0 4px;outline:none}
+h1[tabindex="-1"]:focus{outline:none}
+h1[tabindex="-1"]:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:4px}
+.app-lead{margin:0;color:var(--text-muted);max-width:80ch}
+.app-sub{font:700 var(--fs-lead)/1.3 var(--f-app);margin:24px 0 8px}
+.app-count{font-weight:400;color:var(--text-muted)}
+.app-hint{margin:6px 0;color:var(--text-muted);font-size:13.5px}
+.app-foot-note{margin:18px 0 0;color:var(--text-muted);font-size:13px}
+.app-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.app-actions--end{justify-content:flex-end;border-top:1px solid var(--line-soft);padding-top:16px;margin-top:20px}
+.app-card{background:var(--surface-card);border:1px solid var(--line-frame);border-radius:var(--radius-card);box-shadow:var(--shadow-lift);padding:18px 20px;margin:0 0 16px}
+.app-card>h2{font:700 var(--fs-lead)/1.3 var(--f-app);margin:0 0 8px}
+.app-tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font:700 var(--fs-xs)/1.6 var(--f-app);background:var(--action-tint);color:var(--action);vertical-align:2px}
+
+/* ---------- Status line, loading, empty ---------- */
+.app-status{margin:10px 0 0;min-height:1.4em;font-size:13.5px}
+.app-status:empty{min-height:0;margin:0}
+.app-status.is-error{color:var(--sev-crit-ink);font-weight:700}
+.app-loading{display:flex;align-items:center;gap:10px;padding:24px 4px;color:var(--text-muted)}
+.app-spin{width:18px;height:18px;border-radius:50%;border:2px solid var(--action-tint);border-top-color:var(--action);animation:app-spin 0.9s linear infinite}
+@keyframes app-spin{to{transform:rotate(360deg)}}
+.app-empty{padding:28px;text-align:center;background:var(--surface-card);border:1px dashed var(--line-frame);border-radius:var(--radius-card)}
+.app-empty h2{margin:0 0 6px;font:700 var(--fs-lead)/1.3 var(--f-app)}
+.app-empty .app-btn{margin-top:10px}
+
+/* ---------- Banners: icon + title + text + actions. Kind is in the words and icon too, not colour alone. ---------- */
+.app-banner{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:0 0 12px;border-radius:8px;border:1px solid var(--line-frame);border-left-width:4px;background:var(--surface-card)}
+.app-banner p{margin:0 0 4px}
+.app-banner p:last-child{margin-bottom:0}
+.app-banner-t{font-weight:700}
+.app-banner-b{min-width:0;flex:1}
+.app-banner-b .app-actions{margin-top:8px}
+.app-banner-ic{margin-top:2px}
+.app-banner--info{border-left-color:var(--action)} .app-banner--info .app-banner-ic{color:var(--action)}
+.app-banner--ok{border-left-color:var(--sev-ok)} .app-banner--ok .app-banner-ic{color:var(--sev-ok-ink)}
+.app-banner--warn{border-left-color:var(--sev-warn);background:var(--sev-warn-tint)} .app-banner--warn .app-banner-ic{color:var(--sev-warn-ink)}
+.app-banner--error{border-left-color:var(--sev-crit);background:var(--sev-crit-tint)} .app-banner--error .app-banner-ic{color:var(--sev-crit-ink)}
+.app-banner--warn,.app-banner--error{color:var(--text)}
+.app-list{margin:6px 0 0;padding-left:20px}
+
+/* ---------- Status chips: glyph + word, the colour is a third cue only ---------- */
+.app-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font:700 12px/1.6 var(--f-app);letter-spacing:.02em;white-space:nowrap;border:1px solid transparent}
+.app-chip-g{font-size:12px;line-height:1}
+.app-chip--ok{background:var(--sev-ok-tint);color:var(--sev-ok-ink);border-color:var(--sev-ok)}
+.app-chip--part{background:var(--sev-warn-tint);color:var(--sev-warn-ink);border-color:var(--sev-warn)}
+.app-chip--fail{background:var(--sev-crit-tint);color:var(--sev-crit-ink);border-color:var(--sev-crit)}
+.app-chip--risk{background:var(--surface-card);color:var(--sev-crit-ink);border:2px solid var(--sev-crit)}
+.app-chip--attest{background:var(--surface-card);color:var(--action);border:1px dotted var(--action)}   /* blue, never green (D19) */
+.app-chip--none{background:var(--sev-none-tint);color:var(--sev-none-ink);border:1px dashed var(--sev-none)}
+
+/* ---------- Wizard steps (Client → Profile → Frameworks → Evidence → Build) ---------- */
+.app-steps{margin:0 0 14px}
+.app-steps ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}
+.app-steps li{display:flex;align-items:center;font-size:13px;color:var(--text-muted)}
+.app-steps li+li::before{content:"";width:16px;height:1px;background:var(--line-frame);margin-right:6px}
+.app-steps-l{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;min-height:28px}
+.app-steps-n{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 var(--f-app);border:1px solid var(--line-input);color:var(--text-muted)}
+.app-steps .is-current{color:var(--text);font-weight:700}
+.app-steps .is-current .app-steps-l{border-bottom:3px solid var(--accent)}
+.app-steps .is-current .app-steps-n{background:var(--action-fill);border-color:var(--action-fill);color:var(--on-action-fill)}
+.app-steps-todo{margin-left:6px;font-size:12px;font-weight:400;color:var(--text-muted)}
+.app-steps .is-done .app-steps-n{background:var(--sev-ok-tint);border-color:var(--sev-ok);color:var(--sev-ok-ink)}
+.app-steps-b{all:unset;cursor:pointer;border-radius:var(--radius-control);color:var(--link)}
+.app-steps-b:hover{background:var(--action-tint)}
+.app-steps-b:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:1px}
+
+/* ---------- Forms ---------- */
+label{font-weight:700;font-size:13.5px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{font:15px/1.4 var(--f-app);color:var(--text);background:var(--surface-card);border:1px solid var(--line-input);border-radius:var(--radius-control);padding:7px 10px;min-height:var(--input-h)}
+textarea{width:100%;resize:vertical}
+input[aria-invalid=true]{border-color:var(--sev-crit);box-shadow:0 0 0 1px var(--sev-crit)}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;margin:0;accent-color:var(--action);flex:none}
+.app-fields{display:flex;flex-direction:column;gap:8px}
+.app-fields label,.app-field>label{display:block;margin-bottom:4px}
+.app-field{margin:10px 0}
+.app-inline{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.app-inline>label{margin:0}
+.app-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.app-grid2 input{width:100%}
+@media (max-width:620px){.app-grid2{grid-template-columns:1fr}}
+.app-search{width:100%;max-width:520px;font-size:16px!important}
+.app-search--sm{max-width:320px;font-size:14px!important}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+.app-qs{display:block}
+.app-q{background:var(--surface-card);border:1px solid var(--line-frame);border-radius:var(--radius-card);padding:14px 18px 12px;margin:0 0 12px}
+.app-q>legend{float:left;width:100%;padding:0;margin:0 0 10px;font:700 15px/1.3 var(--f-app)}
+.app-q>legend+*{clear:left}
+.app-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 14px}
+.app-opts--row{display:flex;flex-wrap:wrap;gap:6px 18px}
+.app-opts--scroll{max-height:240px;overflow:auto;padding:6px;border:1px solid var(--line-soft);border-radius:var(--radius-control);background:var(--surface-sunken)}
+.app-opt{display:flex;align-items:center;gap:8px;min-height:28px}
+.app-opt label{font-weight:400;font-size:14px;cursor:pointer}
+.app-opt--unsure{margin-bottom:8px}
+.app-opt--unsure label{font-weight:700}
+.app-check{display:flex;gap:8px;align-items:center}
+.app-intro{padding:16px 18px;margin:0 0 16px;border-radius:var(--radius-card);background:var(--action-tint);border:1px solid var(--line-frame)}
+.app-intro h2{margin:0 0 4px;font:700 var(--fs-lead)/1.3 var(--f-app)}
+.app-intro p{margin:0}
+.app-errors{padding:12px 16px;margin:0 0 14px;border:2px solid var(--sev-crit);border-radius:8px;background:var(--sev-crit-tint);outline:none}
+/* B3 (a11y #8): the summary takes focus after a failed Continue, so it shows a ring like everything else. */
+.app-errors:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.app-errors h2{margin:0 0 6px;font:700 15px/1.3 var(--f-app)}
+.app-errors ul{margin:0;padding-left:20px}
+.app-errors .app-link{color:var(--sev-crit-ink)}
+
+/* ---------- Rows (drafts) ---------- */
+.app-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.app-row{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--surface-card);border:1px solid var(--line-frame);border-radius:10px}
+.app-row-main{flex:1;min-width:0}
+.app-row-t{margin:0;font-weight:700}
+.app-row-m{margin:2px 0 0;color:var(--text-muted);font-size:13px}
+.app-choice{padding:16px 18px;margin:0 0 16px;border:2px solid var(--action);border-radius:var(--radius-card);background:var(--surface-card)}
+.app-choice h2{margin:0 0 4px;font:700 var(--fs-lead)/1.3 var(--f-app);outline:none}
+
+/* ---------- Client picker ---------- */
+.app-pick-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.app-pick-b{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;flex-direction:column;gap:2px;min-height:48px;padding:10px 14px;background:var(--surface-card);border:1px solid var(--line-frame);border-radius:10px}
+.app-pick-b:hover{border-color:var(--action);background:var(--surface-sunken)}
+.app-pick-b:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px}
+.app-pick-b.is-current{border-left:4px solid var(--action)}
+.app-pick-n{font-weight:700}
+.app-pick-m{font-size:13px;color:var(--text-muted)}
+
+/* ---------- Frameworks ---------- */
+.app-tier{margin:0 0 8px}
+.app-fws{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.app-fw{padding:14px 18px;background:var(--surface-card);border:1px solid var(--line-frame);border-radius:var(--radius-card)}
+.app-fw:has(input[type=checkbox]:checked){border-color:var(--action);box-shadow:inset 4px 0 0 var(--action)}
+.app-fw.is-off{background:var(--surface-sunken);border-style:dashed}
+.app-fw-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.app-fw-n{font:700 15.5px/1.3 var(--f-app);cursor:pointer}
+.app-fw.is-off .app-fw-n{cursor:default}
+.app-fw-v{margin-left:auto;font:400 12px var(--f-mono);color:var(--text-muted)}
+.app-fw p{margin:6px 0 0}
+.app-fw-why,.app-fw-confirm{font-size:14px}
+.app-fw-cov{font-size:13.5px;color:var(--text-muted)}
+.app-fw-due{font-size:13px;color:var(--sev-warn-ink);font-weight:700}
+.app-fw .app-banner{margin:8px 0 0}
+.app-fw-prim{margin-top:8px}
+.app-fw-reason{margin-top:10px}
+.app-fw-both{font-weight:700}
+.app-tier--notApplicable .app-fw:not(:has(input:checked)){background:var(--surface-sunken)}
+
+/* ---------- Collect evidence ---------- */
+.app-collect progress{width:100%;height:10px;accent-color:var(--action);margin-top:6px}
+.app-parts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.app-part{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 12px;border:1px solid var(--line-soft);border-radius:8px;background:var(--surface-sunken)}
+.app-part-l{flex:1;min-width:200px;font-weight:700}
+.app-part-e{flex-basis:100%;margin:0;color:var(--sev-crit-ink);font-size:13px}
+/* B2: the reason beside a "Couldn't read (403)" chip in the Evidence by area table. */
+.app-secret{display:flex;gap:6px;align-items:stretch}
+.app-secret input{flex:1 1 auto;min-width:0}
+.app-reveal{flex:none;min-width:64px}
+.app-cov-e{color:var(--sev-crit-ink);font-size:13px}
+.app-paused:empty{display:none}
+.app-paused{margin-top:10px}
+.app-details{margin-top:12px}
+.app-details summary{cursor:pointer;font-weight:700;min-height:24px}
+.app-legend{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:10px 0 0;align-items:center}
+.app-legend dd{margin:0;font-size:13.5px;color:var(--text-muted)}
+
+/* ---------- Tables ---------- */
+.app-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+.app-table caption{text-align:left;font-weight:700;padding:0 0 6px}
+.app-table th,.app-table td{padding:var(--row-pad) 10px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:middle}
+.app-table thead th{background:var(--surface-sunken);font-size:13px;color:var(--text-muted)}
+.app-table tbody th{font-weight:700}
+.app-num{text-align:right!important;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* ---------- Settings ---------- */
+.app-kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0}
+.app-kv dt{color:var(--text-muted);font-size:13.5px}
+.app-kv dd{margin:0}
+
+/* ---------- Dialog (native <dialog>; showModal traps focus, Esc closes) ---------- */
+.app-dialog{max-width:520px;width:calc(100vw - 32px);padding:22px 24px;border:1px solid var(--line-frame);border-radius:var(--radius-card);background:var(--surface-card);color:var(--text);box-shadow:var(--shadow-pop)}
+.app-dialog::backdrop{background:rgba(5,20,35,.5)}
+.app-dialog h2{margin:0 0 10px;font:700 18px/1.3 var(--f-app)}
+.app-dialog-b p{margin:0 0 8px}
+.app-dialog-a{justify-content:flex-end;margin-top:18px}
+
+/* ===================================================================================================================
+   Report builder S6 and Issue and export S7 (WP12). app-bld- prefix. Tokens only; the preview paper is always light.
+   Three panes on wide windows: outline | editor | preview. Below 1280px the preview becomes a toggle (spec S6).
+   Each pane scrolls on its own under the sticky bar; nothing sticky sits inside a pane, so focus is never hidden
+   (WCAG 2.4.11). Every control here is at least 24×24px (WCAG 2.5.8, AC-26).
+   =================================================================================================================== */
+body.is-builder .app-view{max-width:none;padding:16px 32px 24px}
+body.is-builder .app-banners{max-width:none}
+.app-bld{display:grid;grid-template-columns:minmax(260px,300px) minmax(380px,1fr) minmax(420px,1fr);gap:12px;align-items:start}
+.app-bld-pane{position:sticky;top:calc(var(--bar-h) + 8px);max-height:calc(100vh - var(--bar-h) - 16px);overflow:auto;background:var(--surface-card);border:1px solid var(--line-frame);border-radius:var(--radius-card);padding:12px 14px 16px;scroll-padding-top:12px}
+.app-bld-pane-t{font:700 var(--fs-lead)/1.3 var(--f-app);margin:0 0 8px;outline:none}
+.app-bld-pane-t:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:3px}
+.app-bld-sub{font:700 13px/1.3 var(--f-app);text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);margin:14px 0 6px}
+.app-bld-pvtoggle{display:none}
+/* §2.6: columns follow the content width (the view is a size container), not the window: 3 at ≥ 1100px, 2 from 700. */
+@container view (max-width:1099px){
+  .app-bld{grid-template-columns:minmax(240px,280px) minmax(0,1fr)}
+  .app-bld-pvtoggle{display:inline-flex}
+  .app-bld-preview{display:none}
+  .app-bld.is-pv-open .app-bld-preview{display:block;grid-column:1/-1;position:static;max-height:none}
+}
+@container view (max-width:699px){.app-bld{grid-template-columns:1fr}.app-bld-pane{position:static;max-height:none}}
+
+/* Toolbar: the save line ("Draft · saved 10:44") is plain text; the live region announces once per save. */
+.app-bld-status{margin:0;font-size:13px;color:var(--text-muted);min-height:24px;display:flex;align-items:center}
+.app-bld-status.is-error{color:var(--sev-crit-ink);font-weight:700}
+.app-bld-hasw{border-color:var(--sev-warn)!important;color:var(--sev-warn-ink)!important;background:var(--sev-warn-tint)!important}
+.app-bld-note:empty{display:none}
+.app-bld-banners:empty{display:none}
+
+/* ---------- Outline: sections ---------- */
+.app-bld-secs{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.app-bld-sec{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:4px 4px 4px 0;border-radius:8px}
+.app-bld-sec.is-current{background:var(--action-tint)}
+.app-bld-sec.is-off .app-bld-sec-t{color:var(--text-muted)}
+.app-bld-sec-b{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 0;min-width:0;min-height:32px;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:6px;font-weight:700;font-size:13.5px}
+.app-bld-sec-b:hover{background:var(--surface-sunken)}
+.app-bld-sec-b:focus-visible,.app-bld-ctl:focus-visible,.app-bld-mv-b:focus-visible,.app-bld-flt:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:1px}
+.app-bld-sec-b[aria-current="true"]{box-shadow:inset 3px 0 0 var(--action)}
+.app-bld-sec-c{display:flex;align-items:center;gap:6px;margin-left:auto}
+.app-bld-sw{display:inline-flex;align-items:center;gap:6px;min-height:24px}
+.app-bld-sw input{width:20px;height:20px}
+.app-bld-hint{flex:1 0 100%;padding:0 8px 2px;font-size:var(--fs-sm);color:var(--text-muted)}
+.app-bld-lock{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-sm);color:var(--text-muted)}
+.app-bld-lock .app-ic{width:14px;height:14px}
+.app-bld-off{font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;color:var(--text-muted)}
+.app-bld-mv{display:inline-flex;gap:2px}
+.app-bld-mv-b{all:unset;box-sizing:border-box;cursor:pointer;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line-input);border-radius:var(--radius-control);background:var(--surface-card);color:var(--text);font-weight:700}
+.app-bld-mv-b:hover:not(:disabled){border-color:var(--action);background:var(--action-tint)}
+.app-bld-mv-b:disabled{cursor:default;opacity:.45}
+.app-bld-badge{display:inline-block;padding:0 7px;border-radius:999px;font:700 var(--fs-xs)/1.7 var(--f-app);background:var(--action-tint);color:var(--action);white-space:nowrap}
+
+/* ---------- Outline: filters and controls ---------- */
+.app-bld-filters{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.app-bld-flt{all:unset;box-sizing:border-box;cursor:pointer;min-height:28px;display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border:1px solid var(--line-input);border-radius:999px;font-size:13px;font-weight:700;background:var(--surface-card);color:var(--text)}
+.app-bld-flt[aria-pressed="true"]{background:var(--action-fill);border-color:var(--action-fill);color:var(--on-action-fill)}
+.app-bld-flt:disabled{cursor:default;opacity:.5}
+.app-bld-flt-n{font:400 12px var(--f-mono)}
+.app-bld-fw-t{font:700 13.5px/1.3 var(--f-app);margin:12px 0 4px}
+.app-bld-ctls{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.app-bld-ctl{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:36px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;padding:5px 8px;border-radius:6px;font-size:13px}
+.app-bld-ctl:hover{background:var(--surface-sunken)}
+.app-bld-ctl.is-current{background:var(--action-tint);box-shadow:inset 3px 0 0 var(--action)}
+.app-bld-ctl-id{font-weight:700;white-space:nowrap}
+.app-bld-ctl-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-bld-ctl-m{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.app-bld-ctl-m .app-chip{font-size:11px;padding:0 7px}
+.app-bld-empty{padding:12px;color:var(--text-muted);text-align:center;border:1px dashed var(--line-frame);border-radius:8px}
+
+/* ---------- Editor ---------- */
+.app-bld-ed-h{margin:0 0 10px}
+.app-bld-ed-t{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px}
+.app-bld-box-t{display:flex;align-items:center;gap:6px;font:700 14px/1.3 var(--f-app);margin:0 0 8px}
+.app-bld-box-t .app-ic{width:15px;height:15px;color:var(--text-muted)}
+.app-bld-locked{padding:12px 14px;margin:0 0 14px;border:1px solid var(--line-frame);border-left:4px solid var(--sev-none);border-radius:8px;background:var(--surface-sunken)}
+.app-bld-mspbox{padding:12px 14px;margin:0 0 14px;border:1px solid var(--line-frame);border-left:4px solid var(--action);border-radius:8px;background:var(--surface-card)}
+.app-bld-kv{grid-template-columns:minmax(110px,max-content) 1fr;align-items:start}
+.app-bld-kv dd{font-size:14px}
+.app-bld-checks-t th[scope=row]{font-weight:700}
+.app-bld-ev{display:block;font-weight:400;font-size:12.5px;color:var(--text-muted)}
+.app-bld-pre{white-space:pre-wrap;font-size:13.5px}
+.app-bld-cards{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.app-bld-card{padding:10px 12px;border:1px solid var(--line-soft);border-radius:8px;background:var(--surface-sunken)}
+.app-bld-card h4{margin:0 0 2px;font:700 14.5px/1.3 var(--f-app)}
+.app-bld-rows{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.app-bld-rowi{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 0;border-bottom:1px solid var(--line-soft)}
+.app-bld-rowi-t{flex:1 1 240px;min-width:0}
+.app-bld-linked h4{margin:12px 0 4px;font:700 13.5px/1.3 var(--f-app)}
+.app-bld-editor textarea{min-height:120px}
+
+/* Linter warnings beside the text (D12): an icon, the message in words, and Acknowledge. */
+.app-bld-warns{outline:none}
+.app-bld-warns:empty{display:none}
+.app-bld-wlist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.app-bld-w{display:flex;gap:8px;padding:8px 10px;border:1px solid var(--sev-warn);border-left-width:4px;border-radius:8px;background:var(--sev-warn-tint);color:var(--text)}
+.app-bld-w.is-acked{border-color:var(--line-frame);background:var(--surface-sunken)}
+.app-bld-w-ic{margin-top:2px;color:var(--sev-warn-ink)}
+.app-bld-w.is-acked .app-bld-w-ic{color:var(--sev-ok-ink)}
+.app-bld-w-b{flex:1;min-width:0}
+.app-bld-w-m{margin:0 0 4px;font-size:13.5px}
+.app-bld-w .app-btn{min-height:30px;padding:4px 12px;font-size:13px}
+
+/* ---------- Preview: paper on the desk, always light ---------- */
+.app-bld-pv-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.app-bld-pv-s{margin:0 0 8px}
+.app-bld-paper{color-scheme:light;background:var(--surface-sunken);border:1px solid var(--line-frame);border-radius:8px;overflow:hidden}
+.app-bld-frame{display:block;width:100%;height:calc(100vh - var(--bar-h) - 120px);min-height:480px;border:0;background:var(--surface-card)}
+.app-bld.is-pv-open .app-bld-frame{height:80vh}
+
+/* ---------- Dialog forms ---------- */
+.app-bld-dialog{max-width:640px;max-height:calc(100vh - 32px);overflow:auto}
+.app-bld-form .app-field{margin:12px 0}
+.app-bld-form input:not([type=checkbox]):not([type=radio]),.app-bld-form select{width:100%}
+.app-bld-fs{margin:12px 0;outline:none}
+.app-bld-fs>legend,.app-bld-legend{font:700 13.5px/1.3 var(--f-app);padding:0;margin:0 0 6px}
+.app-bld-checks{display:grid;gap:4px;max-height:200px;overflow:auto;padding:6px;border:1px solid var(--line-soft);border-radius:var(--radius-control);background:var(--surface-sunken)}
+.app-bld-req{font-weight:400;color:var(--text-muted)}
+.app-bld-ferr{margin:4px 0 0;color:var(--sev-crit-ink);font-weight:700;font-size:13px}
+.app-bld-form [aria-invalid=true]{border-color:var(--sev-crit)}
+
+/* ---------- S7 pre-flight ---------- */
+.app-bld-pf{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.app-bld-pf-i{padding:10px 12px;border:1px solid var(--line-frame);border-left-width:4px;border-radius:8px}
+.app-bld-pf-i.is-block{border-left-color:var(--sev-crit);background:var(--sev-crit-tint)}
+.app-bld-pf-i.is-warn{border-left-color:var(--sev-warn);background:var(--sev-warn-tint)}
+.app-bld-pf-m{margin:0}
+.app-bld-pf-k{font-weight:700}
+.app-bld-pf-items{margin:6px 0 0;padding-left:20px;display:grid;gap:2px}
+.app-bld-pf-items li{font-size:13.5px}
+.app-bld-fix{margin-left:8px}
+
+/* ---------- WP13: Report history (S8) and Brand (S9). Colours from tokens only; the brand swatches take their colours
+   from main's brand slot at run time (they show the report paper, which is always light). ---------- */
+.app-hist{list-style:none;margin:0;padding:0}
+.app-hist-card>h2{margin-bottom:2px}
+.app-hist-state{margin:6px 0}
+.app-tag--draft{background:var(--surface-sunken);color:var(--text-muted)}
+.app-hist .app-tag{margin-left:0}
+.app-hist-vers{margin-top:10px}
+.app-hist-run{margin-top:12px;padding:12px 14px;border:1px solid var(--line-frame);border-radius:10px;background:var(--surface-sunken)}
+.app-hist-run progress{width:100%;max-width:420px}
+.app-hist-note:empty{display:none}
+.app-hist-note{margin-top:10px}
+.app-hist-frame{display:block;width:100%;height:80vh;min-height:480px;border:0;background:var(--surface-card)}
+.app-hist-jump ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 16px;padding:0}
+.app-hist-bucket h2:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:4px}
+.app-block{display:block;font-weight:400}
+.app-mono{font-family:var(--f-mono);font-size:13px;word-break:break-all}
+.app-br-issues:empty{display:none}
+.app-br-issues{margin-bottom:16px}
+.app-br-plate{display:flex;align-items:center;justify-content:flex-start;min-height:72px;padding:12px 16px;border:1px dashed var(--line-input);border-radius:10px;color-scheme:light;background:var(--grey-50)}
+.app-br-plate--empty{color:var(--text-muted)}
+.app-br-plate--empty span{color:var(--grey-600)}
+.app-br-img{display:block;max-height:72px;max-width:min(320px,100%);height:auto;width:auto}
+.app-br-note:empty{display:none}
+.app-br-note{margin-top:10px}
+.app-br-alt{margin-top:12px;border-top:1px solid var(--line-soft);padding-top:8px}
+.app-br-alt input[type=text]{width:min(520px,100%)}
+#brName,#brPrepName,#brPrepRole{width:min(520px,100%)}
+#brColor{width:12ch;font-family:var(--f-mono)}
+#brColorPick{width:44px;height:32px;padding:0;border:1px solid var(--line-input);border-radius:var(--radius-control);background:none}
+#brDisc{width:100%;max-width:80ch}
+.app-br-live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0 4px;color-scheme:light}
+@media (max-width:760px){.app-br-live{grid-template-columns:1fr}}
+.app-br-cover{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:120px;padding:16px;border-radius:8px;border:1px solid var(--line-frame)}
+.app-br-eyebrow{font:700 12px/1.3 var(--f-app);letter-spacing:.06em;text-transform:uppercase}
+.app-br-title{font:700 18px/1.25 var(--f-app)}
+.app-br-paper{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:8px;border:1px solid var(--line-frame);color:var(--grey-800)}
+.app-br-head{font:700 17px/1.3 var(--f-app);padding-bottom:4px;align-self:flex-start}
+.app-br-th{font:700 13px/1.3 var(--f-app);padding:6px 8px;border-radius:4px}
+.app-br-fixed{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.app-br-fixed-t{font-size:12.5px;color:var(--grey-600);width:100%}
+.app-br-sw{display:inline-block;min-width:44px;padding:2px 8px;border:1px solid var(--line-frame);border-radius:4px;font:700 15px/1.4 var(--f-app);text-align:center}
+.app-br-msgs{margin:8px 0 0}
+.app-hint.is-error{color:var(--sev-crit-ink);font-weight:700}
+
+/* ---------- Screen fixes (UI review 2026-12-01 U2, U5, U7, U9, U10). Colours from tokens.css only. ---------- */
+/* Scope switch: This client / All clients (a pair of pressed-state buttons). */
+.app-seg{display:inline-flex;padding:3px;gap:2px;border:1px solid var(--line-input);border-radius:999px;background:var(--surface-card)}
+.app-seg-b{all:unset;box-sizing:border-box;cursor:pointer;min-height:30px;padding:4px 14px;border-radius:999px;font:700 13px/1.6 var(--f-app);color:var(--text-muted)}
+.app-seg-b:hover{color:var(--text);background:var(--surface-sunken)}
+.app-seg-b[aria-pressed="true"]{background:var(--action-fill);color:var(--on-action-fill)}
+.app-seg-b:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px}
+/* Drafts / history table: the title button opens the row; its hit area stretches over the whole row. */
+.app-dt-wrap{background:var(--surface-card);border:1px solid var(--line-frame);border-radius:var(--radius-card);overflow:visible}
+.app-dt{margin:0}
+.app-dt thead th{white-space:nowrap}
+.app-dt thead th:first-child{border-top-left-radius:var(--radius-card)}
+.app-dt thead th:last-child{border-top-right-radius:var(--radius-card)}
+.app-dt tbody tr:last-child>*{border-bottom:0}
+.app-dt-row{position:relative}
+.app-dt-row:hover{background:var(--surface-sunken)}
+.app-dt-t{font-weight:700;min-width:200px}
+.app-dt-open{all:unset;box-sizing:border-box;cursor:pointer;color:var(--text);font-weight:700}
+.app-dt-open::after{content:"";position:absolute;inset:0}
+.app-dt-row:hover .app-dt-open{color:var(--action);text-decoration:underline}
+.app-dt-open:focus-visible{outline:none}
+.app-dt-row:has(.app-dt-open:focus-visible){box-shadow:inset 0 0 0 var(--focus-w) var(--focus)}
+.app-dt-fw{max-width:260px}
+.app-dt td,.app-dt th{white-space:normal}
+.app-dt-act{width:44px;text-align:right}
+.app-more{position:relative;z-index:2;display:inline-block}
+.app-more-b{all:unset;box-sizing:border-box;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:var(--radius-control);border:1px solid transparent;color:var(--text);font:700 18px/1 var(--f-app)}
+.app-more-b:hover,.app-more-b[aria-expanded="true"]{border-color:var(--line-input);background:var(--surface-card)}
+.app-more-b:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:1px}
+.app-more-pop{position:absolute;right:0;top:calc(100% + 4px);z-index:20;min-width:180px;padding:6px;background:var(--surface-card);border:1px solid var(--line-frame);border-radius:10px;box-shadow:var(--shadow-pop);text-align:left}
+.app-more-i{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:8px 10px;border-radius:6px;font:400 14px/1.4 var(--f-app);color:var(--text)}
+.app-more-i:hover{background:var(--surface-sunken)}
+.app-more-i:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:-2px}
+.app-more-i.is-danger{color:var(--sev-crit-ink)}
+.app-dt .app-tag{margin-left:0;white-space:nowrap}
+.app-dialog input[type=text]{width:100%;box-sizing:border-box}
+.app-tag--todo{background:var(--sev-warn-tint);color:var(--sev-warn-ink)}
+/* A quiet button: secondary actions in a busy toolbar (Delete draft…). */
+.app-btn--quiet{background:transparent;color:var(--text-muted);border-color:transparent}
+.app-btn--quiet:not(:disabled):hover{color:var(--sev-crit-ink);border-color:var(--sev-crit);background:var(--sev-crit-tint)}
+/* U10: a required section is one lock icon with a tooltip. */
+.app-bld-req{width:24px;height:24px;justify-content:center;cursor:help}
+.app-bld-req .app-ic{width:15px;height:15px}
+/* U5: the loading layer over the print preview until the frame has loaded. */
+.app-bld-paper{position:relative}
+.app-bld-pv-veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--surface-sunken);color:var(--text-muted);font-weight:700}
+.app-bld-pv-veil[hidden]{display:none}
+.app-dt .app-num{font-family:var(--f-app)}
+.app-dt .app-tag{font-size:var(--fs-sm)}
+.app-more:has(.app-more-b[aria-expanded="true"]){z-index:30}
+/* Home: the hero, then the three remaining cards share the row (Settings moved to the nav, UI review Q2). */
+@container view (min-width:760px){.app-launcher{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Must-fix language-picker (lang-picker.js): one report-language row, shown on Profile, Frameworks, the builder header
+   and Issue and export. Colours from tokens.css only, so light and dark both work. */
+.app-lang{margin:12px 0;padding:10px 14px;border:1px solid var(--line-soft);border-radius:var(--radius-card);background:var(--surface-sunken);color:var(--text)}
+.app-lang-line{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px}
+.app-lang-k{font-weight:700}
+.app-lang-v{overflow-wrap:anywhere}
+.app-lang-change{min-height:24px;min-width:24px}
+.app-lang-hint{margin:4px 0 0}
+.app-lang-box{margin-top:8px}
+.app-lang-box .app-field{margin:4px 0}
+.app-lang-sel{max-width:100%}
+.app-lang-sec{margin:18px 0}
+.app-card .app-lang{margin:4px 0 0}
+
+/* Must-fix one-report-per-framework: the report layout choice (Frameworks step, Builder cover, Issue) and the preview's
+   framework switcher. Tokens only, so both themes work. */
+.app-layout{margin:12px 0;padding:10px 14px;border:1px solid var(--line-soft);border-radius:var(--radius-card);background:var(--surface-sunken);color:var(--text)}
+.app-layout legend{font-weight:700;padding:0 4px}
+.app-layout .app-opt{margin:4px 0}
+.app-bld-pv-fw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.app-bld-pv-fw[hidden]{display:none}
+.app-bld-pv-fw-b{min-height:32px;padding:4px 12px}
+.app-bld-pv-fw-b[aria-pressed="true"]{background:var(--action-fill);border-color:var(--action-fill);color:var(--on-action-fill)}
+/* Drift report (drift.js) */
+.app-drift-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.app-drift-kpi{border:1px solid var(--line-frame);border-radius:var(--radius-card);padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text-muted)}
+.app-drift-n{font:800 26px/1 var(--f-app);color:var(--text)}
+.app-drift-kpi--bad .app-drift-n{color:var(--sev-crit-ink)}
+.app-drift-kpi--good .app-drift-n{color:var(--sev-ok-ink)}
+.app-drift-line{margin:0 0 4px}
+.app-drift-progress{width:100%}

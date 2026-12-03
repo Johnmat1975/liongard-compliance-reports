@@ -1,0 +1,154 @@
+/* Design tokens: the one source of truth for colour, type and size. Loaded first.
+   Three layers: primitives (raw palette) -> semantic tokens (what a colour means) -> component sizes.
+   Every colour token is written once as light-dark(light, dark); the theme switch below only flips
+   color-scheme, so dark mode is defined in exactly one place.
+   Older variable names (--crit, --warn, --navy-2, --gold ...) are kept as aliases at the bottom so
+   inline styles in the views keep working. New code should use the semantic names. */
+
+/* ---------- Theme switch: OS preference unless the user picked one (data-theme on <html>) ---------- */
+:root{color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+
+:root{
+  /* ---------- Primitives: the Command Centre palette (navy chrome, blue actions), app-wide since 27 Nov 2026 ---------- */
+  --navy-900:#0B1F3A;   /* top bar */
+  --slate-600:#132B4F;  /* side menu */
+  --blue-600:#2457C5;   /* actions and links (AA on white) */
+  --blue-700:#1C47A6;
+  --blue-100:#E8EEFC;
+  --grey-50:#f5f7f9; --grey-100:#eef0f2; --grey-150:#eef1f4; --grey-200:#e1e5ea; --grey-300:#cfd6de;
+  --grey-500:#7b8c9f; --grey-600:#595959; --grey-800:#333333;
+  --red-600:#d52801; --red-100:#fbe9e5; --red-900:#8e2a12;
+  --amber-500:#e09a0b; --amber-700:#b57a00; --amber-100:#fdf4df;
+  --green-500:#70b558; --green-700:#4f8f3a; --green-100:#f1f8ee;
+
+  /* ---------- Semantic: surfaces, text, lines ---------- */
+  --surface-page:  light-dark(#F3F5F9, #0A111D);
+  --surface-card:  light-dark(#FFFFFF, #111A2A);
+  --surface-sunken:light-dark(#F7F9FC, #0E1625);   /* table heads, inputs, hover */
+  --text:          light-dark(#0E1B2E, #E5EBF4);
+  --text-muted:    light-dark(#5B6B82, #93A3BA);
+  --line-soft:     light-dark(#E1E7EF, #22314A);  /* rules inside a card */
+  --line-frame:    light-dark(#D5DDE8, #2A3B57);  /* the visible frame round a card */
+  --shadow-lift:   0 1px 2px light-dark(rgba(14,27,46,.06), rgba(0,0,0,.4)), 0 4px 16px light-dark(rgba(14,27,46,.05), transparent);
+  --shadow-pop:    0 10px 30px light-dark(rgba(5,44,72,.22), rgba(0,0,0,.5));
+
+  /* ---------- Semantic: chrome ---------- */
+  --chrome-bar:    var(--navy-900);                         /* same in both themes, like Liongard */
+  --chrome-menu:   var(--slate-600);                        /* v2 menu #132B4F in both themes (UI review 2026-12-01 Q6) */
+  /* Left nav (UI review 2026-12-01 §2.4, §2.8): text, hover and active fills on the menu, and a white focus ring
+     (the blue ring is 2.18:1 on #132B4F; white is 14.1:1). The same in both themes, like the menu itself. */
+  --chrome-menu-ink:    rgba(255,255,255,.78);
+  --chrome-menu-muted:  rgba(255,255,255,.6);              /* group headings and the client's environment line */
+  --chrome-menu-hover:  rgba(255,255,255,.06);
+  --chrome-menu-active: rgba(255,255,255,.12);
+  --chrome-menu-line:   rgba(255,255,255,.14);             /* rules inside the menu */
+  --chrome-focus:       #ffffff;
+  --chrome-menu-edge:   light-dark(transparent, var(--line-frame));   /* dark: 1px edge, the menu is 1.10:1 on the page */
+
+  /* ---------- Semantic: actions ---------- */
+  --action:        light-dark(var(--blue-600), #7EA6FF);
+  --action-hover:  light-dark(var(--blue-700), #A3C0FF);
+  --action-tint:   light-dark(var(--blue-100), #14234A);
+  --on-action:     light-dark(#ffffff, #0B1F3A);            /* text on a filled blue button */
+  /* U4 (UI review 2026-12-01): filled primary buttons. --action is a light blue in dark mode (links, outlines, focus),
+     which made filled buttons look disabled; fills use a saturated blue with white text in both themes (5.4:1 dark). */
+  --action-fill:       light-dark(var(--blue-600), #2F63D6);
+  --action-fill-hover: light-dark(var(--blue-700), #2655BE);
+  --on-action-fill:    #ffffff;
+  --link:          light-dark(var(--blue-600), #7EA6FF);   /* a11y 15: blue-700 passes on the grey page too (6.17) */
+  --focus:         var(--action);
+  --line-input:    light-dark(var(--grey-500), #6b86a3);    /* a11y 10: input and select borders (≥3:1 on card and sunken) */
+
+  /* ---------- Semantic: severity contract ----------
+     crit  = red    something is wrong and needs action
+     warn  = amber  needs review soon (never for plain counts, volume or "context")
+     ok    = green  checked and fine
+     none  = slate  neutral count, unknown, or no evidence
+     blind = deep red  an inspector is not returning data
+     -edge is for borders and dots, -ink for numbers and text, -tint for chip and row backgrounds. */
+  /* Change heat: cool blue (1 change a day) to red (10+). Change pulse only. */
+  --heat-1: light-dark(#5b9bd5, #78b0e3); --heat-2: light-dark(#d9b51c, #e8c84a); --heat-3: light-dark(var(--amber-500), #f3b020);
+  --heat-4: light-dark(#e8650c, #f58a3a); --heat-5: light-dark(var(--red-600), #f0603f);
+  --sev-crit:      light-dark(#C62828, #FF6B6B);
+  --sev-crit-ink:  light-dark(#B71C1C, #FF8A8A);          /* a11y 2: chip and badge text on the tints (≥4.5:1 both themes) */
+  --sev-crit-tint: light-dark(#FDECEC, #3A1418);
+  --sev-warn:      light-dark(#8F6A00, #E8C14A);
+  --sev-warn-ink:  light-dark(#7A5A00, #E8C14A);
+  --sev-warn-tint: light-dark(#FFF6D6, #352B0C);
+  --sev-ok:        light-dark(#1B7A4B, #4CC98A);
+  --sev-ok-ink:    light-dark(#1B7A4B, #4CC98A);
+  --sev-ok-tint:   light-dark(#E2F3EA, #10301F);
+  --sev-none:      light-dark(var(--grey-500), #93a4b6);
+  --sev-none-tint: light-dark(#EEF2F7, #1A2639);
+  --sev-none-ink:  light-dark(#5B6B82, #93A3BA);          /* slate text on the none tint */
+  --sev-blind:     light-dark(var(--red-900), #d57896);     /* dark: crimson-pink, readable on its tint and the card (a11y 2) */
+  --sev-blind-tint:light-dark(#f6e4de, #3a1a26);
+  /* Neutral data series for charts (volume, spend, "later" dates): blue-slate, never amber. */
+  --data:          light-dark(#5b84b1, #7fa6d1);
+  /* Command Centre theme (mockups/command-centre-v2-2026-11-27.html), app-wide since 27 Nov 2026:
+     High is orange, gold is the accent (menu headings, active item, feature cards), never a severity. */
+  --sev-high:      light-dark(#A84A08, #FF9A52);   /* 5.1:1 on its light tint (AA) */
+  --sev-high-tint: light-dark(#FFEFE2, #3A2210);
+  --accent:        #E8A900;
+  --accent-tint:   light-dark(#FFF4D1, #3A2E07);
+  --accent-ink:    light-dark(#7A5600, #F6CD52);
+
+  /* ---------- Type ---------- */
+  --f-body:-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-display:var(--f-body);
+  --f-head:var(--f-body);
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+
+  /* ---------- Component sizes ---------- */
+  --bar-h:56px;          /* top bar */
+  --nav-w:232px;         /* side menu */
+  --nav-w-collapsed:64px;  /* rail: a 40px button with 12px padding */
+  --radius-card:12px;
+  --radius-control:4px;
+  --gap-grid:12px;       /* between tiles in a strip or grid */
+  --kpi-min-w:155px;
+  --kpi-num:var(--fs-kpi); /* KPI number (32px; 40px in present mode) */
+  --pt-min-w:240px;
+  --pt-min-h:96px;       /* exposure tile */
+  --nwcard-h:270px;      /* network device card */
+  --input-h:36px;
+
+  /* ---------- Aliases: old names, kept so inline styles in the views keep working ---------- */
+  --bg:var(--surface-page); --surface:var(--surface-card); --surface-2:var(--surface-sunken);
+  --ink:var(--text); --muted:var(--text-muted); --line:var(--line-soft); --frame:var(--line-frame); --lift:var(--shadow-lift);
+  --navy:var(--navy-900); --navy-1:var(--navy-900); --navy-2:light-dark(var(--slate-600), #4a6788); --bar:var(--chrome-bar);
+  --blue:var(--action); --blue-ink:var(--action-hover); --blue-tint:var(--action-tint);
+  --crit:var(--sev-crit); --crit-tint:var(--sev-crit-tint);
+  --warn:var(--sev-warn); --warn-ink:var(--sev-warn-ink); --warn-tint:var(--sev-warn-tint);
+  --ok:var(--sev-ok); --ok-ink:var(--sev-ok-ink); --ok-tint:var(--sev-ok-tint);
+  --none:var(--sev-none); --none-tint:var(--sev-none-tint);
+  --blind:var(--sev-blind);
+  /* Gold was the old portal accent. Liongard's portal has no gold, and the views use it for chart
+     series that are context, not warnings, so it now maps to the neutral data colour / blue. */
+  --gold:var(--data); --gold-ink:var(--action-hover); --gold-tint:var(--action-tint);
+}
+
+/* ---------- 2026 redesign (docs/reviews/2026-10-29: M4, M5, S1, S3, S5, X2) ---------- */
+:root{
+  /* Type scale (M5): every font size maps onto one of these. Lato ships 400/700/900 only. */
+  --fs-xs:11px; --fs-sm:12.5px; --fs-body:14px; --fs-lead:16px; --fs-h3:16px; --fs-h1:24px; --fs-kpi:32px;
+  --row-pad:8px;                         /* table rows: comfortable; body.compact makes them 5px (S3) */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px;
+  /* One risk scale (M4): Critical solid red, High red tint, Medium amber, Low grey. Never blue. */
+  --risk-high-tint:light-dark(#FFEFE2, #3A2210);
+  --on-sev-solid:  light-dark(#ffffff, #1b0a05);          /* text on a solid severity fill (light red in dark mode) */
+  --on-heat:       #ffffff;                                /* text on the fixed score-ramp cells (S5) */
+  /* Score ramp (fixed in both themes). h1 and h5 darkened so white text passes 4.5:1 (a11y 14). */
+  --score-0:#b8321d; --score-1:#c2461a; --score-2:#e88a1a; --score-3:#d7b21c; --score-4:#8fbc4e; --score-5:#3f7a2e;
+  /* Health ribbon on the navy bar, fixed in both themes (a11y 5): each ≥3:1 on navy. */
+  --rb-act:#f0603f; --rb-review:#f3b020; --rb-ok:#86c86e; --rb-blind:#e07aa0;
+  --line-print:    light-dark(#c9ced6, var(--line-frame)); /* printed review tables (S5) */
+  --shadow-hover:  0 8px 20px light-dark(rgba(5,44,72,.12), rgba(0,0,0,.45));   /* replaces the light-only card hover (S1, S5) */
+  /* All clients heatmap: hatched = no evidence (Not covered, Not loaded); dashed amber ink = stale evidence */
+  --hatch: repeating-linear-gradient(45deg, var(--sev-none-tint) 0 4px, var(--surface-card) 4px 8px);
+  --cell-h: 28px;
+  --brand-gold:    #e8b53a;                                /* "Data Lake" in the top-bar text mark only (M1) */
+}
+body.compact{--row-pad:5px}

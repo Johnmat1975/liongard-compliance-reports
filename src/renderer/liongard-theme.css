@@ -1,0 +1,130 @@
+/* Liongard chrome for the Compliance Reports app (WP11). Lifted selectively from the Ops Portal's
+   liongard-theme.css and portal.css launcher (.lc): the 56px navy top bar, the Light / System / Dark switch,
+   launcher cards and the first-run setup card. Dropped (UI table): the side menu, health ribbon, command bar and
+   Present mode; this app is one client and one report at a time.
+   Colours come only from tokens.css. The navy bar is navy in both themes, so text on it is white (or white at
+   a measured opacity). Gold (--accent) is an accent only: the launcher's top edge and the current-step marker,
+   never text and never a status. Load order: tokens, fonts, liongard-theme, app. */
+
+/* One font for the app (UI Q2): Lato ships with the app (fonts.css). Tokens keep the system stack as fallback. */
+:root{--f-app:"Lato",var(--f-body);--lc-h:150px;--focus-w:2px}
+html,body{margin:0}
+body{font:400 var(--fs-body)/1.5 var(--f-app);color:var(--text);background:var(--surface-page);min-height:100vh;display:flex;flex-direction:column}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+a{color:var(--link)}
+
+/* Focus: a 2px ring in the action colour (≥3:1 on page, card and sunken surfaces in both themes; test/renderer-contrast). */
+:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px}
+/* WCAG 2.4.11: focused items never hide under the sticky bar. */
+html{scroll-padding-top:calc(var(--bar-h) + 12px)}
+
+/* ---------- Skip link ---------- */
+.app-skip{position:absolute;left:12px;top:-60px;z-index:100;padding:8px 14px;border-radius:var(--radius-control);background:var(--surface-card);color:var(--link);font-weight:700;box-shadow:var(--shadow-pop)}
+.app-skip:focus{top:10px}
+
+/* ---------- Top bar ---------- */
+.app-bar{position:sticky;top:0;z-index:40;height:var(--bar-h);display:flex;align-items:center;gap:12px;padding:0 16px 0 12px;background:var(--chrome-bar);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+/* v0.1 review B3 (WCAG 2.4.7): the bar's controls use all:unset, which also drops the global ring, so each one gets its
+   own. White on the navy bar (the bar is navy in both themes). */
+.app-bar :focus-visible{outline:var(--focus-w) solid #fff;outline-offset:2px}
+.app-bar-sp{flex:1 1 auto;min-width:0}
+.app-brand{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:40px;padding:4px 8px;border-radius:8px}
+.app-brand:hover{background:rgba(255,255,255,.08)}
+.app-brand:focus-visible{outline:var(--focus-w) solid #fff;outline-offset:2px}
+.app-brand:disabled{cursor:default;background:none}
+.app-brand img{height:28px;width:auto;display:block}
+.app-brand-t{font:700 15px/1 var(--f-app);color:#fff;padding-left:10px;border-left:1px solid rgba(255,255,255,.25);white-space:nowrap}
+/* The picked client: a button that opens the client picker (one place to change client). */
+.app-pill{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;max-width:min(420px,40vw);padding:4px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.3);color:#fff}
+.app-pill:hover{background:rgba(255,255,255,.08)}
+.app-pill:focus-visible{outline:var(--focus-w) solid #fff;outline-offset:2px}
+.app-pill-t{display:flex;flex-direction:column;min-width:0}
+.app-pill-n{font:700 14px/1.2 var(--f-app);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-pill-m{font-size:var(--fs-xs);line-height:1.2;color:rgba(255,255,255,.78)}
+.app-flag{flex:none;font:700 var(--fs-xs)/1 var(--f-app);letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px dashed rgba(255,255,255,.6);color:#fff}
+.app-bar-btn{all:unset;cursor:pointer;min-height:32px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);font:700 13px/1.6 var(--f-app);color:#fff}
+.app-bar-btn:hover{background:rgba(255,255,255,.08)}
+.app-bar-btn:focus-visible{outline:var(--focus-w) solid #fff;outline-offset:2px}
+/* First run: just the logo (nothing to navigate to yet). */
+body.is-firstrun .app-brand{pointer-events:none}
+
+/* Light / Match system / Dark (in the bar and in Settings). 28×28 targets (≥24, WCAG 2.5.8). */
+.app-theme{flex:none;display:inline-flex;border:1px solid var(--line-frame);border-radius:999px;padding:2px;gap:2px}
+.app-theme-b{all:unset;cursor:pointer;width:28px;height:28px;display:grid;place-items:center;border-radius:999px;color:var(--text-muted)}
+.app-theme-b:hover{color:var(--text)}
+.app-theme-b:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px}
+.app-theme-b[aria-pressed="true"]{background:var(--action-tint);color:var(--action)}
+.app-theme-b .app-ic{width:15px;height:15px}
+.app-bar .app-theme{border-color:rgba(255,255,255,.3)}
+.app-bar .app-theme-b{color:rgba(255,255,255,.78)}
+.app-bar .app-theme-b:hover{color:#fff}
+.app-bar .app-theme-b:focus-visible{outline-color:#fff}
+.app-bar .app-theme-b[aria-pressed="true"]{background:rgba(255,255,255,.2);color:#fff}
+@media (max-width:760px){.app-brand-t,.app-pill-m,.app-flag{display:none}}
+
+/* ---------- Icons ---------- */
+.app-ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Buttons: real <button>s, 36px tall (≥24px targets) ---------- */
+.app-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;min-width:36px;padding:6px 16px;border-radius:var(--radius-control);border:1px solid transparent;font:700 14px/1.2 var(--f-app);cursor:pointer;text-decoration:none}
+.app-btn .app-ic{width:16px;height:16px}
+.app-btn--primary{background:var(--action);color:var(--on-action)}
+.app-btn--primary:not(:disabled):hover{background:var(--action-hover)}
+.app-btn--secondary{background:var(--surface-card);color:var(--text);border-color:var(--line-input)}
+.app-btn--secondary:not(:disabled):hover{background:var(--surface-sunken);border-color:var(--action)}
+.app-btn--danger{background:var(--surface-card);color:var(--sev-crit-ink);border-color:var(--sev-crit)}
+.app-btn--danger:not(:disabled):hover{background:var(--sev-crit-tint)}
+.app-btn:disabled{cursor:default;opacity:.55}
+.app-link{all:unset;cursor:pointer;color:var(--link);text-decoration:underline;font-weight:700;min-height:24px;display:inline-flex;align-items:center}
+.app-link:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px}
+
+/* ---------- Launcher cards (Ops Portal .lc, rebuilt as <button>s) ---------- */
+.app-launcher{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--gap-grid)}
+.app-launcher>li{display:flex}
+.app-lc{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-height:var(--lc-h);display:grid;grid-template-columns:36px minmax(0,1fr);grid-template-rows:36px 1fr auto;gap:10px 12px;padding:16px 18px;background:var(--surface-card);color:var(--text);border:1px solid var(--line-frame);border-top:4px solid var(--accent);border-radius:var(--radius-card);box-shadow:var(--shadow-lift);transition:box-shadow .12s ease,border-color .12s ease}
+.app-lc:hover{box-shadow:var(--shadow-hover);border-color:var(--action);border-top-color:var(--accent)}
+.app-lc:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px}
+.app-lc-ic{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;background:var(--action-tint);color:var(--action)}
+.app-lc-t{align-self:center;font:700 16px/1.25 var(--f-app)}
+.app-lc-d{grid-column:1/-1;color:var(--text-muted);font-size:13.5px;line-height:1.45}
+.app-lc-ft{grid-column:1/-1;display:flex;align-items:center;gap:8px;min-height:24px;font-size:var(--fs-sm);color:var(--text-muted)}
+.app-lc-note{flex:1;min-width:0}
+.app-lc-go{flex:none;margin-left:auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.app-lc-go .app-ic{width:16px;height:16px}
+.app-lc:hover .app-lc-go{color:var(--action);background:var(--action-tint)}
+/* The wide primary card: spans the row, filled with the action blue. */
+.app-launcher>li:has(.app-lc--wide){grid-column:1/-1}
+.app-lc--wide{min-height:120px;background:var(--action);color:var(--on-action);border-color:var(--action);border-top-color:var(--accent)}
+.app-lc--wide:hover{background:var(--action-hover);border-color:var(--action-hover)}
+.app-lc--wide .app-lc-t{font-size:20px}
+.app-lc--wide .app-lc-d,.app-lc--wide .app-lc-ft{color:var(--on-action)}
+.app-lc--wide .app-lc-ic{background:var(--on-action);color:var(--action)}
+.app-lc--wide:hover .app-lc-go{background:var(--on-action);color:var(--action)}
+
+/* ---------- First-run setup card (Ops Portal .setup / .steps) ---------- */
+.app-setup{max-width:760px;width:100%;margin:8px auto 0;background:var(--surface-card);border:1px solid var(--line-frame);border-top:4px solid var(--action);border-radius:var(--radius-card);box-shadow:var(--shadow-lift)}
+.app-setup-h{padding:24px 28px 12px}
+.app-setup-h h1{font:700 22px/1.25 var(--f-app);margin:0 0 6px}
+.app-setup-steps{list-style:none;margin:0;padding:0 28px 22px}
+.app-step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line-soft)}
+.app-step:last-child{border-bottom:0}
+.app-step-n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--action);color:var(--on-action);font:700 15px/1 var(--f-app)}
+.app-step-n .app-ic{width:16px;height:16px}
+.app-step-b{display:flex;flex-direction:column;gap:10px;min-width:0}
+.app-step-b h2{font:700 16px/1.3 var(--f-app);margin:6px 0 0}
+.app-step-done{margin:0}
+.app-setup.is-connected #step1 .app-step-n,.app-setup.is-connected #step2 .app-step-n{background:var(--sev-ok-tint);color:var(--sev-ok-ink)}
+.app-setup.is-connected #step1 h2,.app-setup.is-connected #step2 h2{font-size:14px;color:var(--text-muted)}
+.app-setup:not(.is-connected) #step3 .app-step-n{background:var(--sev-none-tint);color:var(--sev-none-ink)}
+.app-step.is-next{background:var(--action-tint);margin:4px -28px -22px;padding:20px 28px 24px;border-radius:0 0 var(--radius-card) var(--radius-card)}
+.app-step.is-next h2{font-size:18px}
+.app-inst{display:flex;align-items:stretch;max-width:420px}
+.app-inst input{border-top-right-radius:0;border-bottom-right-radius:0;flex:1 1 auto;min-width:0}
+.app-inst-sfx{display:flex;align-items:center;padding:0 12px;border:1px solid var(--line-input);border-left:0;border-radius:0 var(--radius-control) var(--radius-control) 0;background:var(--surface-sunken);color:var(--text-muted);white-space:nowrap}
+.app-safe{display:flex;gap:8px;align-items:flex-start}
+.app-safe .app-ic{width:16px;height:16px;margin-top:2px;color:var(--sev-ok-ink)}
+@media (max-width:620px){.app-setup-h{padding:18px 18px 10px}.app-setup-steps{padding:0 18px 18px}.app-step{grid-template-columns:28px minmax(0,1fr);gap:12px}.app-step.is-next{margin-inline:-18px;padding-inline:18px}}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
