@@ -1,0 +1,736 @@
+{
+  "checks": [
+    {
+      "band": "current",
+      "key": "privMfa",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "leavers",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "stale",
+      "modifier": null,
+      "status": "pass"
+    },
+    {
+      "band": "current",
+      "key": "mfa",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "malware",
+      "modifier": null,
+      "status": "partial"
+    },
+    {
+      "band": "current",
+      "key": "encrypt",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "assets",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "training",
+      "modifier": null,
+      "status": "partial"
+    },
+    {
+      "band": "current",
+      "key": "backup",
+      "modifier": null,
+      "status": "partial"
+    }
+  ],
+  "controls": [
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(a)(1)(ii)(A)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(a)(1)(ii)(B)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(a)(1)(ii)(C)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(a)(1)(ii)(D)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(a)(2)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(a)(3)(ii)(A)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(a)(3)(ii)(B)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "leavers"
+      ],
+      "id": "164.308(a)(3)(ii)(C)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(a)(4)(ii)(A)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [
+        "adminAcct"
+      ],
+      "id": "164.308(a)(4)(ii)(B)",
+      "modifier": null,
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No data: the tool behind this control isn’t connected to Liongard or couldn’t be read",
+      "word": "NO EVIDENCE"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "stale"
+      ],
+      "id": "164.308(a)(4)(ii)(C)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "inpart",
+      "strict": false,
+      "why": "",
+      "word": "IN PART"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "training"
+      ],
+      "id": "164.308(a)(5)(ii)(A)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "partial",
+      "strict": false,
+      "why": "",
+      "word": "IN PART"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "malware"
+      ],
+      "id": "164.308(a)(5)(ii)(B)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [
+        "28 of 39 endpoints seen are not managed and were not checked"
+      ],
+      "status": "partial",
+      "strict": false,
+      "why": "",
+      "word": "IN PART"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(a)(5)(ii)(C)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(a)(5)(ii)(D)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(a)(6)(ii)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "backup"
+      ],
+      "id": "164.308(a)(7)(ii)(A)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [
+        "job recency not verified"
+      ],
+      "status": "partial",
+      "strict": false,
+      "why": "",
+      "word": "IN PART"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(a)(7)(ii)(B)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(a)(7)(ii)(C)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(a)(7)(ii)(D)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(a)(7)(ii)(E)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(a)(8)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.308(b)(1)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.310(a)(2)(i)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.310(a)(2)(ii)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.310(a)(2)(iii)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.310(a)(2)(iv)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.310(b)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.310(c)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.310(d)(2)(i)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.310(d)(2)(ii)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "assets"
+      ],
+      "id": "164.310(d)(2)(iii)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "backup"
+      ],
+      "id": "164.310(d)(2)(iv)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [
+        "job recency not verified"
+      ],
+      "status": "partial",
+      "strict": false,
+      "why": "",
+      "word": "IN PART"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.312(a)(2)(i)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.312(a)(2)(ii)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.312(a)(2)(iii)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "encrypt"
+      ],
+      "id": "164.312(a)(2)(iv)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [
+        "28 of 39 endpoints seen are not managed and were not checked"
+      ],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.312(b)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.312(c)(2)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "privMfa",
+        "mfa"
+      ],
+      "id": "164.312(d)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.312(e)(2)(i)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.312(e)(2)(ii)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.316(a)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "164.316(b)(1)",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    }
+  ],
+  "counts": {
+    "aging": 0,
+    "attested": 0,
+    "awaiting": 24,
+    "evidenced": 9,
+    "expired": 0,
+    "fail": 4,
+    "na": 11,
+    "noEvidence": 1,
+    "notAssessed": 10,
+    "part": 5,
+    "pass": 0,
+    "provisional": false,
+    "recorded": 0,
+    "risk": 0,
+    "stale": 0,
+    "total": 44,
+    "unread": 0
+  },
+  "pack": {
+    "edition": "45 CFR Part 164 Subpart C (Security Rule as in force)",
+    "id": "hipaa",
+    "key": "HIPAA",
+    "unit": "standards and specifications",
+    "version": "2026.12"
+  },
+  "policy": {
+    "answered": 0,
+    "total": 5,
+    "yes": 0
+  }
+}

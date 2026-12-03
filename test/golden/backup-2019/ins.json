@@ -1,0 +1,391 @@
+{
+  "checks": [
+    {
+      "band": "current",
+      "key": "privMfa",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "leavers",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "stale",
+      "modifier": null,
+      "status": "pass"
+    },
+    {
+      "band": "current",
+      "key": "mfa",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "malware",
+      "modifier": null,
+      "status": "partial"
+    },
+    {
+      "band": "current",
+      "key": "edrAll",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "os",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "patch",
+      "modifier": null,
+      "status": "partial"
+    },
+    {
+      "band": "current",
+      "key": "encrypt",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "boundary",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "dmarc",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "training",
+      "modifier": null,
+      "status": "partial"
+    },
+    {
+      "band": "current",
+      "key": "backup",
+      "modifier": null,
+      "status": "partial"
+    }
+  ],
+  "controls": [
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "INS-17",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "dmarc"
+      ],
+      "id": "INS-09",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "mfa"
+      ],
+      "id": "INS-01",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "privMfa"
+      ],
+      "id": "INS-03",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [
+        "adminAcct"
+      ],
+      "id": "INS-11",
+      "modifier": null,
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No data: the tool behind this control isn’t connected to Liongard or couldn’t be read",
+      "word": "NO EVIDENCE"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "leavers",
+        "stale"
+      ],
+      "id": "INS-14",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "edrAll"
+      ],
+      "id": "INS-04",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [
+        "28 of 39 endpoints seen are not managed and were not checked"
+      ],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "malware"
+      ],
+      "id": "INS-05",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [
+        "28 of 39 endpoints seen are not managed and were not checked"
+      ],
+      "status": "partial",
+      "strict": false,
+      "why": "",
+      "word": "IN PART"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "encrypt"
+      ],
+      "id": "INS-12",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [
+        "28 of 39 endpoints seen are not managed and were not checked"
+      ],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "INS-16",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "INS-02",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "boundary"
+      ],
+      "id": "INS-13",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "patch"
+      ],
+      "id": "INS-07",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [
+        "updates waiting; age and severity unknown",
+        "28 of 39 endpoints seen are not managed and were not checked"
+      ],
+      "status": "partial",
+      "strict": false,
+      "why": "",
+      "word": "IN PART"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "os"
+      ],
+      "id": "INS-08",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "backup"
+      ],
+      "id": "INS-06",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [
+        "job recency not verified"
+      ],
+      "status": "partial",
+      "strict": false,
+      "why": "",
+      "word": "IN PART"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "INS-15",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "training"
+      ],
+      "id": "INS-10",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "partial",
+      "strict": false,
+      "why": "",
+      "word": "IN PART"
+    }
+  ],
+  "counts": {
+    "aging": 0,
+    "attested": 0,
+    "awaiting": 1,
+    "evidenced": 12,
+    "expired": 0,
+    "fail": 8,
+    "na": 4,
+    "noEvidence": 1,
+    "notAssessed": 3,
+    "part": 4,
+    "pass": 0,
+    "provisional": false,
+    "recorded": 0,
+    "risk": 0,
+    "stale": 0,
+    "total": 17,
+    "unread": 0
+  },
+  "pack": {
+    "edition": "Liongard insurer question set",
+    "id": "ins",
+    "key": "INS",
+    "unit": "questions",
+    "version": "2026.12"
+  },
+  "policy": {
+    "answered": 0,
+    "total": 4,
+    "yes": 0
+  }
+}

@@ -1,0 +1,724 @@
+{
+  "checks": [
+    {
+      "band": "current",
+      "key": "privMfa",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "leavers",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "stale",
+      "modifier": null,
+      "status": "pass"
+    },
+    {
+      "band": "current",
+      "key": "mfa",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "malware",
+      "modifier": null,
+      "status": "partial"
+    },
+    {
+      "band": "current",
+      "key": "os",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "patch",
+      "modifier": null,
+      "status": "partial"
+    },
+    {
+      "band": "current",
+      "key": "hostFw",
+      "modifier": null,
+      "status": "partial"
+    }
+  ],
+  "controls": [
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [
+        "assets"
+      ],
+      "id": "A2.R1",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A2.R2",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A2.R3",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "hostFw"
+      ],
+      "id": "A4.R1",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [
+        "not every device could be read",
+        "28 of 39 endpoints seen are not managed and were not checked"
+      ],
+      "status": "partial",
+      "strict": false,
+      "why": "",
+      "word": "IN PART"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A4.R2",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A4.R3",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A4.R4",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A4.R5",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A4.R6",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "hostFw"
+      ],
+      "id": "A4.R7",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [
+        "not every device could be read",
+        "28 of 39 endpoints seen are not managed and were not checked"
+      ],
+      "status": "partial",
+      "strict": false,
+      "why": "",
+      "word": "IN PART"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "stale"
+      ],
+      "id": "A5.R1",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "inpart",
+      "strict": false,
+      "why": "",
+      "word": "IN PART"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A5.R2",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A5.R3",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A5.R4",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A5.R5",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A5.R6",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A5.R7",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A5.R8",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "os"
+      ],
+      "id": "A6.R1",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A6.R2",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "patch"
+      ],
+      "id": "A6.R3",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [
+        "updates waiting; age and severity unknown",
+        "28 of 39 endpoints seen are not managed and were not checked"
+      ],
+      "status": "partial",
+      "strict": false,
+      "why": "",
+      "word": "IN PART"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A6.R4",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A7.R1",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A7.R2",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "leavers",
+        "stale"
+      ],
+      "id": "A7.R3",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "mfa",
+        "privMfa"
+      ],
+      "id": "A7.R4",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [
+        "adminAcct"
+      ],
+      "id": "A7.R5",
+      "modifier": null,
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No data: the tool behind this control isn’t connected to Liongard or couldn’t be read",
+      "word": "NO EVIDENCE"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A7.R6",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A7.R7",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A7.R8",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A7.R9",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A7.R10",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "malware"
+      ],
+      "id": "A8.R1",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [
+        "28 of 39 endpoints seen are not managed and were not checked"
+      ],
+      "status": "partial",
+      "strict": false,
+      "why": "",
+      "word": "IN PART"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A8.R2",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "malware"
+      ],
+      "id": "A8.R3",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [
+        "28 of 39 endpoints seen are not managed and were not checked"
+      ],
+      "status": "partial",
+      "strict": false,
+      "why": "",
+      "word": "IN PART"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A8.R4",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "A8.R5",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": true,
+      "band": "unknown",
+      "checks": [],
+      "id": "TS.Scope",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "Not tested by Liongard: the Certification Body tests this",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": true,
+      "band": "unknown",
+      "checks": [],
+      "id": "TC1",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "Not tested by Liongard: the Certification Body tests this",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": true,
+      "band": "unknown",
+      "checks": [],
+      "id": "TC2",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "Not tested by Liongard: the Certification Body tests this",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": true,
+      "band": "unknown",
+      "checks": [],
+      "id": "TC3",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "Not tested by Liongard: the Certification Body tests this",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": true,
+      "band": "unknown",
+      "checks": [],
+      "id": "TC4",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "Not tested by Liongard: the Certification Body tests this",
+      "word": "NOT ASSESSED"
+    },
+    {
+      "assessorTest": true,
+      "band": "unknown",
+      "checks": [],
+      "id": "TC5",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "not_assessed",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "Not tested by Liongard: the Certification Body tests this",
+      "word": "NOT ASSESSED"
+    }
+  ],
+  "counts": {
+    "aging": 0,
+    "attested": 0,
+    "awaiting": 13,
+    "evidenced": 9,
+    "expired": 0,
+    "fail": 3,
+    "na": 21,
+    "noEvidence": 1,
+    "notAssessed": 20,
+    "part": 6,
+    "pass": 0,
+    "provisional": false,
+    "recorded": 0,
+    "risk": 0,
+    "stale": 0,
+    "total": 43,
+    "unread": 0
+  },
+  "pack": {
+    "edition": "v3.3 (Danzell) requirements, with the CE+ Test Specification v3.2",
+    "id": "ce-plus",
+    "key": "CEPLUS",
+    "unit": "requirements and CE+ test cases",
+    "version": "2026.12"
+  },
+  "policy": {
+    "answered": 0,
+    "total": 0,
+    "yes": 0
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "checks": [
+    {
+      "band": "current",
+      "key": "privMfa",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "mfa",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "os",
+      "modifier": null,
+      "status": "fail"
+    },
+    {
+      "band": "current",
+      "key": "patch",
+      "modifier": null,
+      "status": "partial"
+    },
+    {
+      "band": "current",
+      "key": "backup",
+      "modifier": null,
+      "status": "partial"
+    }
+  ],
+  "controls": [
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "E8-PA",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "patch",
+        "os"
+      ],
+      "id": "E8-PO",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [
+        "updates waiting; age and severity unknown",
+        "28 of 39 endpoints seen are not managed and were not checked"
+      ],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "privMfa",
+        "mfa"
+      ],
+      "id": "E8-MFA",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [],
+      "status": "fail",
+      "strict": false,
+      "why": "",
+      "word": "FAIL"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [
+        "adminAcct"
+      ],
+      "id": "E8-RAP",
+      "modifier": null,
+      "noEvidence": true,
+      "rating": "partial",
+      "reasons": [],
+      "status": "na",
+      "strict": false,
+      "why": "No data: the tool behind this control isn’t connected to Liongard or couldn’t be read",
+      "word": "NO EVIDENCE"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "E8-AC",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "E8-MAC",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "unknown",
+      "checks": [],
+      "id": "E8-UAH",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "attest",
+      "reasons": [],
+      "status": "awaiting",
+      "strict": false,
+      "why": "",
+      "word": "AWAITING ATTESTATION"
+    },
+    {
+      "assessorTest": false,
+      "band": "current",
+      "checks": [
+        "backup"
+      ],
+      "id": "E8-RB",
+      "modifier": null,
+      "noEvidence": false,
+      "rating": "partial",
+      "reasons": [
+        "job recency not verified"
+      ],
+      "status": "partial",
+      "strict": false,
+      "why": "",
+      "word": "IN PART"
+    }
+  ],
+  "counts": {
+    "aging": 0,
+    "attested": 0,
+    "awaiting": 4,
+    "evidenced": 3,
+    "expired": 0,
+    "fail": 2,
+    "na": 1,
+    "noEvidence": 1,
+    "notAssessed": 0,
+    "part": 1,
+    "pass": 0,
+    "provisional": false,
+    "recorded": 0,
+    "risk": 0,
+    "stale": 0,
+    "total": 8,
+    "unread": 0
+  },
+  "pack": {
+    "edition": "Maturity Model, Maturity Level One",
+    "id": "e8",
+    "key": "E8",
+    "unit": "strategies",
+    "version": "2026.12"
+  },
+  "policy": {
+    "answered": 0,
+    "total": 5,
+    "yes": 0
+  }
+}
