@@ -1,0 +1,414 @@
+{
+  "schema": 1,
+  "id": "iso",
+  "key": "ISO",
+  "name": "ISO/IEC 27001:2022 Annex A",
+  "edition": "ISO/IEC 27001:2022 Annex A",
+  "version": "2026.12",
+  "effective": "2022-10-25",
+  "reviewBy": "2027-06-01",
+  "regions": [
+    "UK",
+    "EU",
+    "US",
+    "AU",
+    "ZA",
+    "Other"
+  ],
+  "verticals": [
+    "any"
+  ],
+  "unit": "controls",
+  "assessor": "an accredited certification body",
+  "note": "All 93 Annex A controls",
+  "scope": "Liongard can’t tell which systems are inside the ISMS scope; the client declares that. Clauses 4-10 (the management system) are not in this pack.",
+  "groups": {
+    "Organizational": "5 · Organizational controls",
+    "People": "6 · People controls",
+    "Physical": "7 · Physical controls",
+    "Technological": "8 · Technological controls"
+  },
+  "strict": [],
+  "report": {
+    "view": "soa",
+    "rowNoun": "Control",
+    "idPrefix": "A.",
+    "refLabel": "A.x.y = ISO/IEC 27001:2022 Annex A control; management-system clauses are written “Clause n”.",
+    "notOfficial": "Mapped to ISO/IEC 27001:2022 Annex A terms. Not a Statement of Applicability, an audit report or a conformity decision.",
+    "disclaimers": [
+      "Technical evidence for Annex A controls only; the management-system requirements in clauses 4 to 10 are not assessed.",
+      "Which controls apply, why, and the ISMS scope are the client’s decisions.",
+      "Only an accredited certification body’s audit can lead to certification; this report does not."
+    ],
+    "vocab": {
+      "label": "Suggested implementation status",
+      "owner": "client",
+      "map": {
+        "pass": "Implemented, on what Liongard tested",
+        "inpart": "Partially implemented",
+        "fail": "Not implemented",
+        "risk": "Not implemented (risk accepted)",
+        "attested": "Client to decide",
+        "awaiting": "Client to decide",
+        "na": "Client to decide",
+        "noEvidence": "Client to decide"
+      }
+    },
+    "lint": [
+      "ISO certified",
+      "ISO 27001 certified",
+      "ISO compliant",
+      "major nonconformit(y|ies)",
+      "minor nonconformit(y|ies)",
+      "recommend(ed)? for certification",
+      "Stage [12] audit",
+      "surveillance audit"
+    ]
+  },
+  "governance": [
+    {
+      "lcc": "LCC-GV-01",
+      "origin": "policy",
+      "refs": [
+        "Clause 6.1.2"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-02",
+      "origin": "policy",
+      "refs": [
+        "5.1"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-03",
+      "origin": "policy",
+      "refs": [
+        "5.24"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-04",
+      "origin": "policy",
+      "refs": [
+        "8.13"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-05",
+      "origin": "policy",
+      "refs": [
+        "5.19"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-06",
+      "origin": "crosswalk",
+      "refs": [
+        "5.2"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-07",
+      "origin": "crosswalk",
+      "refs": [
+        "5.12"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-09",
+      "origin": "crosswalk",
+      "refs": [
+        "7.1"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-10",
+      "origin": "crosswalk",
+      "refs": [
+        "8.32"
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.iso.org/standard/27001"
+  ],
+  "corrections": [
+    {
+      "ref": "C18",
+      "control": null,
+      "fields": [
+        "assessor"
+      ],
+      "affectsStatus": false,
+      "why": "Spec 2026-12-01 S2a: the basis box labelled this field \"Who certifies\", which is false for frameworks with no certification. Rewritten to say who carries out a formal assessment."
+    },
+    {
+      "ref": "C12",
+      "control": "5.23",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.1",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.2",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.3",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.4",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.5",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.6",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.7",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.10",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.11",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.12",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.14",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.16",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.17",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.18",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.21",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.22",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.25",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.26",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.27",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.28",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.29",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.30",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.31",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.32",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.33",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "8.34",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "M6",
+      "control": "8.2",
+      "fields": [
+        "caveats",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    },
+    {
+      "ref": "M6",
+      "control": "8.5",
+      "fields": [
+        "caveats"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    }
+  ],
+  "generatedFrom": {
+    "file": "src/main/engine/frameworks/iso.json",
+    "sha256": "5df280db500e71b1e36cb11af6999eff1c087bf35864a1c8f34bc42d6b68d3a8",
+    "opsPortal": "0.7.0"
+  }
+}
