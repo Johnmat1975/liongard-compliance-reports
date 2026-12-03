@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lgcr/pack.schema.json",
+  "title": "Liongard Compliance Reports: framework pack, common controls and recommender data",
+  "description": "Checked at start-up by src/main/report/loader.js with a small built-in validator (no runtime dependency). It understands: type, required, properties, additionalProperties, items, enum, const, pattern, minLength, maxLength, minItems, maxItems, uniqueItems, minimum, maximum, anyOf, oneOf, $ref to #/$defs/*. A pack that fails is shown as Unavailable, never half-loaded.",
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,31}$" },
+    "date": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?$" },
+    "text": { "type": "string", "maxLength": 4000 },
+    "nonEmpty": { "type": "string", "minLength": 1, "maxLength": 4000 },
+    "region": { "enum": ["UK", "EU", "US", "AU", "ZA", "Other"] },
+    "vertical": { "enum": ["any", "healthcare", "finance", "retail", "publicSector", "criticalInfra", "legal", "education", "defence", "general"] },
+    "checkKey": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]{1,31}$" },
+    "lccId": { "type": "string", "pattern": "^LCC-[A-Z]{2}-\\d{2}$" },
+    "rating": { "enum": ["full", "partial", "attest", "not_assessed"] },
+
+    "pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "id", "key", "name", "edition", "version", "effective", "reviewBy", "regions", "verticals", "unit", "assessor", "scope", "groups", "strict", "governance", "sources", "corrections"],
+      "properties": {
+        "schema": { "const": 1 },
+        "id": { "$ref": "#/$defs/id" },
+        "key": { "type": "string", "pattern": "^[A-Z][A-Z0-9]{1,15}$" },
+        "name": { "$ref": "#/$defs/nonEmpty" },
+        "edition": { "$ref": "#/$defs/nonEmpty" },
+        "version": { "type": "string", "pattern": "^\\d{4}\\.\\d{2}(\\.\\d+)?$" },
+        "effective": { "$ref": "#/$defs/date" },
+        "reviewBy": { "$ref": "#/$defs/date" },
+        "regions": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/region" } },
+        "verticals": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/vertical" } },
+        "unit": { "$ref": "#/$defs/nonEmpty" },
+        "assessor": { "$ref": "#/$defs/nonEmpty" },
+        "note": { "$ref": "#/$defs/text" },
+        "scope": { "$ref": "#/$defs/text" },
+        "lead": { "$ref": "#/$defs/text" },
+        "banner": { "$ref": "#/$defs/text" },
+        "groups": { "type": "object", "additionalProperties": { "type": "string", "maxLength": 200 } },
+        "strict": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/checkKey" } },
+        "governance": { "type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["lcc", "origin", "refs"],
+          "properties": {
+            "lcc": { "$ref": "#/$defs/lccId" },
+            "origin": { "enum": ["policy", "crosswalk"] },
+            "refs": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1, "maxLength": 100 } } } } },
+        "sources": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^https://[^\\s]+$", "maxLength": 500 } },
+        "corrections": { "type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["ref", "control", "fields", "affectsStatus", "why"],
+          "properties": {
+            "ref": { "type": "string", "pattern": "^[A-Z]\\d{1,3}[a-z]?$" },
+            "control": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+            "fields": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "affectsStatus": { "type": "boolean" },
+            "why": { "$ref": "#/$defs/nonEmpty" } } } },
+        "mode": { "type": "object", "additionalProperties": false, "required": ["of"],
+          "description": "A pack that overlays another (for example CE+ over CE): `of` is the base pack id.",
+          "properties": { "of": { "$ref": "#/$defs/id" } } },
+        "generatedFrom": { "type": "object", "additionalProperties": false, "required": ["file", "sha256"],
+          "properties": { "file": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "opsPortal": { "type": "string" } } },
+        "report": { "$ref": "#/$defs/report" }
+      }
+    },
+
+    "statusMap": {
+      "type": "object", "additionalProperties": false,
+      "description": "S5: our status (rollup Control.status family) → the nearest framework term. Every one of our eight words is mapped.",
+      "required": ["pass", "inpart", "fail", "risk", "attested", "awaiting", "na", "noEvidence"],
+      "properties": {
+        "pass": { "$ref": "#/$defs/term" }, "inpart": { "$ref": "#/$defs/term" }, "fail": { "$ref": "#/$defs/term" }, "risk": { "$ref": "#/$defs/term" },
+        "attested": { "$ref": "#/$defs/term" }, "awaiting": { "$ref": "#/$defs/term" }, "na": { "$ref": "#/$defs/term" }, "noEvidence": { "$ref": "#/$defs/term" }
+      }
+    },
+    "term": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "line": { "type": "string", "minLength": 1, "maxLength": 400 },
+
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Framework-native presentation (spec 2026-12-01 S1). Optional: a pack without it renders exactly as before. The renderer branches on `view`, never on the pack id (G8). Statuses still come only from the roll-up.",
+      "required": ["view", "notOfficial"],
+      "properties": {
+        "view": { "enum": ["table", "grid", "strategy", "soa", "profile"] },
+        "rowNoun": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The pack's word for a row, for column headers (Requirement, Outcome, Strategy…)." },
+        "refLabel": { "type": "string", "minLength": 1, "maxLength": 300, "description": "Explains the reference line (row `xref`) or the display ID prefix, once per framework." },
+        "idPrefix": { "type": "string", "pattern": "^[A-Z][A-Za-z]{0,7}\\.$", "description": "Prefix for displayed row IDs only (ISO 'A.'); row IDs and cross-walk refs are unchanged." },
+        "notOfficial": { "$ref": "#/$defs/line", "description": "S2b: 'Mapped to <framework> terms. Not <official form>.' First line of the pack box (G5)." },
+        "disclaimers": { "type": "array", "maxItems": 12, "uniqueItems": true, "items": { "$ref": "#/$defs/line" } },
+        "vocab": {
+          "type": "object", "additionalProperties": false, "required": ["label", "owner", "map"],
+          "properties": {
+            "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+            "owner": { "enum": ["client", "assessor"], "description": "G6: assessor terms print only in the legend; client terms may print per row as 'Suggested …'." },
+            "map": { "$ref": "#/$defs/statusMap" },
+            "notes": { "type": "object", "additionalProperties": false,
+              "properties": { "inpart": { "$ref": "#/$defs/line" }, "risk": { "$ref": "#/$defs/line" }, "attested": { "$ref": "#/$defs/line" } } }
+          }
+        },
+        "superGroups": { "type": "array", "minItems": 1, "maxItems": 20, "items": {
+          "type": "object", "additionalProperties": false, "required": ["title", "groups"],
+          "properties": { "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "groups": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 60 } } } } },
+        "lint": { "type": "array", "maxItems": 60, "uniqueItems": true, "description": "S3: phrases the MSP-text linter flags (assurance rule) when this pack is in the report. Each is a RegExp source, used case-insensitively.",
+          "items": { "type": "string", "minLength": 2, "maxLength": 120 } }
+      }
+    },
+
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "rating", "tested", "gap", "source", "group"],
+      "anyOf": [{ "required": ["checks"] }, { "required": ["lccs"] }],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "name": { "$ref": "#/$defs/nonEmpty" },
+        "summary": { "$ref": "#/$defs/text" },
+        "rating": { "$ref": "#/$defs/rating" },
+        "checks": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/checkKey" } },
+        "lccs": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/lccId" } },
+        "tested": { "$ref": "#/$defs/text" },
+        "gap": { "$ref": "#/$defs/text" },
+        "source": { "$ref": "#/$defs/nonEmpty" },
+        "group": { "type": "string", "maxLength": 60 },
+        "ra": { "type": "string", "maxLength": 40 },
+        "level": { "type": "string", "maxLength": 40 },
+        "parent": { "type": "string", "maxLength": 60 },
+        "note": { "$ref": "#/$defs/text" },
+        "assessorTest": { "type": "boolean" },
+        "context": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/checkKey" },
+          "description": "L17: checks shown beside this row as context (for example how much of the estate is managed). Never scored." },
+        "proposedChecks": { "type": "array", "items": { "$ref": "#/$defs/checkKey" } },
+        "ratingWithProposed": { "$ref": "#/$defs/rating" },
+        "xref": { "type": "string", "minLength": 1, "maxLength": 60, "description": "S4: the framework's own reference, printed under the ID (explained by report.refLabel). Only Confirmed references (G9)." },
+        "badge": { "enum": ["R", "A", "Standard"], "description": "S4: HIPAA Required / Addressable / Standard." },
+        "autoFail": { "type": "boolean", "description": "S12: the question set marks some answers here as automatic fail." },
+        "prep": { "type": "array", "minItems": 1, "maxItems": 12, "items": { "type": "string", "minLength": 1, "maxLength": 300 }, "description": "S14: what to prepare before the assessor's test (CE+ test rows)." },
+        "milestone": { "type": "integer", "minimum": 1, "maximum": 6, "description": "S22 (later): PCI Prioritized Approach milestone." },
+        "superseded": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "caveats": { "type": "array", "minItems": 1, "maxItems": 6, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 300 },
+          "description": "M6 (2 Dec 2026): caveats printed with the row's result, e.g. MFA read as registration, not enforcement." },
+        "outside": {
+          "type": "object", "additionalProperties": false, "required": ["type", "owner", "evidence"],
+          "description": "Re-check N1/M7 (2 Dec 2026): for an attest or not_assessed row, who closes it outside Liongard and with what, when the report's inference from the row text would be wrong. Read by report/model.js rowExtras.",
+          "properties": {
+            "type": { "enum": ["policy", "physical", "assessor", "integration"] },
+            "owner": { "enum": ["client", "msp", "thirdParty"] },
+            "ownerLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+            "evidence": { "type": "string", "minLength": 1, "maxLength": 300 } } }
+      }
+    },
+
+    "controls": { "type": "array", "minItems": 1, "maxItems": 2000, "items": { "$ref": "#/$defs/control" } },
+
+    "common": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "version", "controls"],
+      "properties": {
+        "schema": { "const": 1 },
+        "version": { "type": "string", "pattern": "^\\d{4}\\.\\d{2}(\\.\\d+)?$" },
+        "note": { "$ref": "#/$defs/text" },
+        "controls": { "type": "array", "minItems": 1, "items": {
+          "type": "object", "additionalProperties": false, "required": ["id", "kind", "name"],
+          "properties": {
+            "id": { "$ref": "#/$defs/lccId" },
+            "kind": { "enum": ["technical", "governance"] },
+            "name": { "$ref": "#/$defs/nonEmpty" },
+            "checks": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/checkKey" } },
+            "sources": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z]+$" } },
+            "population": { "type": "string", "maxLength": 100 },
+            "policyKey": { "$ref": "#/$defs/checkKey" },
+            "expiresMonths": { "type": "integer", "minimum": 1, "maximum": 12 },
+            "frameworkRef": { "type": "boolean" },
+            "deprecated": { "type": "boolean" },
+            "note": { "$ref": "#/$defs/text" } } } }
+      }
+    },
+
+    "condition": {
+      "type": "object",
+      "minProperties": 1,
+      "oneOf": [
+        { "additionalProperties": false, "required": ["region"], "properties": { "region": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/region" } } } },
+        { "additionalProperties": false, "required": ["country"], "properties": { "country": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Z]{2}$" } } } },
+        { "additionalProperties": false, "required": ["vertical"], "properties": { "vertical": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/vertical" } } } },
+        { "additionalProperties": false, "required": ["size"], "properties": { "size": { "type": "array", "minItems": 1, "items": { "enum": ["micro", "small", "medium", "large"] } } } },
+        { "additionalProperties": false, "required": ["cert"], "properties": { "cert": { "type": "array", "minItems": 1, "items": { "enum": ["ce", "ce-plus", "iso27001", "soc2"] } } } },
+        { "additionalProperties": false, "required": ["yes"], "properties": { "yes": { "$ref": "#/$defs/yesNoField" } } },
+        { "additionalProperties": false, "required": ["no"], "properties": { "no": { "$ref": "#/$defs/yesNoField" } } },
+        { "additionalProperties": false, "required": ["all"], "properties": { "all": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/condition" } } } },
+        { "additionalProperties": false, "required": ["any"], "properties": { "any": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/condition" } } } },
+        { "additionalProperties": false, "required": ["not"], "properties": { "not": { "$ref": "#/$defs/condition" } } },
+        { "additionalProperties": false, "required": ["always"], "properties": { "always": { "const": true } } }
+      ]
+    },
+    "yesNoField": { "enum": ["cards", "insurance", "nis2Entity", "regulatedFinancial", "publicSectorSupplier", "usFederalSupplier"] },
+
+    "recommend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "version", "regions", "countries", "questions", "tiers", "frameworks", "rules", "fallbackBaseline", "coverage"],
+      "properties": {
+        "schema": { "const": 1 },
+        "version": { "type": "string" },
+        "note": { "$ref": "#/$defs/text" },
+        "regions": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["id", "label", "countries"],
+          "properties": { "id": { "$ref": "#/$defs/region" }, "label": { "type": "string" }, "countries": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" } } } } },
+        "countries": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["code", "label"],
+          "properties": { "code": { "type": "string", "pattern": "^([A-Z]{2}|OTHER)$" }, "label": { "type": "string" } } } },
+        "questions": { "type": "array", "items": { "type": "object", "required": ["id", "label", "type"],
+          "properties": { "id": { "type": "string" }, "label": { "type": "string" }, "type": { "enum": ["single", "multi", "yesno"] } } } },
+        "tiers": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "type": "object", "additionalProperties": false, "required": ["id", "label"],
+          "properties": { "id": { "enum": ["baseline", "required", "recommended", "possible", "notApplicable"] }, "label": { "type": "string" } } } },
+        "frameworks": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["id", "name", "pack"],
+          "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "$ref": "#/$defs/nonEmpty" },
+            "pack": { "anyOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] }, "wave": { "type": "string" }, "notApplicable": { "type": "string" } } } },
+        "rules": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["framework", "tier", "when", "because"],
+          "properties": { "framework": { "$ref": "#/$defs/id" }, "tier": { "enum": ["baseline", "required", "recommended"] }, "alongside": { "type": "boolean" },
+            "when": { "$ref": "#/$defs/condition" }, "unless": { "$ref": "#/$defs/condition" },
+            "because": { "$ref": "#/$defs/nonEmpty" }, "confirm": { "$ref": "#/$defs/nonEmpty" },
+            "possibly": { "$ref": "#/$defs/nonEmpty", "description": "L13: the reason worded as a conditional, shown when the rule only possibly applies." },
+            "leads": { "type": "boolean", "description": "M10 (2 Dec 2026): when this rule is definitely true, its framework leads the report (primaryBaseline) ahead of the region baseline, which stays a pre-selected Baseline. Read by report/recommend.js." },
+            "answered": { "type": "object", "description": "L13: yes/no field → reason shown when the MSP answered that question Yes.",
+              "additionalProperties": { "$ref": "#/$defs/nonEmpty" } } } } },
+        "supersedes": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["framework", "by", "when", "because"],
+          "description": "L13 (owner decision Q6): `framework` is covered by `by` when `by` is definitely recommended (Baseline or Likely required) and `when` is definitely true. The MSP can still tick it.",
+          "properties": { "framework": { "$ref": "#/$defs/id" }, "by": { "$ref": "#/$defs/id" }, "when": { "$ref": "#/$defs/condition" },
+            "because": { "$ref": "#/$defs/nonEmpty" }, "override": { "$ref": "#/$defs/nonEmpty" } } } },
+        "secondBaseline": { "$ref": "#/$defs/nonEmpty" },
+        "alsoRelevant": { "$ref": "#/$defs/nonEmpty" },
+        "fallbackBaseline": { "type": "object", "additionalProperties": false, "required": ["framework", "because"],
+          "properties": { "framework": { "$ref": "#/$defs/id" }, "because": { "$ref": "#/$defs/nonEmpty" } } },
+        "coverage": { "type": "object", "additionalProperties": false, "required": ["lowShare", "text", "lowWarning"],
+          "properties": { "lowShare": { "type": "number", "minimum": 0, "maximum": 1 }, "text": { "type": "string" }, "lowWarning": { "type": "string" } } }
+      }
+    }
+  }
+}
