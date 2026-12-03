@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "id": "cis-ig1",
+  "key": "CIS",
+  "name": "CIS Controls v8.1 (IG1)",
+  "edition": "v8.1, Implementation Group 1",
+  "version": "2026.12",
+  "effective": "2024-06",
+  "reviewBy": "2027-06-01",
+  "regions": [
+    "UK",
+    "EU",
+    "US",
+    "AU",
+    "ZA",
+    "Other"
+  ],
+  "verticals": [
+    "any"
+  ],
+  "unit": "safeguards",
+  "assessor": "no formal scheme exists for the Controls; the organisation itself or an independent assessor",
+  "note": "Implementation Group 1 safeguards",
+  "scope": "Liongard can’t tell which systems are in scope; the client declares that.",
+  "groups": {
+    "1": "1 · Inventory and control of enterprise assets",
+    "2": "2 · Inventory and control of software assets",
+    "3": "3 · Data protection",
+    "4": "4 · Secure configuration",
+    "5": "5 · Account management",
+    "6": "6 · Access control management",
+    "7": "7 · Continuous vulnerability management",
+    "8": "8 · Audit log management",
+    "9": "9 · Email and web browser protections",
+    "10": "10 · Malware defenses",
+    "11": "11 · Data recovery",
+    "12": "12 · Network infrastructure management",
+    "14": "14 · Security awareness and skills training",
+    "15": "15 · Service provider management",
+    "17": "17 · Incident response management"
+  },
+  "strict": [],
+  "lead": "Controls 13, 16 and 18 have no IG1 safeguards, so they are not in scope at this Implementation Group (not the same as 0%).",
+  "report": {
+    "view": "table",
+    "rowNoun": "Safeguard",
+    "notOfficial": "Mapped to CIS Controls v8.1 Implementation Group 1 terms. Not a CIS or CIS-CSAT assessment.",
+    "disclaimers": [
+      "Independent: not authorised, sponsored or approved by the Center for Internet Security (CIS).",
+      "Results are not CIS-CSAT scores; no certification exists for the CIS Controls.",
+      "Safeguard numbers and titles are from CIS Controls v8.1, which CIS publishes."
+    ],
+    "lint": [
+      "CIS certified",
+      "CIS compliant",
+      "CSAT score",
+      "CIS[- ]approved",
+      "IG1 compliant"
+    ]
+  },
+  "governance": [
+    {
+      "lcc": "LCC-GV-03",
+      "origin": "policy",
+      "refs": [
+        "17.1",
+        "17.3"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-13",
+      "origin": "policy",
+      "refs": [
+        "2.3"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-16",
+      "origin": "policy",
+      "refs": [
+        "7.4"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-06",
+      "origin": "crosswalk",
+      "refs": [
+        "17.1"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-07",
+      "origin": "crosswalk",
+      "refs": [
+        "3.2"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-08",
+      "origin": "crosswalk",
+      "refs": [
+        "7.1"
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.cisecurity.org/controls/v8-1"
+  ],
+  "corrections": [
+    {
+      "ref": "C9",
+      "control": "10.1",
+      "fields": [
+        "rating",
+        "gap"
+      ],
+      "affectsStatus": true,
+      "why": "The malware check tests managed Windows endpoints only: full → partial."
+    },
+    {
+      "ref": "C14",
+      "control": "12.1",
+      "fields": [
+        "proposedChecks",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Firmware is this safeguard's subject (live review L17, F5): the proposed firmware checks are recorded here, and the gap says the boundary check still counts HA and health items until the engine separates them."
+    },
+    {
+      "ref": "C16",
+      "control": "1.1",
+      "fields": [
+        "rating",
+        "ratingWithProposed",
+        "tested",
+        "gap"
+      ],
+      "affectsStatus": true,
+      "why": "Unmanaged devices are an unauthorised-asset finding (1.2), not proof the inventory is missing (live review L17, F6). The asset check stays as supporting evidence; the client confirms the inventory."
+    },
+    {
+      "ref": "C18",
+      "control": null,
+      "fields": [
+        "assessor"
+      ],
+      "affectsStatus": false,
+      "why": "Spec 2026-12-01 S2a: the basis box labelled this field \"Who certifies\", which is false for frameworks with no certification. Rewritten to say who carries out a formal assessment."
+    },
+    {
+      "ref": "C12",
+      "control": "1.2",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "2.1",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "2.2",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "2.3",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "4.1",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "4.4",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "5.1",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "5.3",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "5.4",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "6.4",
+      "fields": [
+        "tested",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "6.5",
+      "fields": [
+        "tested",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "7.2",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "7.4",
+      "fields": [
+        "tested",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "10.2",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "11.1",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "11.2",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "15.1",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "17.1",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "M6",
+      "control": "6.3",
+      "fields": [
+        "caveats"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    },
+    {
+      "ref": "M6",
+      "control": "6.5",
+      "fields": [
+        "caveats"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    }
+  ],
+  "generatedFrom": {
+    "file": "src/main/engine/frameworks/cis-ig1.json",
+    "sha256": "2746036250af3b3373461ddaf935857230d13fef4285dc53d0dd8a4755abf08b",
+    "opsPortal": "0.7.0"
+  }
+}
