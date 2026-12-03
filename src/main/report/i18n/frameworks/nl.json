@@ -1,0 +1,535 @@
+{
+  "_about": "Officiële Nederlandse tekst van frameworkbepalingen (EUR-Lex, Publicatieblad van de EU), per pack en rij-ID. Alleen letterlijke officiële tekst: 'heading' = officiële titel van het artikel of de bijlage-afdeling, 'name' = officiële korte titel (artikelkop of de tekst van het punt, met alleen de eerste letter als hoofdletter en zonder het afsluitende ';' of '.'), 'summary' = letterlijke tekst van het lid/punt (alleen waar de rij één-op-één met een bepaling overeenkomt). Rijen of velden zonder officiële tegenhanger ontbreken en blijven in het Engels. Opgehaald 2026-12-01.",
+  "language": "nl",
+  "retrieved": "2026-12-01",
+  "nis2": {
+    "instrument": "RICHTLIJN (EU) 2022/2555 VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende maatregelen voor een hoog gezamenlijk niveau van cyberbeveiliging in de Unie, tot wijziging van Verordening (EU) nr. 910/2014 en Richtlijn (EU) 2018/1972 en tot intrekking van Richtlijn (EU) 2016/1148 (NIS 2-richtlijn)",
+    "implementing": "UITVOERINGSVERORDENING (EU) 2024/2690 VAN DE COMMISSIE tot vaststelling van regels voor de toepassing van Richtlijn (EU) 2022/2555 wat betreft de technische en methodologische vereisten van de maatregelen voor het beheer van cyberbeveiligingsrisico’s en nadere specificatie van de gevallen waarin een incident als significant wordt beschouwd met betrekking tot DNS-dienstverleners, registers voor topleveldomeinnamen, aanbieders van cloudcomputingdiensten, aanbieders van datacentrumdiensten, aanbieders van netwerken voor de levering van inhoud, aanbieders van beheerde diensten, aanbieders van beheerde beveiligingsdiensten, aanbieders van onlinemarktplaatsen, van onlinezoekmachines en van platforms voor socialenetwerkdiensten, en verleners van vertrouwensdiensten",
+    "annexTitle": "BIJLAGE · Technische en methodologische vereisten als bedoeld in artikel 2 van deze verordening",
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32022L2555",
+      "https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=OJ:L_202402690"
+    ],
+    "retrievedFrom": [
+      "http://publications.europa.eu/resource/celex/32022L2555 (Accept-Language: nld; Publications Office repository behind EUR-Lex)",
+      "http://publications.europa.eu/resource/celex/32024R2690 (Accept-Language: nld; Publications Office repository behind EUR-Lex)"
+    ],
+    "rows": {
+      "21(2)(a)": {
+        "ref": "Richtlijn (EU) 2022/2555, artikel 21, lid 2, punt a)",
+        "heading": "Artikel 21 · Maatregelen voor het beheer van cyberbeveiligingsrisico’s",
+        "name": "Beleid inzake risicoanalyse en beveiliging van informatiesystemen",
+        "summary": "beleid inzake risicoanalyse en beveiliging van informatiesystemen;",
+        "annex": [
+          {
+            "section": "1",
+            "heading": "Beleid inzake de beveiliging van netwerk- en informatiesystemen (artikel 21, lid 2, punt a), van Richtlijn (EU) 2022/2555)"
+          },
+          {
+            "section": "2",
+            "heading": "Risicobeheerbeleid (artikel 21, lid 2, punt a), van Richtlijn (EU) 2022/2555)"
+          }
+        ]
+      },
+      "21(2)(b)": {
+        "ref": "Richtlijn (EU) 2022/2555, artikel 21, lid 2, punt b)",
+        "heading": "Artikel 21 · Maatregelen voor het beheer van cyberbeveiligingsrisico’s",
+        "name": "Incidentenbehandeling",
+        "summary": "incidentenbehandeling;",
+        "annex": [
+          {
+            "section": "3",
+            "heading": "Incidentenbehandeling (artikel 21, lid 2, punt b), van Richtlijn (EU) 2022/2555)"
+          }
+        ]
+      },
+      "21(2)(c)": {
+        "ref": "Richtlijn (EU) 2022/2555, artikel 21, lid 2, punt c)",
+        "heading": "Artikel 21 · Maatregelen voor het beheer van cyberbeveiligingsrisico’s",
+        "name": "Bedrijfscontinuïteit, zoals back-upbeheer en noodvoorzieningenplannen, en crisisbeheer",
+        "summary": "bedrijfscontinuïteit, zoals back-upbeheer en noodvoorzieningenplannen, en crisisbeheer;",
+        "annex": [
+          {
+            "section": "4",
+            "heading": "Bedrijfscontinuïteit en crisisbeheer (artikel 21, lid 2, punt c), van Richtlijn (EU) 2022/2555)"
+          },
+          {
+            "section": "13",
+            "heading": "Milieu- en fysieke beveiliging (artikel 21, lid 2, punten c), e) en i), van Richtlijn (EU) 2022/2555)"
+          }
+        ]
+      },
+      "21(2)(d)": {
+        "ref": "Richtlijn (EU) 2022/2555, artikel 21, lid 2, punt d)",
+        "heading": "Artikel 21 · Maatregelen voor het beheer van cyberbeveiligingsrisico’s",
+        "name": "De beveiliging van de toeleveringsketen, met inbegrip van beveiligingsgerelateerde aspecten met betrekking tot de relaties tussen elke entiteit en haar rechtstreekse leveranciers of dienstverleners",
+        "summary": "de beveiliging van de toeleveringsketen, met inbegrip van beveiligingsgerelateerde aspecten met betrekking tot de relaties tussen elke entiteit en haar rechtstreekse leveranciers of dienstverleners;",
+        "annex": [
+          {
+            "section": "5",
+            "heading": "Beveiliging van de toeleveringsketen (artikel 21, lid 2, punt d), van Richtlijn (EU) 2022/2555)"
+          }
+        ]
+      },
+      "21(2)(e)": {
+        "ref": "Richtlijn (EU) 2022/2555, artikel 21, lid 2, punt e)",
+        "heading": "Artikel 21 · Maatregelen voor het beheer van cyberbeveiligingsrisico’s",
+        "name": "Beveiliging bij het verwerven, ontwikkelen en onderhouden van netwerk- en informatiesystemen, met inbegrip van de respons op en bekendmaking van kwetsbaarheden",
+        "summary": "beveiliging bij het verwerven, ontwikkelen en onderhouden van netwerk- en informatiesystemen, met inbegrip van de respons op en bekendmaking van kwetsbaarheden;",
+        "annex": [
+          {
+            "section": "6",
+            "heading": "Beveiliging bij het verwerven, ontwikkelen en onderhouden van netwerk- en informatiesystemen (artikel 21, lid 2, punt e), van Richtlijn (EU) 2022/2555)"
+          },
+          {
+            "section": "13",
+            "heading": "Milieu- en fysieke beveiliging (artikel 21, lid 2, punten c), e) en i), van Richtlijn (EU) 2022/2555)"
+          }
+        ]
+      },
+      "21(2)(f)": {
+        "ref": "Richtlijn (EU) 2022/2555, artikel 21, lid 2, punt f)",
+        "heading": "Artikel 21 · Maatregelen voor het beheer van cyberbeveiligingsrisico’s",
+        "name": "Beleid en procedures om de effectiviteit van maatregelen voor het beheer van cyberbeveiligingsrisico’s te beoordelen",
+        "summary": "beleid en procedures om de effectiviteit van maatregelen voor het beheer van cyberbeveiligingsrisico’s te beoordelen;",
+        "annex": [
+          {
+            "section": "7",
+            "heading": "Beleid en procedures om de doeltreffendheid van maatregelen voor het beheer van cyberbeveiligingsrisico’s te beoordelen (artikel 21, lid 2, punt f), van Richtlijn (EU) 2022/2555)"
+          }
+        ]
+      },
+      "21(2)(g)": {
+        "ref": "Richtlijn (EU) 2022/2555, artikel 21, lid 2, punt g)",
+        "heading": "Artikel 21 · Maatregelen voor het beheer van cyberbeveiligingsrisico’s",
+        "name": "Basispraktijken op het gebied van cyberhygiëne en opleiding op het gebied van cyberbeveiliging",
+        "summary": "basispraktijken op het gebied van cyberhygiëne en opleiding op het gebied van cyberbeveiliging;",
+        "annex": [
+          {
+            "section": "8",
+            "heading": "Basispraktijken op het gebied van cyberhygiëne en opleiding op het gebied van cyberbeveiliging (artikel 21, lid 2, punt g), van Richtlijn (EU) 2022/2555)"
+          }
+        ]
+      },
+      "21(2)(h)": {
+        "ref": "Richtlijn (EU) 2022/2555, artikel 21, lid 2, punt h)",
+        "heading": "Artikel 21 · Maatregelen voor het beheer van cyberbeveiligingsrisico’s",
+        "name": "Beleid en procedures inzake het gebruik van cryptografie en, in voorkomend geval, encryptie",
+        "summary": "beleid en procedures inzake het gebruik van cryptografie en, in voorkomend geval, encryptie;",
+        "annex": [
+          {
+            "section": "9",
+            "heading": "Cryptografie (artikel 21, lid 2, punt h), van Richtlijn (EU) 2022/2555)"
+          }
+        ]
+      },
+      "21(2)(i)": {
+        "ref": "Richtlijn (EU) 2022/2555, artikel 21, lid 2, punt i)",
+        "heading": "Artikel 21 · Maatregelen voor het beheer van cyberbeveiligingsrisico’s",
+        "name": "Beveiligingsaspecten ten aanzien van personeel, toegangsbeleid en beheer van activa",
+        "summary": "beveiligingsaspecten ten aanzien van personeel, toegangsbeleid en beheer van activa;",
+        "annex": [
+          {
+            "section": "10",
+            "heading": "Beveiligingsaspecten ten aanzien van personeel (artikel 21, lid 2, punt i), van Richtlijn (EU) 2022/2555)"
+          },
+          {
+            "section": "11",
+            "heading": "Toegangscontrole (artikel 21, lid 2, punten i) en j), van Richtlijn (EU) 2022/2555)"
+          },
+          {
+            "section": "12",
+            "heading": "Beheer van activa (artikel 21, lid 2, punt i), van Richtlijn (EU) 2022/2555)"
+          },
+          {
+            "section": "13",
+            "heading": "Milieu- en fysieke beveiliging (artikel 21, lid 2, punten c), e) en i), van Richtlijn (EU) 2022/2555)"
+          }
+        ]
+      },
+      "21(2)(j)": {
+        "ref": "Richtlijn (EU) 2022/2555, artikel 21, lid 2, punt j)",
+        "heading": "Artikel 21 · Maatregelen voor het beheer van cyberbeveiligingsrisico’s",
+        "name": "Wanneer gepast, het gebruik van multifactor-authenticatie- of continue-authenticatieoplossingen, beveiligde spraak-, video- en tekstcommunicatie en beveiligde noodcommunicatiesystemen binnen de entiteit",
+        "summary": "wanneer gepast, het gebruik van multifactor-authenticatie- of continue-authenticatieoplossingen, beveiligde spraak-, video- en tekstcommunicatie en beveiligde noodcommunicatiesystemen binnen de entiteit.",
+        "annex": [
+          {
+            "section": "11.6",
+            "heading": "Authenticatie"
+          },
+          {
+            "section": "11.7",
+            "heading": "Multifactorauthenticatie"
+          }
+        ]
+      }
+    }
+  },
+  "dora": {
+    "instrument": "VERORDENING (EU) 2022/2554 VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende digitale operationele weerbaarheid voor de financiële sector en tot wijziging van Verordeningen (EG) nr. 1060/2009, (EU) nr. 648/2012, (EU) nr. 600/2014, (EU) nr. 909/2014 en (EU) 2016/1011",
+    "rtsInstrument": "GEDELEGEERDE VERORDENING (EU) 2024/1774 VAN DE COMMISSIE tot aanvulling van Verordening (EU) 2022/2554 van het Europees Parlement en de Raad met technische reguleringsnormen tot vaststelling van tools, methoden, processen en beleidslijnen voor ICT-risicobeheersing en het vereenvoudigde raamwerk voor ICT-risicobeheersing",
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32022R2554",
+      "https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32024R1774"
+    ],
+    "retrievedFrom": [
+      "http://publications.europa.eu/resource/celex/32022R2554 (Accept-Language: nld; Publications Office repository behind EUR-Lex)",
+      "http://publications.europa.eu/resource/celex/32024R1774 (Accept-Language: nld; Publications Office repository behind EUR-Lex)"
+    ],
+    "rows": {
+      "Art 5": {
+        "ref": "Verordening (EU) 2022/2554, artikel 5",
+        "heading": "Artikel 5 · Governance en organisatie",
+        "name": "Governance en organisatie"
+      },
+      "Art 6": {
+        "ref": "Verordening (EU) 2022/2554, artikel 6",
+        "heading": "Artikel 6 · Kader voor ICT-risicobeheer",
+        "name": "Kader voor ICT-risicobeheer",
+        "rts": [
+          {
+            "article": 2,
+            "heading": "Algemene elementen van beleidslijnen, procedures, protocollen en tools voor ICT-beveiliging"
+          },
+          {
+            "article": 3,
+            "heading": "ICT-risicobeheersing"
+          },
+          {
+            "article": 27,
+            "heading": "Format en inhoud van het verslag over de evaluatie van het raamwerk voor ICT-risicobeheersing"
+          }
+        ]
+      },
+      "Art 7": {
+        "ref": "Verordening (EU) 2022/2554, artikel 7",
+        "heading": "Artikel 7 · ICT-systemen, -protocollen en -instrumenten",
+        "name": "ICT-systemen, -protocollen en -instrumenten",
+        "rts": [
+          {
+            "article": 9,
+            "heading": "Capaciteits- en performancemanagement"
+          }
+        ]
+      },
+      "Art 8(1)": {
+        "ref": "Verordening (EU) 2022/2554, artikel 8, lid 1",
+        "heading": "Artikel 8 · Identificatie",
+        "name": "Identificatie",
+        "summary": "In het kader van het in artikel 6, lid 1, bedoelde kader voor ICT-risicobeheer identificeren, classificeren en documenteren financiële entiteiten naar behoren alle door ICT ondersteunde bedrijfsfuncties, taken en verantwoordelijkheden, de informatie- en ICT-activa die deze functies ondersteunen, en hun taken en afhankelijkheden met betrekking tot ICT-risico’s. Financiële entiteiten evalueren indien nodig en ten minste eenmaal per jaar of deze classificatie en de relevante documentatie adequaat is.",
+        "rts": [
+          {
+            "article": 4,
+            "heading": "Beleid voor het beheer van ICT-assets"
+          },
+          {
+            "article": 5,
+            "heading": "Procedure voor het beheer van ICT-assets"
+          }
+        ]
+      },
+      "Art 8(4)": {
+        "ref": "Verordening (EU) 2022/2554, artikel 8, lid 4",
+        "heading": "Artikel 8 · Identificatie",
+        "name": "Identificatie",
+        "summary": "Financiële entiteiten identificeren alle informatie- en ICT-activa, met inbegrip van die welke zich op afgelegen locaties bevinden, netwerkmiddelen en hardware-uitrusting, en inventariseren die welke zij cruciaal achten. Zij inventariseren de configuratie van de informatie- en ICT-activa en de verbanden en onderlinge afhankelijkheden tussen de verschillende informatie- en ICT-activa.",
+        "rts": [
+          {
+            "article": 4,
+            "heading": "Beleid voor het beheer van ICT-assets"
+          },
+          {
+            "article": 5,
+            "heading": "Procedure voor het beheer van ICT-assets"
+          }
+        ]
+      },
+      "Art 8(7)": {
+        "ref": "Verordening (EU) 2022/2554, artikel 8, lid 7",
+        "heading": "Artikel 8 · Identificatie",
+        "name": "Identificatie",
+        "summary": "Andere financiële entiteiten dan micro-ondernemingen verrichten regelmatig en ten minste eenmaal per jaar een specifieke ICT-risicobeoordeling op alle legacy-ICT-systemen en in ieder geval voor en na de aansluiting van technologieën, toepassingen of systemen.",
+        "rts": [
+          {
+            "article": 4,
+            "heading": "Beleid voor het beheer van ICT-assets"
+          },
+          {
+            "article": 8,
+            "heading": "Beleidslijnen en procedures voor ICT-operaties"
+          }
+        ]
+      },
+      "Art 9(2)": {
+        "ref": "Verordening (EU) 2022/2554, artikel 9, lid 2",
+        "heading": "Artikel 9 · Bescherming en voorkoming",
+        "name": "Bescherming en voorkoming",
+        "summary": "Financiële entiteiten zorgen voor het ontwerp, de aanbesteding en de uitvoering van ICT-beveiligingsbeleidslijnen, -procedures, -protocollen en -instrumenten die er op gericht zijn de weerbaarheid, continuïteit en beschikbaarheid van ICT-systemen, met name die welke kritieke of belangrijke functies ondersteunen, te waarborgen alsmede hoge normen inzake beschikbaarheid, authenticiteit, integriteit en vertrouwelijkheid van gegevens, zowel in rusttoestand, bij gebruik als bij doorvoer, te handhaven.",
+        "rts": [
+          {
+            "article": 2,
+            "heading": "Algemene elementen van beleidslijnen, procedures, protocollen en tools voor ICT-beveiliging"
+          },
+          {
+            "article": 8,
+            "heading": "Beleidslijnen en procedures voor ICT-operaties"
+          },
+          {
+            "article": 9,
+            "heading": "Capaciteits- en performancemanagement"
+          },
+          {
+            "article": 10,
+            "heading": "Kwetsbaarhedenbeheer en patchmanagement"
+          },
+          {
+            "article": 11,
+            "heading": "Gegevens- en systeembeveiliging"
+          }
+        ]
+      },
+      "Art 9(3)": {
+        "ref": "Verordening (EU) 2022/2554, artikel 9, lid 3",
+        "heading": "Artikel 9 · Bescherming en voorkoming",
+        "name": "Bescherming en voorkoming",
+        "summary": "Om de in lid 2 bedoelde doelstellingen te verwezenlijken, maken financiële entiteiten gebruik van ICT-technologieën en -processen die geschikt zijn overeenkomstig artikel 4. Die ICT-oplossingen en -processen: a) waarborgen de beveiliging van de middelen voor overdracht van gegevens; b) beperken het risico op aantasting of verlies van gegevens, ongeoorloofde toegang en technische gebreken die de bedrijfsactiviteit kunnen belemmeren; c) voorkomen een gebrek aan beschikbaarheid, de aantasting van de authenticiteit en integriteit, de inbreuken op de vertrouwelijkheid en het verlies van gegevens; d) zorgen ervoor dat gegevens worden beschermd tegen risico’s bij het gegevensbeheer, met inbegrip van slecht bestuur, risico’s bij de verwerking en menselijke fouten.",
+        "rts": [
+          {
+            "article": 11,
+            "heading": "Gegevens- en systeembeveiliging"
+          },
+          {
+            "article": 14,
+            "heading": "Informatie in transit beveiligen"
+          }
+        ]
+      },
+      "Art 9(4)(a)": {
+        "ref": "Verordening (EU) 2022/2554, artikel 9, lid 4, punt a)",
+        "heading": "Artikel 9 · Bescherming en voorkoming",
+        "name": "Bescherming en voorkoming",
+        "summary": "zij ontwikkelen en documenteren een beleid inzake informatiebeveiliging waarin regels worden vastgesteld ter bescherming van de beschikbaarheid, authenticiteit, integriteit en vertrouwelijkheid van gegevens, informatie- en ICT-activa, inclusief die van hun klanten, in voorkomend geval;",
+        "rts": [
+          {
+            "article": 2,
+            "heading": "Algemene elementen van beleidslijnen, procedures, protocollen en tools voor ICT-beveiliging"
+          }
+        ]
+      },
+      "Art 9(4)(b)": {
+        "ref": "Verordening (EU) 2022/2554, artikel 9, lid 4, punt b)",
+        "heading": "Artikel 9 · Bescherming en voorkoming",
+        "name": "Bescherming en voorkoming",
+        "summary": "zij voeren op grond van een op risico’s gebaseerde aanpak een degelijke structuur voor netwerk- en infrastructuurbeheer in met gebruik van passende technieken, methoden en protocollen, eventueel met toepassing van geautomatiseerde mechanismen om in geval van cyberaanvallen de getroffen informatieactiva te isoleren;",
+        "rts": [
+          {
+            "article": 13,
+            "heading": "Beheer van netwerkbeveiliging"
+          }
+        ]
+      },
+      "Art 9(4)(c)": {
+        "ref": "Verordening (EU) 2022/2554, artikel 9, lid 4, punt c)",
+        "heading": "Artikel 9 · Bescherming en voorkoming",
+        "name": "Bescherming en voorkoming",
+        "summary": "zij voeren een beleid waarbij de fysieke of logische toegang tot informatie- en ICT-activa wordt beperkt tot hetgeen alleen voor legitieme en goedgekeurde functies en activiteiten noodzakelijk is, en voeren daartoe een reeks beleidslijnen, procedures en controles in om toegangsrechten en een degelijk beheer daarvan te waarborgen;",
+        "rts": [
+          {
+            "article": 20,
+            "heading": "Identiteitsbeheer"
+          },
+          {
+            "article": 21,
+            "heading": "Toegangscontrole"
+          }
+        ]
+      },
+      "Art 9(4)(d)": {
+        "ref": "Verordening (EU) 2022/2554, artikel 9, lid 4, punt d)",
+        "heading": "Artikel 9 · Bescherming en voorkoming",
+        "name": "Bescherming en voorkoming",
+        "summary": "zij voeren beleidslijnen en protocollen in voor strenge authenticatiemechanismen die gebaseerd zijn op relevante normen, specifieke controlesystemen en beschermingsmaatregelen voor cryptografische sleutels, waarbij gegevens worden versleuteld uitgaande van de resultaten van goedgekeurde processen van gegevensclassificatie en ICT-risicobeoordeling;",
+        "rts": [
+          {
+            "article": 6,
+            "heading": "Encryptie en cryptografische controles"
+          },
+          {
+            "article": 7,
+            "heading": "Beheer van cryptografische sleutels"
+          },
+          {
+            "article": 21,
+            "heading": "Toegangscontrole"
+          }
+        ]
+      },
+      "Art 9(4)(e)": {
+        "ref": "Verordening (EU) 2022/2554, artikel 9, lid 4, punt e)",
+        "heading": "Artikel 9 · Bescherming en voorkoming",
+        "name": "Bescherming en voorkoming",
+        "summary": "zij voeren gedocumenteerde beleidslijnen, procedures en controles in voor het beheer van veranderingen in ICT, met inbegrip van veranderingen in software, hardware, firmwarecomponenten, systemen of beveiligingsparameters, die uitgaan van een op risicobeoordeling gebaseerde aanpak en integrerend deel uitmaken van het algemene veranderingsbeheerproces van de financiële entiteit, teneinde te garanderen dat alle veranderingen in ICT-systemen op gecontroleerde wijze worden geregistreerd, getest, beoordeeld, goedgekeurd, ingevoerd en geverifieerd;",
+        "rts": [
+          {
+            "article": 17,
+            "heading": "ICT-wijzigingsbeheer"
+          }
+        ]
+      },
+      "Art 9(4)(f)": {
+        "ref": "Verordening (EU) 2022/2554, artikel 9, lid 4, punt f)",
+        "heading": "Artikel 9 · Bescherming en voorkoming",
+        "name": "Bescherming en voorkoming",
+        "summary": "zij beschikken over een passend en alomvattend gedocumenteerd beleid voor patches en updates.",
+        "rts": [
+          {
+            "article": 10,
+            "heading": "Kwetsbaarhedenbeheer en patchmanagement"
+          }
+        ]
+      },
+      "Art 10": {
+        "ref": "Verordening (EU) 2022/2554, artikel 10",
+        "heading": "Artikel 10 · Detectie",
+        "name": "Detectie",
+        "rts": [
+          {
+            "article": 12,
+            "heading": "Logging"
+          },
+          {
+            "article": 23,
+            "heading": "Detectie van afwijkende activiteiten en criteria voor detectie van en respons op ICT-incidenten"
+          }
+        ]
+      },
+      "Art 11": {
+        "ref": "Verordening (EU) 2022/2554, artikel 11",
+        "heading": "Artikel 11 · Respons en herstel",
+        "name": "Respons en herstel",
+        "rts": [
+          {
+            "article": 22,
+            "heading": "Beleid voor ICT-incidentmanagement"
+          },
+          {
+            "article": 24,
+            "heading": "Onderdelen van het beleid voor ICT-bedrijfscontinuïteit"
+          },
+          {
+            "article": 25,
+            "heading": "Testen van de ICT-bedrijfscontinuïteitsplannen"
+          },
+          {
+            "article": 26,
+            "heading": "ICT-respons- en -herstelplannen"
+          }
+        ]
+      },
+      "Art 12": {
+        "ref": "Verordening (EU) 2022/2554, artikel 12",
+        "heading": "Artikel 12 · Back-upbeleid en -procedures, terugzettings- en herstelprocedures en -methoden",
+        "name": "Back-upbeleid en -procedures, terugzettings- en herstelprocedures en -methoden",
+        "rts": [
+          {
+            "article": 8,
+            "heading": "Beleidslijnen en procedures voor ICT-operaties"
+          },
+          {
+            "article": 25,
+            "heading": "Testen van de ICT-bedrijfscontinuïteitsplannen"
+          },
+          {
+            "article": 26,
+            "heading": "ICT-respons- en -herstelplannen"
+          }
+        ]
+      },
+      "Art 13": {
+        "ref": "Verordening (EU) 2022/2554, artikel 13",
+        "heading": "Artikel 13 · Scholing en ontwikkeling",
+        "name": "Scholing en ontwikkeling"
+      },
+      "Art 13(6)": {
+        "ref": "Verordening (EU) 2022/2554, artikel 13, lid 6",
+        "heading": "Artikel 13 · Scholing en ontwikkeling",
+        "name": "Scholing en ontwikkeling",
+        "summary": "Financiële entiteiten ontwikkelen bewustmakingsprogramma’s op het gebied van ICT-beveiliging en opleidingen inzake digitale operationele weerbaarheid als verplichte modules in de opleidingsprogramma’s voor het personeel. Die programma’s en opleidingen zijn van toepassing op alle werknemers en hoger leidinggevend personeel, en hebben een niveau van complexiteit dat in verhouding staat tot hun takenpakket. In voorkomend geval nemen financiële entiteiten overeenkomstig artikel 30, lid 2, punt i), ook derde aanbieders van ICT-diensten op in hun relevante opleidingsprogramma’s."
+      },
+      "Art 14": {
+        "ref": "Verordening (EU) 2022/2554, artikel 14",
+        "heading": "Artikel 14 · Communicatie",
+        "name": "Communicatie",
+        "rts": [
+          {
+            "article": 24,
+            "heading": "Onderdelen van het beleid voor ICT-bedrijfscontinuïteit"
+          }
+        ]
+      }
+    }
+  },
+  "gdpr32": {
+    "instrument": "VERORDENING (EU) 2016/679 VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende de bescherming van natuurlijke personen in verband met de verwerking van persoonsgegevens en betreffende het vrije verkeer van die gegevens en tot intrekking van Richtlijn 95/46/EG (algemene verordening gegevensbescherming)",
+    "groups": {
+      "32": "Artikel 32 · Beveiliging van de verwerking"
+    },
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32016R0679"
+    ],
+    "retrievedFrom": [
+      "http://publications.europa.eu/resource/celex/32016R0679 (Accept-Language: nld; Publications Office repository behind EUR-Lex)"
+    ],
+    "note": "Tekst zoals bekendgemaakt in PB L 119 van 4.5.2016. Groep '33' (artikelen 33 en 34) heeft geen officiële gezamenlijke titel en blijft in het Engels.",
+    "rows": {
+      "32(1)(a)": {
+        "ref": "Verordening (EU) 2016/679, artikel 32, lid 1, punt a)",
+        "heading": "Artikel 32 · Beveiliging van de verwerking",
+        "name": "De pseudonimisering en versleuteling van persoonsgegevens",
+        "summary": "de pseudonimisering en versleuteling van persoonsgegevens;"
+      },
+      "32(1)(b)": {
+        "ref": "Verordening (EU) 2016/679, artikel 32, lid 1, punt b)",
+        "heading": "Artikel 32 · Beveiliging van de verwerking",
+        "name": "Het vermogen om op permanente basis de vertrouwelijkheid, integriteit, beschikbaarheid en veerkracht van de verwerkingssystemen en diensten te garanderen",
+        "summary": "het vermogen om op permanente basis de vertrouwelijkheid, integriteit, beschikbaarheid en veerkracht van de verwerkingssystemen en diensten te garanderen;"
+      },
+      "32(1)(c)": {
+        "ref": "Verordening (EU) 2016/679, artikel 32, lid 1, punt c)",
+        "heading": "Artikel 32 · Beveiliging van de verwerking",
+        "name": "Het vermogen om bij een fysiek of technisch incident de beschikbaarheid van en de toegang tot de persoonsgegevens tijdig te herstellen",
+        "summary": "het vermogen om bij een fysiek of technisch incident de beschikbaarheid van en de toegang tot de persoonsgegevens tijdig te herstellen;"
+      },
+      "32(1)(d)": {
+        "ref": "Verordening (EU) 2016/679, artikel 32, lid 1, punt d)",
+        "heading": "Artikel 32 · Beveiliging van de verwerking",
+        "name": "Een procedure voor het op gezette tijdstippen testen, beoordelen en evalueren van de doeltreffendheid van de technische en organisatorische maatregelen ter beveiliging van de verwerking",
+        "summary": "een procedure voor het op gezette tijdstippen testen, beoordelen en evalueren van de doeltreffendheid van de technische en organisatorische maatregelen ter beveiliging van de verwerking."
+      },
+      "32(2)": {
+        "ref": "Verordening (EU) 2016/679, artikel 32, lid 2",
+        "heading": "Artikel 32 · Beveiliging van de verwerking",
+        "name": "Beveiliging van de verwerking",
+        "summary": "Bij de beoordeling van het passende beveiligingsniveau wordt met name rekening gehouden met de verwerkingsrisico's, vooral als gevolg van de vernietiging, het verlies, de wijziging of de ongeoorloofde verstrekking van of ongeoorloofde toegang tot doorgezonden, opgeslagen of anderszins verwerkte gegevens, hetzij per ongeluk hetzij onrechtmatig."
+      },
+      "32(4)": {
+        "ref": "Verordening (EU) 2016/679, artikel 32, lid 4",
+        "heading": "Artikel 32 · Beveiliging van de verwerking",
+        "name": "Beveiliging van de verwerking",
+        "summary": "De verwerkingsverantwoordelijke en de verwerker treffen maatregelen om ervoor te zorgen dat iedere natuurlijke persoon die handelt onder het gezag van de verwerkingsverantwoordelijke of van de verwerker en toegang heeft tot persoonsgegevens, deze slechts in opdracht van de verwerkingsverantwoordelijke verwerkt, tenzij hij daartoe Unierechtelijk of lidstaatrechtelijk is gehouden."
+      },
+      "33": {
+        "ref": "Verordening (EU) 2016/679, artikel 33, leden 1 en 5",
+        "heading": "Artikel 33 · Melding van een inbreuk in verband met persoonsgegevens aan de toezichthoudende autoriteit",
+        "name": "Melding van een inbreuk in verband met persoonsgegevens aan de toezichthoudende autoriteit",
+        "summary": "Indien een inbreuk in verband met persoonsgegevens heeft plaatsgevonden, meldt de verwerkingsverantwoordelijke deze zonder onredelijke vertraging en, indien mogelijk, uiterlijk 72 uur nadat hij er kennis van heeft genomen, aan de overeenkomstig artikel 55 bevoegde toezichthoudende autoriteit, tenzij het niet waarschijnlijk is dat de inbreuk in verband met persoonsgegevens een risico inhoudt voor de rechten en vrijheden van natuurlijke personen. Indien de melding aan de toezichthoudende autoriteit niet binnen 72 uur plaatsvindt, gaat zij vergezeld van een motivering voor de vertraging. De verwerkingsverantwoordelijke documenteert alle inbreuken in verband met persoonsgegevens, met inbegrip van de feiten omtrent de inbreuk in verband met persoonsgegevens, de gevolgen daarvan en de genomen corrigerende maatregelen. Die documentatie stelt de toezichthoudende autoriteit in staat de naleving van dit artikel te controleren."
+      },
+      "34": {
+        "ref": "Verordening (EU) 2016/679, artikel 34, lid 1",
+        "heading": "Artikel 34 · Mededeling van een inbreuk in verband met persoonsgegevens aan de betrokkene",
+        "name": "Mededeling van een inbreuk in verband met persoonsgegevens aan de betrokkene",
+        "summary": "Wanneer de inbreuk in verband met persoonsgegevens waarschijnlijk een hoog risico inhoudt voor de rechten en vrijheden van natuurlijke personen, deelt de verwerkingsverantwoordelijke de betrokkene de inbreuk in verband met persoonsgegevens onverwijld mee."
+      }
+    }
+  }
+}

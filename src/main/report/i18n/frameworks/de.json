@@ -1,0 +1,414 @@
+{
+  "_about": "Official German framework text from EUR-Lex (Official Journal, DE language version), keyed by pack id and row id, opened on 2026-12-01 (package translate-de). Every string is copied verbatim from the URL given; nothing is translated by us. Fields: article = official article number and heading (we join number and heading with \". \"); ref = official German citation form (Artikel / Absatz / Buchstabe); name = official short title (the point text without its closing punctuation, or the article heading) where one exists; text = the official provision text (verbatim; \"[…]\" marks omitted paragraphs); lead = the official introductory words of the paragraph; annex = official headings of Implementing Regulation (EU) 2024/2690, Annex (NIS2 only; run-on spacing after the numbers collapsed to one space). A pack row or group not listed here has no official counterpart and stays in the pack's English. GDPR: EU text only (the UK GDPR has no German version).",
+  "language": "de",
+  "checked": "2026-12-01",
+  "nis2": {
+    "title": "Richtlinie (EU) 2022/2555 des Europäischen Parlaments und des Rates vom 14. Dezember 2022 (NIS-2-Richtlinie)",
+    "annexTitle": "Durchführungsverordnung (EU) 2024/2690 der Kommission vom 17. Oktober 2024 — Anhang: Technische und methodische Anforderungen gemäß Artikel 2 der vorliegenden Verordnung",
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022L2555",
+      "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=OJ:L_202402690"
+    ],
+    "rows": {
+      "21(2)(a)": {
+        "article": "Artikel 21. Risikomanagementmaßnahmen im Bereich der Cybersicherheit",
+        "ref": "Artikel 21 Absatz 2 Buchstabe a",
+        "name": "Konzepte in Bezug auf die Risikoanalyse und Sicherheit für Informationssysteme",
+        "text": "Konzepte in Bezug auf die Risikoanalyse und Sicherheit für Informationssysteme;",
+        "annex": [
+          "1. Konzept für die Sicherheit von Netz- und Informationssystemen (Artikel 21 Absatz 2 Buchstabe a der Richtlinie (EU) 2022/2555)",
+          "1.1. Konzept für die Sicherheit von Netz- und Informationssystemen",
+          "1.2. Rollen, Verantwortlichkeiten und Weisungsbefugnisse",
+          "2. Konzept für das Risikomanagement (Artikel 21 Absatz 2 Buchstabe a der Richtlinie (EU) 2022/2555)",
+          "2.1. Risikomanagementrahmen",
+          "2.2. Überwachung der Einhaltung",
+          "2.3. Unabhängige Überprüfung der Netz- und Informationssicherheit"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(b)": {
+        "article": "Artikel 21. Risikomanagementmaßnahmen im Bereich der Cybersicherheit",
+        "ref": "Artikel 21 Absatz 2 Buchstabe b",
+        "name": "Bewältigung von Sicherheitsvorfällen",
+        "text": "Bewältigung von Sicherheitsvorfällen;",
+        "annex": [
+          "3. Bewältigung von Sicherheitsvorfällen (Artikel 21 Absatz 2 Buchstabe b der Richtlinie (EU) 2022/2555)",
+          "3.1. Konzept für die Bewältigung von Sicherheitsvorfällen",
+          "3.2. Überwachung und Protokollierung",
+          "3.3. Meldung von Ereignissen",
+          "3.4. Bewertung und Klassifizierung von Ereignissen",
+          "3.5. Reaktion auf Sicherheitsvorfälle",
+          "3.6. Überprüfungen nach Sicherheitsvorfällen"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(c)": {
+        "article": "Artikel 21. Risikomanagementmaßnahmen im Bereich der Cybersicherheit",
+        "ref": "Artikel 21 Absatz 2 Buchstabe c",
+        "name": "Aufrechterhaltung des Betriebs, wie Backup-Management und Wiederherstellung nach einem Notfall, und Krisenmanagement",
+        "text": "Aufrechterhaltung des Betriebs, wie Backup-Management und Wiederherstellung nach einem Notfall, und Krisenmanagement;",
+        "annex": [
+          "4. Betriebskontinuitäts- und Krisenmanagement (Artikel 21 Absatz 2 Buchstabe c der Richtlinie (EU) 2022/2555)",
+          "4.1. Notfallplan für die Aufrechterhaltung und Wiederherstellung des Betriebs",
+          "4.2. Backup-Sicherungs- und Redundanzmanagement",
+          "4.3. Krisenmanagement"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(d)": {
+        "article": "Artikel 21. Risikomanagementmaßnahmen im Bereich der Cybersicherheit",
+        "ref": "Artikel 21 Absatz 2 Buchstabe d",
+        "name": "Sicherheit der Lieferkette einschließlich sicherheitsbezogener Aspekte der Beziehungen zwischen den einzelnen Einrichtungen und ihren unmittelbaren Anbietern oder Diensteanbietern",
+        "text": "Sicherheit der Lieferkette einschließlich sicherheitsbezogener Aspekte der Beziehungen zwischen den einzelnen Einrichtungen und ihren unmittelbaren Anbietern oder Diensteanbietern;",
+        "annex": [
+          "5. Sicherheit der Lieferkette (Artikel 21 Absatz 2 Buchstabe d der Richtlinie (EU) 2022/2555)",
+          "5.1. Konzept für die Sicherheit der Lieferkette",
+          "5.2. Verzeichnis der Anbieter und Diensteanbieter"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(e)": {
+        "article": "Artikel 21. Risikomanagementmaßnahmen im Bereich der Cybersicherheit",
+        "ref": "Artikel 21 Absatz 2 Buchstabe e",
+        "name": "Sicherheitsmaßnahmen bei Erwerb, Entwicklung und Wartung von Netz- und Informationssystemen, einschließlich Management und Offenlegung von Schwachstellen",
+        "text": "Sicherheitsmaßnahmen bei Erwerb, Entwicklung und Wartung von Netz- und Informationssystemen, einschließlich Management und Offenlegung von Schwachstellen;",
+        "annex": [
+          "6. Sicherheitsmaßnahmen bei Erwerb, Entwicklung und Wartung von Netz- und Informationssystemen (Artikel 21 Absatz 2 Buchstabe e der Richtlinie (EU) 2022/2555)",
+          "6.1. Sicherheitsmaßnahmen beim Erwerb von IKT-Diensten oder IKT-Produkten",
+          "6.2. Sicherer Entwicklungszyklus",
+          "6.3. Konfigurationsmanagement",
+          "6.4. Änderungsmanagement, Reparatur und Wartung",
+          "6.5. Sicherheitsprüfung",
+          "6.6. Sicherheitspatch-Management",
+          "6.7. Netzsicherheit",
+          "6.8. Netzsegmentierung",
+          "6.9. Schutz gegen Schadsoftware und nicht genehmigte Software",
+          "6.10. Behandlung und Offenlegung von Schwachstellen"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(f)": {
+        "article": "Artikel 21. Risikomanagementmaßnahmen im Bereich der Cybersicherheit",
+        "ref": "Artikel 21 Absatz 2 Buchstabe f",
+        "name": "Konzepte und Verfahren zur Bewertung der Wirksamkeit von Risikomanagementmaßnahmen im Bereich der Cybersicherheit",
+        "text": "Konzepte und Verfahren zur Bewertung der Wirksamkeit von Risikomanagementmaßnahmen im Bereich der Cybersicherheit;",
+        "annex": [
+          "7. Konzepte und Verfahren zur Bewertung der Wirksamkeit von Risikomanagementmaßnahmen im Bereich der Cybersicherheit (Artikel 21 Absatz 2 Buchstabe f der Richtlinie (EU) 2022/2555)"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(g)": {
+        "article": "Artikel 21. Risikomanagementmaßnahmen im Bereich der Cybersicherheit",
+        "ref": "Artikel 21 Absatz 2 Buchstabe g",
+        "name": "grundlegende Verfahren im Bereich der Cyberhygiene und Schulungen im Bereich der Cybersicherheit",
+        "text": "grundlegende Verfahren im Bereich der Cyberhygiene und Schulungen im Bereich der Cybersicherheit;",
+        "annex": [
+          "8. Grundlegende Verfahren im Bereich der Cyberhygiene und Schulungen im Bereich der Cybersicherheit (Artikel 21 Absatz 2 Buchstabe g der Richtlinie (EU) 2022/2555)",
+          "8.1. Sensibilisierungsmaßnahmen und grundlegende Verfahren im Bereich der Cyberhygiene",
+          "8.2. Sicherheitsschulungen"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(h)": {
+        "article": "Artikel 21. Risikomanagementmaßnahmen im Bereich der Cybersicherheit",
+        "ref": "Artikel 21 Absatz 2 Buchstabe h",
+        "name": "Konzepte und Verfahren für den Einsatz von Kryptografie und gegebenenfalls Verschlüsselung",
+        "text": "Konzepte und Verfahren für den Einsatz von Kryptografie und gegebenenfalls Verschlüsselung;",
+        "annex": [
+          "9. Kryptografie (Artikel 21 Absatz 2 Buchstabe h der Richtlinie (EU) 2022/2555)"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(i)": {
+        "article": "Artikel 21. Risikomanagementmaßnahmen im Bereich der Cybersicherheit",
+        "ref": "Artikel 21 Absatz 2 Buchstabe i",
+        "name": "Sicherheit des Personals, Konzepte für die Zugriffskontrolle und Management von Anlagen",
+        "text": "Sicherheit des Personals, Konzepte für die Zugriffskontrolle und Management von Anlagen;",
+        "annex": [
+          "10. Sicherheit des Personals (Artikel 21 Absatz 2 Buchstabe i der Richtlinie (EU) 2022/2555)",
+          "10.1. Sicherheit des Personals",
+          "10.2. Zuverlässigkeitsüberprüfung",
+          "10.3. Verfahren zur Beendigung oder Änderung des Beschäftigungsverhältnisses",
+          "10.4. Disziplinarverfahren",
+          "11. Zugriffskontrolle (Artikel 21 Absatz 2 Buchstaben i und j der Richtlinie (EU) 2022/2555)",
+          "11.1. Konzept für die Zugriffskontrolle",
+          "11.2. Management von Zugangs- und Zugriffsrechten",
+          "11.3. Privilegierte Konten und Systemverwaltungskonten",
+          "11.4. Systemverwaltungssysteme",
+          "11.5. Identifizierung",
+          "11.6. Authentifizierung",
+          "11.7. Multifaktor-Authentifizierung",
+          "12. Anlagen- und Wertemanagement (Artikel 21 Absatz 2 Buchstabe i der Richtlinie (EU) 2022/2555)",
+          "12.1. Anlagen- und Werteklassifizierung",
+          "12.2. Behandlung von Anlagen und Werten",
+          "12.3. Konzept für Wechseldatenträger",
+          "12.4. Anlagen- und Werteinventar",
+          "12.5. Abgabe, Rückgabe oder Löschung von Anlagen und Werten bei Beendigung des Beschäftigungsverhältnisses"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(j)": {
+        "article": "Artikel 21. Risikomanagementmaßnahmen im Bereich der Cybersicherheit",
+        "ref": "Artikel 21 Absatz 2 Buchstabe j",
+        "name": "Verwendung von Lösungen zur Multi-Faktor-Authentifizierung oder kontinuierlichen Authentifizierung, gesicherte Sprach-, Video- und Textkommunikation sowie gegebenenfalls gesicherte Notfallkommunikationssysteme innerhalb der Einrichtung",
+        "text": "Verwendung von Lösungen zur Multi-Faktor-Authentifizierung oder kontinuierlichen Authentifizierung, gesicherte Sprach-, Video- und Textkommunikation sowie gegebenenfalls gesicherte Notfallkommunikationssysteme innerhalb der Einrichtung.",
+        "annex": [
+          "11.6. Authentifizierung",
+          "11.7. Multifaktor-Authentifizierung"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=OJ:L_202402690"
+      }
+    }
+  },
+  "dora": {
+    "title": "Verordnung (EU) 2022/2554 des Europäischen Parlaments und des Rates vom 14. Dezember 2022",
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554",
+      "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32024R1774"
+    ],
+    "rows": {
+      "Art 5": {
+        "article": "Artikel 5. Governance und Organisation",
+        "ref": "Artikel 5",
+        "name": "Governance und Organisation",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 6": {
+        "article": "Artikel 6. IKT-Risikomanagementrahmen",
+        "ref": "Artikel 6",
+        "name": "IKT-Risikomanagementrahmen",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 7": {
+        "article": "Artikel 7. IKT-Systeme, -Protokolle und -Tools",
+        "ref": "Artikel 7",
+        "name": "IKT-Systeme, -Protokolle und -Tools",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 8(1)": {
+        "article": "Artikel 8. Identifizierung",
+        "ref": "Artikel 8 Absatz 1",
+        "text": "Als Teil des IKT-Risikomanagementrahmens gemäß Artikel 6 Absatz 1 ermitteln und klassifizieren Finanzunternehmen alle IKT-gestützten Unternehmensfunktionen, Rollen und Verantwortlichkeiten, die Informations- und IKT-Assets, die diese Funktionen unterstützen, sowie deren Rollen und Abhängigkeiten hinsichtlich der IKT-Risiken und dokumentieren sie angemessen. Finanzunternehmen überprüfen erforderlichenfalls, mindestens jedoch einmal jährlich, ob diese Klassifizierung und jegliche einschlägige Dokumentation angemessen sind.",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 8(4)": {
+        "article": "Artikel 8. Identifizierung",
+        "ref": "Artikel 8 Absatz 4",
+        "text": "Finanzunternehmen ermitteln alle Informations- und IKT-Assets, einschließlich derer an externen Standorten, Netzwerkressourcen und Hardware, und erfassen diejenigen, die als kritisch gelten. Sie erfassen die Konfiguration von Informations- und IKT-Assets sowie die Verbindungen und Interdependenzen zwischen den verschiedenen Informations- und IKT-Assets.",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 8(7)": {
+        "article": "Artikel 8. Identifizierung",
+        "ref": "Artikel 8 Absatz 7",
+        "text": "Finanzunternehmen, bei denen es sich nicht um Kleinstunternehmen handelt, führen für alle IKT-Altsysteme regelmäßig, mindestens jedoch einmal jährlich und in jedem Fall vor und nach Anschluss von Technologien, Anwendungen oder Systemen eine spezifische Bewertung des IKT-Risikos durch.",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(2)": {
+        "article": "Artikel 9. Schutz und Prävention",
+        "ref": "Artikel 9 Absatz 2",
+        "text": "Finanzunternehmen konzipieren, beschaffen und implementieren IKT-Sicherheitsrichtlinien, -verfahren, -protokolle und -Tools, die darauf abzielen, die Resilienz, Kontinuität und Verfügbarkeit von IKT-Systemen, insbesondere jener zur Unterstützung kritischer oder wichtiger Funktionen, zu gewährleisten und hohe Standards in Bezug auf die Verfügbarkeit, Authentizität, Integrität und Vertraulichkeit, von Daten aufrechtzuerhalten, unabhängig davon, ob diese Daten gespeichert sind oder gerade verwendet oder übermittelt werden.",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(3)": {
+        "article": "Artikel 9. Schutz und Prävention",
+        "ref": "Artikel 9 Absatz 3",
+        "text": "a) die Sicherheit der Datenübermittlungsmittel gewährleisten; b) das Risiko von Datenkorruption oder -verlust, unbefugtem Zugriff und technischen Mängeln, die die Geschäftstätigkeit beeinträchtigen können, minimieren; c) dem Mangel an Verfügbarkeit, der Beeinträchtigung der Authentizität und Integrität, den Verletzungen der Vertraulichkeit und dem Verlust von Daten vorbeugen; d) gewährleisten, dass Daten vor Risiken, die beim Datenmanagement entstehen, einschließlich schlechter Verwaltung, verarbeitungsbedingter Risiken und menschlichem Versagen, geschützt werden.",
+        "lead": "Um die in Absatz 2 genannten Ziele zu erreichen, greifen Finanzunternehmen auf IKT-Lösungen und -Prozesse zurück, die gemäß Artikel 4 angemessen sind. Diese IKT-Lösungen und -Prozesse müssen",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(a)": {
+        "article": "Artikel 9. Schutz und Prävention",
+        "ref": "Artikel 9 Absatz 4 Buchstabe a",
+        "text": "Sie erarbeiten und dokumentieren eine Informationssicherheitsleitlinie, in der Regeln zum Schutz der Verfügbarkeit, Authentizität, Integrität und Vertraulichkeit von Daten und der Informations- und IKT-Assets, gegebenenfalls einschließlich derjenigen ihrer Kunden, festgelegt sind;",
+        "lead": "Als Teil des IKT-Risikomanagementrahmens nach Artikel 6 Absatz 1 gilt für Finanzunternehmen Folgendes:",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(b)": {
+        "article": "Artikel 9. Schutz und Prävention",
+        "ref": "Artikel 9 Absatz 4 Buchstabe b",
+        "text": "sie richten entsprechend einem risikobasierten Ansatz eine solide Struktur für Netzwerk- und Infrastrukturmanagement unter Verwendung angemessener Techniken, Methoden und Protokolle ein, wozu auch die Umsetzung automatisierter Mechanismen zur Isolierung betroffener Informationsassets im Falle von Cyberangriffen gehören kann;",
+        "lead": "Als Teil des IKT-Risikomanagementrahmens nach Artikel 6 Absatz 1 gilt für Finanzunternehmen Folgendes:",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(c)": {
+        "article": "Artikel 9. Schutz und Prävention",
+        "ref": "Artikel 9 Absatz 4 Buchstabe c",
+        "text": "sie implementieren Richtlinien, die den physischen oder logischen Zugang zu Informations- und IKT-Assets ausschließlich auf den Umfang beschränken, der für rechtmäßige und zulässige Funktionen und Tätigkeiten erforderlich ist, und legen zu diesem Zweck eine Reihe von Konzepten, Verfahren und Kontrollen fest, die auf Zugangs- und Zugriffsrechte gerichtet sind, und gewährleisten deren gründliche Verwaltung;",
+        "lead": "Als Teil des IKT-Risikomanagementrahmens nach Artikel 6 Absatz 1 gilt für Finanzunternehmen Folgendes:",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(d)": {
+        "article": "Artikel 9. Schutz und Prävention",
+        "ref": "Artikel 9 Absatz 4 Buchstabe d",
+        "text": "sie implementieren Konzepte und Protokolle für starke Authentifizierungsmechanismen, die auf einschlägigen Normen und speziellen Kontrollsystemen basieren, sowie Schutzmaßnahmen für kryptografische Schlüssel, wobei Daten auf der Grundlage der Ergebnisse aus genehmigten Datenklassifizierungs- und IKT-Risikobewertungsprozessen verschlüsselt werden;",
+        "lead": "Als Teil des IKT-Risikomanagementrahmens nach Artikel 6 Absatz 1 gilt für Finanzunternehmen Folgendes:",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(e)": {
+        "article": "Artikel 9. Schutz und Prävention",
+        "ref": "Artikel 9 Absatz 4 Buchstabe e",
+        "text": "sie implementieren und dokumentieren Richtlinien, Verfahren und Kontrollen für das IKT-Änderungsmanagement, einschließlich Änderungen an Software, Hardware, Firmware-Komponenten, den Systemen oder von Sicherheitsparametern, die auf einem Risikobewertungsansatz basieren und fester Bestandteil des gesamten Änderungsmanagementprozesses des Finanzunternehmens sind, um sicherzustellen, dass alle Änderungen an IKT-Systemen auf kontrollierte Weise erfasst, getestet, bewertet, genehmigt, implementiert und überprüft werden;",
+        "lead": "Als Teil des IKT-Risikomanagementrahmens nach Artikel 6 Absatz 1 gilt für Finanzunternehmen Folgendes:",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(f)": {
+        "article": "Artikel 9. Schutz und Prävention",
+        "ref": "Artikel 9 Absatz 4 Buchstabe f",
+        "text": "sie besitzen angemessene und umfassende dokumentierte Richtlinien für Patches und Updates.",
+        "lead": "Als Teil des IKT-Risikomanagementrahmens nach Artikel 6 Absatz 1 gilt für Finanzunternehmen Folgendes:",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 10": {
+        "article": "Artikel 10. Erkennung",
+        "ref": "Artikel 10",
+        "name": "Erkennung",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 11": {
+        "article": "Artikel 11. Reaktion und Wiederherstellung",
+        "ref": "Artikel 11",
+        "name": "Reaktion und Wiederherstellung",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 12": {
+        "article": "Artikel 12. Richtlinie und Verfahren zum Backup sowie Verfahren und Methoden zur Wiedergewinnung und Wiederherstellung",
+        "ref": "Artikel 12",
+        "name": "Richtlinie und Verfahren zum Backup sowie Verfahren und Methoden zur Wiedergewinnung und Wiederherstellung",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 13": {
+        "article": "Artikel 13. Lernprozesse und Weiterentwicklung",
+        "ref": "Artikel 13",
+        "name": "Lernprozesse und Weiterentwicklung",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 13(6)": {
+        "article": "Artikel 13. Lernprozesse und Weiterentwicklung",
+        "ref": "Artikel 13 Absatz 6",
+        "text": "Finanzunternehmen entwickeln Programme zur Sensibilisierung für IKT-Sicherheit und Schulungen zur digitalen operationalen Resilienz, die im Rahmen ihrer Programme für die Mitarbeiterschulung obligatorisch sind. Diese Programme und Schulungen gelten für alle Beschäftigten und die Geschäftsleitung und sind so komplex, dass sie deren jeweiligem Aufgabenbereich angemessen sind. Gegebenenfalls nehmen die Finanzunternehmen entsprechend Artikel 30 Absatz 2 Buchstabe i auch IKT-Drittdienstleister in ihre einschlägigen Schulungsprogramme auf.",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 14": {
+        "article": "Artikel 14. Kommunikation",
+        "ref": "Artikel 14",
+        "name": "Kommunikation",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2554"
+      }
+    },
+    "rts": {
+      "title": "Delegierte Verordnung (EU) 2024/1774 der Kommission vom 13. März 2024",
+      "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32024R1774",
+      "articles": {
+        "2": "Allgemeine Elemente der Richtlinien, Verfahren, Protokolle und Tools für IKT-Sicherheit",
+        "3": "IKT-Risikomanagement",
+        "4": "Richtlinie für das Management von IKT-Assets",
+        "5": "Verfahren für das Management von IKT-Assets",
+        "6": "Verschlüsselung und kryptografische Kontrollen",
+        "7": "Management kryptografischer Schlüssel",
+        "8": "Richtlinien und Verfahren für IKT-Vorgänge",
+        "9": "Kapazitäts- und Leistungsmanagement",
+        "10": "Schwachstellen- und Patch-Management",
+        "11": "Daten- und Systemsicherheit",
+        "12": "Datenaufzeichnung",
+        "13": "Management der Netzwerksicherheit",
+        "14": "Sicherung von Informationen bei der Übermittlung",
+        "15": "IKT-Projektmanagement",
+        "16": "Beschaffung, Entwicklung und Wartung von IKT-Systemen",
+        "17": "IKT-Änderungsmanagement",
+        "18": "Physische Sicherheit und Sicherheit vor Umweltereignissen",
+        "19": "Richtlinien für Personalpolitik",
+        "20": "Identitätsmanagement",
+        "21": "Zugangskontrolle",
+        "22": "Richtlinien für die Behandlung IKT-bezogener Vorfälle",
+        "23": "Erkennung anormaler Aktivitäten und Kriterien für die Erkennung IKT-bezogener Vorfälle und die Reaktion auf solche Vorfälle",
+        "24": "Komponenten der IKT-Geschäftsfortführungsleitlinie",
+        "25": "Test des IKT-Geschäftsfortführungsplans",
+        "26": "IKT-Reaktions- und Wiederherstellungspläne",
+        "27": "Format und Inhalt des Berichts über die Überprüfung des IKT-Risikomanagementrahmens"
+      }
+    }
+  },
+  "gdpr32": {
+    "title": "Verordnung (EU) 2016/679 des Europäischen Parlaments und des Rates vom 27. April 2016 (Datenschutz-Grundverordnung)",
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679"
+    ],
+    "groups": {
+      "32": {
+        "article": "Artikel 32",
+        "name": "Sicherheit der Verarbeitung",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679"
+      }
+    },
+    "rows": {
+      "33": {
+        "article": "Artikel 33. Meldung von Verletzungen des Schutzes personenbezogener Daten an die Aufsichtsbehörde",
+        "ref": "Artikel 33 Absätze 1 und 5",
+        "name": "Meldung von Verletzungen des Schutzes personenbezogener Daten an die Aufsichtsbehörde",
+        "text": "Im Falle einer Verletzung des Schutzes personenbezogener Daten meldet der Verantwortliche unverzüglich und möglichst binnen 72 Stunden, nachdem ihm die Verletzung bekannt wurde, diese der gemäß Artikel 51 zuständigen Aufsichtsbehörde, es sei denn, dass die Verletzung des Schutzes personenbezogener Daten voraussichtlich nicht zu einem Risiko für die Rechte und Freiheiten natürlicher Personen führt. […] Der Verantwortliche dokumentiert Verletzungen des Schutzes personenbezogener Daten einschließlich aller im Zusammenhang mit der Verletzung des Schutzes personenbezogener Daten stehenden Fakten, von deren Auswirkungen und der ergriffenen Abhilfemaßnahmen.",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "34": {
+        "article": "Artikel 34. Benachrichtigung der von einer Verletzung des Schutzes personenbezogener Daten betroffenen Person",
+        "ref": "Artikel 34 Absatz 1",
+        "name": "Benachrichtigung der von einer Verletzung des Schutzes personenbezogener Daten betroffenen Person",
+        "text": "Hat die Verletzung des Schutzes personenbezogener Daten voraussichtlich ein hohes Risiko für die persönlichen Rechte und Freiheiten natürlicher Personen zur Folge, so benachrichtigt der Verantwortliche die betroffene Person unverzüglich von der Verletzung.",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(1)(a)": {
+        "article": "Artikel 32. Sicherheit der Verarbeitung",
+        "ref": "Artikel 32 Absatz 1 Buchstabe a",
+        "name": "die Pseudonymisierung und Verschlüsselung personenbezogener Daten",
+        "text": "die Pseudonymisierung und Verschlüsselung personenbezogener Daten;",
+        "lead": "Unter Berücksichtigung des Stands der Technik, der Implementierungskosten und der Art, des Umfangs, der Umstände und der Zwecke der Verarbeitung sowie der unterschiedlichen Eintrittswahrscheinlichkeit und Schwere des Risikos für die Rechte und Freiheiten natürlicher Personen treffen der Verantwortliche und der Auftragsverarbeiter geeignete technische und organisatorische Maßnahmen, um ein dem Risiko angemessenes Schutzniveau zu gewährleisten; diese Maßnahmen schließen unter anderem Folgendes ein:",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(1)(b)": {
+        "article": "Artikel 32. Sicherheit der Verarbeitung",
+        "ref": "Artikel 32 Absatz 1 Buchstabe b",
+        "name": "die Fähigkeit, die Vertraulichkeit, Integrität, Verfügbarkeit und Belastbarkeit der Systeme und Dienste im Zusammenhang mit der Verarbeitung auf Dauer sicherzustellen",
+        "text": "die Fähigkeit, die Vertraulichkeit, Integrität, Verfügbarkeit und Belastbarkeit der Systeme und Dienste im Zusammenhang mit der Verarbeitung auf Dauer sicherzustellen;",
+        "lead": "Unter Berücksichtigung des Stands der Technik, der Implementierungskosten und der Art, des Umfangs, der Umstände und der Zwecke der Verarbeitung sowie der unterschiedlichen Eintrittswahrscheinlichkeit und Schwere des Risikos für die Rechte und Freiheiten natürlicher Personen treffen der Verantwortliche und der Auftragsverarbeiter geeignete technische und organisatorische Maßnahmen, um ein dem Risiko angemessenes Schutzniveau zu gewährleisten; diese Maßnahmen schließen unter anderem Folgendes ein:",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(1)(c)": {
+        "article": "Artikel 32. Sicherheit der Verarbeitung",
+        "ref": "Artikel 32 Absatz 1 Buchstabe c",
+        "name": "die Fähigkeit, die Verfügbarkeit der personenbezogenen Daten und den Zugang zu ihnen bei einem physischen oder technischen Zwischenfall rasch wiederherzustellen",
+        "text": "die Fähigkeit, die Verfügbarkeit der personenbezogenen Daten und den Zugang zu ihnen bei einem physischen oder technischen Zwischenfall rasch wiederherzustellen;",
+        "lead": "Unter Berücksichtigung des Stands der Technik, der Implementierungskosten und der Art, des Umfangs, der Umstände und der Zwecke der Verarbeitung sowie der unterschiedlichen Eintrittswahrscheinlichkeit und Schwere des Risikos für die Rechte und Freiheiten natürlicher Personen treffen der Verantwortliche und der Auftragsverarbeiter geeignete technische und organisatorische Maßnahmen, um ein dem Risiko angemessenes Schutzniveau zu gewährleisten; diese Maßnahmen schließen unter anderem Folgendes ein:",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(1)(d)": {
+        "article": "Artikel 32. Sicherheit der Verarbeitung",
+        "ref": "Artikel 32 Absatz 1 Buchstabe d",
+        "name": "ein Verfahren zur regelmäßigen Überprüfung, Bewertung und Evaluierung der Wirksamkeit der technischen und organisatorischen Maßnahmen zur Gewährleistung der Sicherheit der Verarbeitung",
+        "text": "ein Verfahren zur regelmäßigen Überprüfung, Bewertung und Evaluierung der Wirksamkeit der technischen und organisatorischen Maßnahmen zur Gewährleistung der Sicherheit der Verarbeitung.",
+        "lead": "Unter Berücksichtigung des Stands der Technik, der Implementierungskosten und der Art, des Umfangs, der Umstände und der Zwecke der Verarbeitung sowie der unterschiedlichen Eintrittswahrscheinlichkeit und Schwere des Risikos für die Rechte und Freiheiten natürlicher Personen treffen der Verantwortliche und der Auftragsverarbeiter geeignete technische und organisatorische Maßnahmen, um ein dem Risiko angemessenes Schutzniveau zu gewährleisten; diese Maßnahmen schließen unter anderem Folgendes ein:",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(2)": {
+        "article": "Artikel 32. Sicherheit der Verarbeitung",
+        "ref": "Artikel 32 Absatz 2",
+        "text": "Bei der Beurteilung des angemessenen Schutzniveaus sind insbesondere die Risiken zu berücksichtigen, die mit der Verarbeitung verbunden sind, insbesondere durch — ob unbeabsichtigt oder unrechtmäßig — Vernichtung, Verlust, Veränderung oder unbefugte Offenlegung von beziehungsweise unbefugten Zugang zu personenbezogenen Daten, die übermittelt, gespeichert oder auf andere Weise verarbeitet wurden.",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(4)": {
+        "article": "Artikel 32. Sicherheit der Verarbeitung",
+        "ref": "Artikel 32 Absatz 4",
+        "text": "Der Verantwortliche und der Auftragsverarbeiter unternehmen Schritte, um sicherzustellen, dass ihnen unterstellte natürliche Personen, die Zugang zu personenbezogenen Daten haben, diese nur auf Anweisung des Verantwortlichen verarbeiten, es sei denn, sie sind nach dem Recht der Union oder der Mitgliedstaaten zur Verarbeitung verpflichtet.",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679"
+      }
+    }
+  }
+}

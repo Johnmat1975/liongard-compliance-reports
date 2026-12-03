@@ -1,0 +1,414 @@
+{
+  "_about": "Official Spanish framework text from EUR-Lex (Official Journal, ES language version), keyed by pack id and row id, opened on 2026-12-01. Every string is copied verbatim from the URL given; nothing is translated by us. Fields: article = official article number and heading; ref = official citation form; name = official short title (the point text, or the article heading) where one exists; text = the official provision text (verbatim; \"[…]\" marks omitted paragraphs); lead = the official introductory words of the paragraph; annex = official headings of Implementing Regulation (EU) 2024/2690, Annex (NIS2 only). A pack row or group not listed here has no official counterpart and stays in the pack's English. GDPR: EU text only (the UK GDPR has no Spanish version).",
+  "language": "es",
+  "checked": "2026-12-01",
+  "nis2": {
+    "title": "Directiva (UE) 2022/2555 del Parlamento Europeo y del Consejo, de 14 de diciembre de 2022",
+    "annexTitle": "Reglamento de Ejecución (UE) 2024/2690 de la Comisión, de 17 de octubre de 2024 — Anexo: Requisitos técnicos y metodológicos contemplados en el artículo 2 del presente Reglamento",
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022L2555",
+      "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:L_202402690"
+    ],
+    "rows": {
+      "21(2)(a)": {
+        "article": "Artículo 21. Medidas para la gestión de riesgos de ciberseguridad",
+        "ref": "Artículo 21, apartado 2, letra a)",
+        "name": "las políticas de seguridad de los sistemas de información y análisis de riesgos",
+        "text": "las políticas de seguridad de los sistemas de información y análisis de riesgos;",
+        "annex": [
+          "1. Política sobre la seguridad de los sistemas de redes y de información [artículo 21, apartado 2, letra a), de la Directiva (UE) 2022/2555]",
+          "1.1. Política sobre la seguridad de las redes y sistemas de información",
+          "1.2. Roles, responsabilidades y autoridades",
+          "2. Política de gestión de riesgos [artículo 21, apartado 2, letra a), de la Directiva (UE) 2022/2555]",
+          "2.1. Marco de la gestión de riesgos",
+          "2.2. Control del cumplimiento",
+          "2.3. Revisión independiente de la seguridad de la información y las redes"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(b)": {
+        "article": "Artículo 21. Medidas para la gestión de riesgos de ciberseguridad",
+        "ref": "Artículo 21, apartado 2, letra b)",
+        "name": "la gestión de incidentes",
+        "text": "la gestión de incidentes;",
+        "annex": [
+          "3. Gestión de incidentes [artículo 21, apartado 2, letra b), de la Directiva (UE) 2022/2555]",
+          "3.1. Política de gestión de incidentes",
+          "3.2. Supervisión y registro",
+          "3.3. Notificación de sucesos",
+          "3.4. Evaluación y clasificación de sucesos",
+          "3.5. Respuesta ante incidentes",
+          "3.6. Revisiones posteriores al incidente"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(c)": {
+        "article": "Artículo 21. Medidas para la gestión de riesgos de ciberseguridad",
+        "ref": "Artículo 21, apartado 2, letra c)",
+        "name": "la continuidad de las actividades, como la gestión de copias de seguridad y la recuperación en caso de catástrofe, y la gestión de crisis",
+        "text": "la continuidad de las actividades, como la gestión de copias de seguridad y la recuperación en caso de catástrofe, y la gestión de crisis;",
+        "annex": [
+          "4. Continuidad de las actividades y gestión de las crisis [artículo 21, apartado 2, letra c), de la Directiva (UE) 2022/2555]",
+          "4.1. Plan de continuidad de las actividades y de recuperación en caso de catástrofe",
+          "4.2. Gestión de las copias de seguridad y las redundancias",
+          "4.3. Gestión de crisis"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(d)": {
+        "article": "Artículo 21. Medidas para la gestión de riesgos de ciberseguridad",
+        "ref": "Artículo 21, apartado 2, letra d)",
+        "name": "la seguridad de la cadena de suministro, incluidos los aspectos de seguridad relativos a las relaciones entre cada entidad y sus proveedores o prestadores de servicios directos",
+        "text": "la seguridad de la cadena de suministro, incluidos los aspectos de seguridad relativos a las relaciones entre cada entidad y sus proveedores o prestadores de servicios directos;",
+        "annex": [
+          "5. Seguridad de las cadenas de suministro [artículo 21, apartado 2, letra d), de la Directiva (UE) 2022/2555]",
+          "5.1. Política de seguridad de las cadenas de suministros",
+          "5.2. Directorio de proveedores y prestadores de servicios"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(e)": {
+        "article": "Artículo 21. Medidas para la gestión de riesgos de ciberseguridad",
+        "ref": "Artículo 21, apartado 2, letra e)",
+        "name": "la seguridad en la adquisición, el desarrollo y el mantenimiento de sistemas de redes y de información, incluida la gestión y divulgación de las vulnerabilidades",
+        "text": "la seguridad en la adquisición, el desarrollo y el mantenimiento de sistemas de redes y de información, incluida la gestión y divulgación de las vulnerabilidades;",
+        "annex": [
+          "6. Seguridad en la adquisición, el desarrollo y el mantenimiento de sistemas de redes y de información [artículo 21, apartado 2, letra e), de la Directiva (UE) 2022/2555]",
+          "6.1. Seguridad en la adquisición de servicios TIC o productos TIC",
+          "6.2. Ciclo de vida del desarrollo seguro",
+          "6.3. Gestión de configuraciones",
+          "6.4. Gestión de cambios, reparaciones y mantenimiento",
+          "6.5. Pruebas de seguridad",
+          "6.6. Gestión de parches de seguridad",
+          "6.7. Seguridad de las redes",
+          "6.8. Segmentación de la red",
+          "6.9. Protección frente a los programas informáticos maliciosos y no autorizados",
+          "6.10. Gestión y divulgación de las vulnerabilidades"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(f)": {
+        "article": "Artículo 21. Medidas para la gestión de riesgos de ciberseguridad",
+        "ref": "Artículo 21, apartado 2, letra f)",
+        "name": "las políticas y los procedimientos para evaluar la eficacia de las medidas para la gestión de riesgos de ciberseguridad",
+        "text": "las políticas y los procedimientos para evaluar la eficacia de las medidas para la gestión de riesgos de ciberseguridad;",
+        "annex": [
+          "7. Orientaciones y procedimientos para evaluar la eficacia de las medidas de gestión de riesgos de ciberseguridad [artículo 21, apartado 2, letra f), de la Directiva (UE) 2022/2555]"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(g)": {
+        "article": "Artículo 21. Medidas para la gestión de riesgos de ciberseguridad",
+        "ref": "Artículo 21, apartado 2, letra g)",
+        "name": "las prácticas básicas de ciberhigiene y formación en ciberseguridad",
+        "text": "las prácticas básicas de ciberhigiene y formación en ciberseguridad;",
+        "annex": [
+          "8. Formación en seguridad y prácticas básicas de ciberhigiene [artículo 21, apartado 2, letra g), de la Directiva (UE) 2022/2555]",
+          "8.1. Mejora de la sensibilización y prácticas básicas de ciberhigiene",
+          "8.2. Formación en seguridad"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(h)": {
+        "article": "Artículo 21. Medidas para la gestión de riesgos de ciberseguridad",
+        "ref": "Artículo 21, apartado 2, letra h)",
+        "name": "las políticas y procedimientos relativos a la utilización de criptografía y, en su caso, de cifrado",
+        "text": "las políticas y procedimientos relativos a la utilización de criptografía y, en su caso, de cifrado;",
+        "annex": [
+          "9. Criptografía [artículo 21, apartado 2, letra h), de la Directiva (UE) 2022/2555]"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(i)": {
+        "article": "Artículo 21. Medidas para la gestión de riesgos de ciberseguridad",
+        "ref": "Artículo 21, apartado 2, letra i)",
+        "name": "la seguridad de los recursos humanos, las políticas de control de acceso y la gestión de activos",
+        "text": "la seguridad de los recursos humanos, las políticas de control de acceso y la gestión de activos;",
+        "annex": [
+          "10. Seguridad de los recursos humanos [artículo 21, apartado 2, letra i), de la Directiva (UE) 2022/2555]",
+          "10.1. Seguridad de los recursos humanos",
+          "10.2. Comprobación de antecedentes",
+          "10.3. Terminación o cambio de los procedimientos de contratación",
+          "10.4. Procedimiento disciplinario",
+          "11. Control de accesos [artículo 21, apartado 2, letras i) y j), de la Directiva (UE) 2022/2555]",
+          "11.1. Política de control de accesos",
+          "11.2. Gestión de derechos de acceso",
+          "11.3. Cuentas privilegiadas y cuentas de administración del sistema",
+          "11.4. Sistemas de administración",
+          "11.5. Identificación",
+          "11.6. Autenticación",
+          "11.7. Autenticación de múltiples factores",
+          "12. Gestión de activos [artículo 21, apartado 2, letra i), de la Directiva (UE) 2022/2555]",
+          "12.1. Clasificación de activos",
+          "12.2. Gestión de activos",
+          "12.3. Política de soportes extraíbles",
+          "12.4. Inventario de activos",
+          "12.5. Depósito, devolución o supresión de activos al término de la relación laboral"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:L_202402690"
+      },
+      "21(2)(j)": {
+        "article": "Artículo 21. Medidas para la gestión de riesgos de ciberseguridad",
+        "ref": "Artículo 21, apartado 2, letra j)",
+        "name": "el uso de soluciones de autenticación multifactorial o de autenticación continua, comunicaciones de voz, vídeo y texto seguras y sistemas seguros de comunicaciones de emergencia en la entidad, cuando proceda",
+        "text": "el uso de soluciones de autenticación multifactorial o de autenticación continua, comunicaciones de voz, vídeo y texto seguras y sistemas seguros de comunicaciones de emergencia en la entidad, cuando proceda.",
+        "annex": [
+          "11.6. Autenticación",
+          "11.7. Autenticación de múltiples factores"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:L_202402690"
+      }
+    }
+  },
+  "dora": {
+    "title": "Reglamento (UE) 2022/2554 del Parlamento Europeo y del Consejo, de 14 de diciembre de 2022",
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554",
+      "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32024R1774"
+    ],
+    "rows": {
+      "Art 5": {
+        "article": "Artículo 5. Gobernanza y organización",
+        "ref": "Artículo 5",
+        "name": "Gobernanza y organización",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 6": {
+        "article": "Artículo 6. Marco de gestión del riesgo relacionado con las TIC",
+        "ref": "Artículo 6",
+        "name": "Marco de gestión del riesgo relacionado con las TIC",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 7": {
+        "article": "Artículo 7. Sistemas, protocolos y herramientas de TIC",
+        "ref": "Artículo 7",
+        "name": "Sistemas, protocolos y herramientas de TIC",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 10": {
+        "article": "Artículo 10. Detección",
+        "ref": "Artículo 10",
+        "name": "Detección",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 11": {
+        "article": "Artículo 11. Respuesta y recuperación",
+        "ref": "Artículo 11",
+        "name": "Respuesta y recuperación",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 12": {
+        "article": "Artículo 12. Políticas y procedimientos de respaldo y procedimientos y métodos de restablecimiento y recuperación",
+        "ref": "Artículo 12",
+        "name": "Políticas y procedimientos de respaldo y procedimientos y métodos de restablecimiento y recuperación",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 13": {
+        "article": "Artículo 13. Aprendizaje y evolución",
+        "ref": "Artículo 13",
+        "name": "Aprendizaje y evolución",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 14": {
+        "article": "Artículo 14. Comunicación",
+        "ref": "Artículo 14",
+        "name": "Comunicación",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 8(1)": {
+        "article": "Artículo 8. Identificación",
+        "ref": "Artículo 8, apartado 1",
+        "text": "Como parte del marco de gestión del riesgo relacionado con las TIC a que se refiere el artículo 6, apartado 1, las entidades financieras identificarán, clasificarán y documentarán adecuadamente todas las funciones, cometidos y responsabilidades empresariales sustentados por las TIC, los activos de información y activos de TIC que sustenten dichas funciones, y sus cometidos y dependencias en relación con el riesgo relacionado con las TIC. Las entidades financieras revisarán en caso necesario, y al menos una vez al año, la idoneidad de esta clasificación y de cualquier documentación pertinente.",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 8(4)": {
+        "article": "Artículo 8. Identificación",
+        "ref": "Artículo 8, apartado 4",
+        "text": "Las entidades financieras identificarán todos los activos de información y activos de TIC, incluidos los que se encuentren en emplazamientos remotos, recursos de red y equipos de hardware, y cartografiarán aquellos considerados esenciales. Cartografiarán la configuración de los activos de información y activos de TIC y los vínculos e interdependencias entre los distintos activos de información y activos de TIC.",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 8(7)": {
+        "article": "Artículo 8. Identificación",
+        "ref": "Artículo 8, apartado 7",
+        "text": "Las entidades financieras que no sean microempresas llevarán a cabo periódicamente, y al menos una vez al año, una evaluación específica del riesgo relacionado con las TIC en todos los sistemas de TIC heredados y, en cualquier caso, antes y después de conectar tecnologías, aplicaciones o sistemas.",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(2)": {
+        "article": "Artículo 9. Protección y prevención",
+        "ref": "Artículo 9, apartado 2",
+        "text": "Las entidades financieras diseñarán, adquirirán y aplicarán políticas, procedimientos, protocolos y herramientas en materia de seguridad de las TIC que tengan por objeto asegurar la resiliencia, la continuidad y la disponibilidad de los sistemas de TIC, en particular aquellos que sustentan funciones esenciales o importantes, así como mantener elevados niveles de disponibilidad, autenticidad, integridad y confidencialidad de los datos, con independencia de que estén en reposo, en uso o en tránsito.",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(3)": {
+        "article": "Artículo 9. Protección y prevención",
+        "ref": "Artículo 9, apartado 3",
+        "text": "a) garantizar la seguridad de los medios de transmisión de datos; b) minimizar el riesgo de corrupción o pérdida de datos, acceso no autorizado y defectos técnicos que puedan obstaculizar la actividad empresarial; c) evitar la falta de disponibilidad, el menoscabo de la autenticidad e integridad, la vulneración de la confidencialidad y la pérdida de datos; d) garantizar que los datos estén protegidos de riesgos derivados de su gestión, incluidos los debidos a una mala administración, los relacionados con el tratamiento y los errores humanos.",
+        "lead": "A fin de alcanzar los objetivos mencionados en el apartado 2, las entidades financieras utilizarán soluciones y procesos de TIC que sean adecuados de conformidad con el artículo 4. Dichas soluciones y procesos de TIC deberán:",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(a)": {
+        "article": "Artículo 9. Protección y prevención",
+        "ref": "Artículo 9, apartado 4, letra a)",
+        "text": "elaborar y documentar una política de seguridad de la información que defina normas para proteger la confidencialidad, disponibilidad, integridad o autenticidad de los datos, activos de información y activos de TIC, incluidos los de sus clientes, en su caso;",
+        "lead": "Como parte del marco de gestión del riesgo relacionado con las TIC a que se refiere el artículo 6, apartado 1, las entidades financieras deberán:",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(b)": {
+        "article": "Artículo 9. Protección y prevención",
+        "ref": "Artículo 9, apartado 4, letra b)",
+        "text": "siguiendo un enfoque basado en el riesgo, establecer una estructura de gestión sólida de redes e infraestructuras utilizando técnicas, métodos y protocolos adecuados que puedan incluir la aplicación de mecanismos automatizados para aislar los activos de información afectados en caso de ciberataques;",
+        "lead": "Como parte del marco de gestión del riesgo relacionado con las TIC a que se refiere el artículo 6, apartado 1, las entidades financieras deberán:",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(c)": {
+        "article": "Artículo 9. Protección y prevención",
+        "ref": "Artículo 9, apartado 4, letra c)",
+        "text": "aplicar políticas que limiten el acceso físico o lógico a los activos de información y activos de TIC a lo que sea necesario únicamente para funciones y actividades legítimas y aprobadas, y establecer a tal fin un conjunto de políticas, procedimientos y controles que se centren en los derechos de acceso y garanticen una buena administración de estos;",
+        "lead": "Como parte del marco de gestión del riesgo relacionado con las TIC a que se refiere el artículo 6, apartado 1, las entidades financieras deberán:",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(d)": {
+        "article": "Artículo 9. Protección y prevención",
+        "ref": "Artículo 9, apartado 4, letra d)",
+        "text": "aplicar políticas y protocolos para mecanismos de autenticación fuerte, basados en estándares pertinentes y sistemas de control específicos, y medidas de protección de las claves criptográficas mediante las que se cifran los datos en función de los resultados de los procesos aprobados de clasificación de datos y evaluación de riesgos relacionados con las TIC;",
+        "lead": "Como parte del marco de gestión del riesgo relacionado con las TIC a que se refiere el artículo 6, apartado 1, las entidades financieras deberán:",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(e)": {
+        "article": "Artículo 9. Protección y prevención",
+        "ref": "Artículo 9, apartado 4, letra e)",
+        "text": "aplicar políticas, procedimientos y controles documentados para la gestión de los cambios en las TIC, incluidos los cambios en el software, el hardware, los componentes de firmware, los sistemas o los parámetros de seguridad, que se basen en un enfoque de evaluación de riesgos y formen parte integrante del proceso general de gestión de cambios de la entidad financiera, a fin de garantizar que todos los cambios en los sistemas de TIC se registren, sometan a prueba, evalúen, aprueben, apliquen y verifiquen de forma controlada;",
+        "lead": "Como parte del marco de gestión del riesgo relacionado con las TIC a que se refiere el artículo 6, apartado 1, las entidades financieras deberán:",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(f)": {
+        "article": "Artículo 9. Protección y prevención",
+        "ref": "Artículo 9, apartado 4, letra f)",
+        "text": "contar con políticas documentadas adecuadas y globales para los parches y actualizaciones.",
+        "lead": "Como parte del marco de gestión del riesgo relacionado con las TIC a que se refiere el artículo 6, apartado 1, las entidades financieras deberán:",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 13(6)": {
+        "article": "Artículo 13. Aprendizaje y evolución",
+        "ref": "Artículo 13, apartado 6",
+        "text": "Las entidades financieras desarrollarán programas de sensibilización en materia de seguridad de las TIC y formación sobre resiliencia operativa digital, que constituirán módulos obligatorios en sus programas de formación del personal. Esos programas y acciones formativas serán aplicables a todos los empleados y al personal de alta dirección y tendrán un nivel de complejidad acorde con las atribuciones de sus funciones. Cuando proceda, las entidades financieras también incluirán a proveedores terceros de servicios de TIC en sus planes de formación pertinentes de conformidad con el artículo 30, apartado 2, letra i).",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32022R2554"
+      }
+    },
+    "rts": {
+      "title": "Reglamento Delegado (UE) 2024/1774 de la Comisión, de 13 de marzo de 2024",
+      "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32024R1774",
+      "articles": {
+        "2": "Elementos generales de las políticas, procedimientos, protocolos y herramientas en materia de seguridad de las TIC",
+        "3": "Gestión del riesgo relacionado con las TIC",
+        "4": "Política de gestión de activos de TIC",
+        "5": "Procedimiento de gestión de activos de TIC",
+        "6": "Cifrado y controles criptográficos",
+        "7": "Gestión de claves criptográficas",
+        "8": "Políticas y procedimientos relacionados con las operaciones de TIC",
+        "9": "Gestión de la capacidad y el rendimiento",
+        "10": "Gestión de vulnerabilidades y parches",
+        "11": "Seguridad de los datos y sistemas",
+        "12": "Registros",
+        "13": "Gestión de la seguridad de las redes",
+        "14": "Protección de la información en tránsito",
+        "15": "Gestión de proyectos de TIC",
+        "16": "Adquisición, desarrollo y mantenimiento de los sistemas de TIC",
+        "17": "Gestión de cambios en las TIC",
+        "18": "Seguridad física y del entorno",
+        "19": "Política de recursos humanos",
+        "20": "Gestión de la identidad",
+        "21": "Control de acceso",
+        "22": "Política de gestión de incidentes relacionados con las TIC",
+        "23": "Detección de actividades anómalas y criterios para detectar y responder a incidentes relacionados con las TIC",
+        "24": "Componentes de la política de continuidad de la actividad en materia de TIC",
+        "25": "Pruebas de los planes de continuidad de la actividad en materia de TIC",
+        "26": "Planes de respuesta y recuperación en materia de TIC",
+        "27": "Formato y contenido del informe sobre la revisión del marco de gestión del riesgo relacionado con las TIC"
+      }
+    }
+  },
+  "gdpr32": {
+    "title": "Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016",
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679"
+    ],
+    "groups": {
+      "32": {
+        "article": "Artículo 32",
+        "name": "Seguridad del tratamiento",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679"
+      }
+    },
+    "rows": {
+      "33": {
+        "article": "Artículo 33. Notificación de una violación de la seguridad de los datos personales a la autoridad de control",
+        "ref": "Artículo 33, apartados 1 y 5",
+        "name": "Notificación de una violación de la seguridad de los datos personales a la autoridad de control",
+        "text": "En caso de violación de la seguridad de los datos personales, el responsable del tratamiento la notificará a la autoridad de control competente de conformidad con el artículo 55 sin dilación indebida y, de ser posible, a más tardar 72 horas después de que haya tenido constancia de ella, a menos que sea improbable que dicha violación de la seguridad constituya un riesgo para los derechos y las libertades de las personas físicas. […] El responsable del tratamiento documentará cualquier violación de la seguridad de los datos personales, incluidos los hechos relacionados con ella, sus efectos y las medidas correctivas adoptadas.",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "34": {
+        "article": "Artículo 34. Comunicación de una violación de la seguridad de los datos personales al interesado",
+        "ref": "Artículo 34, apartado 1",
+        "name": "Comunicación de una violación de la seguridad de los datos personales al interesado",
+        "text": "Cuando sea probable que la violación de la seguridad de los datos personales entrañe un alto riesgo para los derechos y libertades de las personas físicas, el responsable del tratamiento la comunicará al interesado sin dilación indebida.",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(1)(a)": {
+        "article": "Artículo 32. Seguridad del tratamiento",
+        "ref": "Artículo 32, apartado 1, letra a)",
+        "name": "la seudonimización y el cifrado de datos personales",
+        "text": "la seudonimización y el cifrado de datos personales;",
+        "lead": "Teniendo en cuenta el estado de la técnica, los costes de aplicación, y la naturaleza, el alcance, el contexto y los fines del tratamiento, así como riesgos de probabilidad y gravedad variables para los derechos y libertades de las personas físicas, el responsable y el encargado del tratamiento aplicarán medidas técnicas y organizativas apropiadas para garantizar un nivel de seguridad adecuado al riesgo, que en su caso incluya, entre otros:",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(1)(b)": {
+        "article": "Artículo 32. Seguridad del tratamiento",
+        "ref": "Artículo 32, apartado 1, letra b)",
+        "name": "la capacidad de garantizar la confidencialidad, integridad, disponibilidad y resiliencia permanentes de los sistemas y servicios de tratamiento",
+        "text": "la capacidad de garantizar la confidencialidad, integridad, disponibilidad y resiliencia permanentes de los sistemas y servicios de tratamiento;",
+        "lead": "Teniendo en cuenta el estado de la técnica, los costes de aplicación, y la naturaleza, el alcance, el contexto y los fines del tratamiento, así como riesgos de probabilidad y gravedad variables para los derechos y libertades de las personas físicas, el responsable y el encargado del tratamiento aplicarán medidas técnicas y organizativas apropiadas para garantizar un nivel de seguridad adecuado al riesgo, que en su caso incluya, entre otros:",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(1)(c)": {
+        "article": "Artículo 32. Seguridad del tratamiento",
+        "ref": "Artículo 32, apartado 1, letra c)",
+        "name": "la capacidad de restaurar la disponibilidad y el acceso a los datos personales de forma rápida en caso de incidente físico o técnico",
+        "text": "la capacidad de restaurar la disponibilidad y el acceso a los datos personales de forma rápida en caso de incidente físico o técnico;",
+        "lead": "Teniendo en cuenta el estado de la técnica, los costes de aplicación, y la naturaleza, el alcance, el contexto y los fines del tratamiento, así como riesgos de probabilidad y gravedad variables para los derechos y libertades de las personas físicas, el responsable y el encargado del tratamiento aplicarán medidas técnicas y organizativas apropiadas para garantizar un nivel de seguridad adecuado al riesgo, que en su caso incluya, entre otros:",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(1)(d)": {
+        "article": "Artículo 32. Seguridad del tratamiento",
+        "ref": "Artículo 32, apartado 1, letra d)",
+        "name": "un proceso de verificación, evaluación y valoración regulares de la eficacia de las medidas técnicas y organizativas para garantizar la seguridad del tratamiento",
+        "text": "un proceso de verificación, evaluación y valoración regulares de la eficacia de las medidas técnicas y organizativas para garantizar la seguridad del tratamiento.",
+        "lead": "Teniendo en cuenta el estado de la técnica, los costes de aplicación, y la naturaleza, el alcance, el contexto y los fines del tratamiento, así como riesgos de probabilidad y gravedad variables para los derechos y libertades de las personas físicas, el responsable y el encargado del tratamiento aplicarán medidas técnicas y organizativas apropiadas para garantizar un nivel de seguridad adecuado al riesgo, que en su caso incluya, entre otros:",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(2)": {
+        "article": "Artículo 32. Seguridad del tratamiento",
+        "ref": "Artículo 32, apartado 2",
+        "text": "Al evaluar la adecuación del nivel de seguridad se tendrán particularmente en cuenta los riesgos que presente el tratamiento de datos, en particular como consecuencia de la destrucción, pérdida o alteración accidental o ilícita de datos personales transmitidos, conservados o tratados de otra forma, o la comunicación o acceso no autorizados a dichos datos.",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(4)": {
+        "article": "Artículo 32. Seguridad del tratamiento",
+        "ref": "Artículo 32, apartado 4",
+        "text": "El responsable y el encargado del tratamiento tomarán medidas para garantizar que cualquier persona que actúe bajo la autoridad del responsable o del encargado y tenga acceso a datos personales solo pueda tratar dichos datos siguiendo instrucciones del responsable, salvo que esté obligada a ello en virtud del Derecho de la Unión o de los Estados miembros.",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679"
+      }
+    }
+  }
+}

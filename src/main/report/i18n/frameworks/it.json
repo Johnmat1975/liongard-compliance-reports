@@ -1,0 +1,608 @@
+{
+  "_about": "Official Italian framework text from EUR-Lex (the Italian language version of the Official Journal), checked 2026-12-01 in a browser on the URLs given. Keyed by pack id and row id. Per row: ref (the official citation, Italian form), heading (the article's official heading), name (only where the pack row's English name has a direct official counterpart: the official letter text or the article heading; the renderer may print it in place of the English name), text (an official provision quoted verbatim where it is short and the row's English name is our own paraphrase; never replaces the name), annex/rts (official headings of the Implementing Regulation (EU) 2024/2690 Annex points and Delegated Regulation (EU) 2024/1774 articles the row's xref cites). Quoted text is verbatim except the closing ';' or '.' of a list item, which is dropped. Pack summaries, tested/gap text and notes are our own and have no official counterpart: they stay English. No other framework (CE, PCI DSS, ISO 27001, CIS, CSF, HIPAA, E8, POPIA, insurance) publishes an official Italian text, so none is here.",
+  "language": "it",
+  "checked": "2026-12-01",
+  "reviewed": false,
+  "sources": {
+    "nis2": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022L2555",
+    "nis2-ir": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690",
+    "dora": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554",
+    "dora-rts": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774",
+    "gdpr": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679"
+  },
+  "packs": {
+    "nis2": {
+      "edition": "Direttiva (UE) 2022/2555, articolo 21",
+      "title": "Direttiva (UE) 2022/2555 del Parlamento europeo e del Consiglio del 14 dicembre 2022",
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022L2555",
+      "rows": {
+        "21(2)(a)": {
+          "ref": "Articolo 21, paragrafo 2, lettera a)",
+          "heading": "Misure di gestione dei rischi di cibersicurezza",
+          "name": "politiche di analisi dei rischi e di sicurezza dei sistemi informatici",
+          "annex": [
+            {
+              "ref": "Allegato, punto 1",
+              "title": "Politica di sicurezza dei sistemi informativi e di rete",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            },
+            {
+              "ref": "Allegato, punto 2",
+              "title": "Politica di gestione dei rischi",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022L2555"
+        },
+        "21(2)(b)": {
+          "ref": "Articolo 21, paragrafo 2, lettera b)",
+          "heading": "Misure di gestione dei rischi di cibersicurezza",
+          "name": "gestione degli incidenti",
+          "annex": [
+            {
+              "ref": "Allegato, punto 3",
+              "title": "Gestione degli incidenti",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022L2555"
+        },
+        "21(2)(c)": {
+          "ref": "Articolo 21, paragrafo 2, lettera c)",
+          "heading": "Misure di gestione dei rischi di cibersicurezza",
+          "name": "continuità operativa, come la gestione del backup e il ripristino in caso di disastro, e gestione delle crisi",
+          "annex": [
+            {
+              "ref": "Allegato, punto 4",
+              "title": "Continuità operativa e gestione delle crisi",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            },
+            {
+              "ref": "Allegato, punto 13",
+              "title": "Sicurezza ambientale e fisica",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022L2555"
+        },
+        "21(2)(d)": {
+          "ref": "Articolo 21, paragrafo 2, lettera d)",
+          "heading": "Misure di gestione dei rischi di cibersicurezza",
+          "name": "sicurezza della catena di approvvigionamento, compresi aspetti relativi alla sicurezza riguardanti i rapporti tra ciascun soggetto e i suoi diretti fornitori o fornitori di servizi",
+          "annex": [
+            {
+              "ref": "Allegato, punto 5",
+              "title": "Sicurezza della catena di approvvigionamento",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022L2555"
+        },
+        "21(2)(e)": {
+          "ref": "Articolo 21, paragrafo 2, lettera e)",
+          "heading": "Misure di gestione dei rischi di cibersicurezza",
+          "name": "sicurezza dell'acquisizione, dello sviluppo e della manutenzione dei sistemi informatici e di rete, compresa la gestione e la divulgazione delle vulnerabilità",
+          "annex": [
+            {
+              "ref": "Allegato, punto 6",
+              "title": "Sicurezza dell'acquisizione, dello sviluppo e della manutenzione dei sistemi informativi e di rete",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            },
+            {
+              "ref": "Allegato, punto 6.3",
+              "title": "Gestione della configurazione",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            },
+            {
+              "ref": "Allegato, punto 6.6",
+              "title": "Gestione delle patch di sicurezza",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            },
+            {
+              "ref": "Allegato, punto 6.7",
+              "title": "Sicurezza delle reti",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            },
+            {
+              "ref": "Allegato, punto 6.8",
+              "title": "Segmentazione della rete",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            },
+            {
+              "ref": "Allegato, punto 6.9",
+              "title": "Protezione da software malevoli e non autorizzati",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            },
+            {
+              "ref": "Allegato, punto 6.10",
+              "title": "Gestione e divulgazione delle vulnerabilità",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            },
+            {
+              "ref": "Allegato, punto 13",
+              "title": "Sicurezza ambientale e fisica",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022L2555"
+        },
+        "21(2)(f)": {
+          "ref": "Articolo 21, paragrafo 2, lettera f)",
+          "heading": "Misure di gestione dei rischi di cibersicurezza",
+          "name": "strategie e procedure per valutare l'efficacia delle misure di gestione dei rischi di cibersicurezza",
+          "annex": [
+            {
+              "ref": "Allegato, punto 7",
+              "title": "Strategie e procedure per valutare l'efficacia delle misure di gestione dei rischi di cibersicurezza",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022L2555"
+        },
+        "21(2)(g)": {
+          "ref": "Articolo 21, paragrafo 2, lettera g)",
+          "heading": "Misure di gestione dei rischi di cibersicurezza",
+          "name": "pratiche di igiene informatica di base e formazione in materia di cibersicurezza",
+          "annex": [
+            {
+              "ref": "Allegato, punto 8",
+              "title": "Pratiche di igiene informatica di base e formazione in materia di sicurezza",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022L2555"
+        },
+        "21(2)(h)": {
+          "ref": "Articolo 21, paragrafo 2, lettera h)",
+          "heading": "Misure di gestione dei rischi di cibersicurezza",
+          "name": "politiche e procedure relative all'uso della crittografia e, se del caso, della cifratura",
+          "annex": [
+            {
+              "ref": "Allegato, punto 9",
+              "title": "Crittografia",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022L2555"
+        },
+        "21(2)(i)": {
+          "ref": "Articolo 21, paragrafo 2, lettera i)",
+          "heading": "Misure di gestione dei rischi di cibersicurezza",
+          "name": "sicurezza delle risorse umane, strategie di controllo dell'accesso e gestione degli attivi",
+          "annex": [
+            {
+              "ref": "Allegato, punto 10",
+              "title": "Sicurezza delle risorse umane",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            },
+            {
+              "ref": "Allegato, punto 11",
+              "title": "Controllo dell'accesso",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            },
+            {
+              "ref": "Allegato, punto 12",
+              "title": "Gestione delle risorse",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            },
+            {
+              "ref": "Allegato, punto 13",
+              "title": "Sicurezza ambientale e fisica",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022L2555"
+        },
+        "21(2)(j)": {
+          "ref": "Articolo 21, paragrafo 2, lettera j)",
+          "heading": "Misure di gestione dei rischi di cibersicurezza",
+          "name": "uso di soluzioni di autenticazione a più fattori o di autenticazione continua, di comunicazioni vocali, video e testuali protette e di sistemi di comunicazione di emergenza protetti da parte del soggetto al proprio interno, se del caso",
+          "annex": [
+            {
+              "ref": "Allegato, punto 11.6",
+              "title": "Autenticazione",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            },
+            {
+              "ref": "Allegato, punto 11.7",
+              "title": "Autenticazione a più fattori",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=OJ:L_202402690"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022L2555"
+        }
+      }
+    },
+    "dora": {
+      "edition": "Regolamento (UE) 2022/2554",
+      "title": "Regolamento (UE) 2022/2554 del Parlamento europeo e del Consiglio del 14 dicembre 2022",
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554",
+      "rows": {
+        "Art 5": {
+          "ref": "Articolo 5",
+          "heading": "Governance e organizzazione",
+          "name": "Governance e organizzazione",
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 6": {
+          "ref": "Articolo 6",
+          "heading": "Quadro per la gestione dei rischi informatici",
+          "name": "Quadro per la gestione dei rischi informatici",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 2",
+              "title": "Elementi generali delle politiche, delle procedure, dei protocolli e degli strumenti per la sicurezza delle TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 3",
+              "title": "Gestione dei rischi informatici",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 27",
+              "title": "Formato e contenuto della relazione sul riesame del quadro per la gestione dei rischi informatici",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 7": {
+          "ref": "Articolo 7",
+          "heading": "Sistemi, protocolli e strumenti di TIC",
+          "name": "Sistemi, protocolli e strumenti di TIC",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 9",
+              "title": "Gestione della capacità e delle prestazioni",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 8(1)": {
+          "ref": "Articolo 8, paragrafo 1",
+          "heading": "Identificazione",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 4",
+              "title": "Politica di gestione delle risorse TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 5",
+              "title": "Procedura di gestione delle risorse TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 8(4)": {
+          "ref": "Articolo 8, paragrafo 4",
+          "heading": "Identificazione",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 4",
+              "title": "Politica di gestione delle risorse TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 5",
+              "title": "Procedura di gestione delle risorse TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 8(7)": {
+          "ref": "Articolo 8, paragrafo 7",
+          "heading": "Identificazione",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 4",
+              "title": "Politica di gestione delle risorse TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 8",
+              "title": "Politiche e procedure per le operazioni riguardanti le TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 9(2)": {
+          "ref": "Articolo 9, paragrafo 2",
+          "heading": "Protezione e prevenzione",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 2",
+              "title": "Elementi generali delle politiche, delle procedure, dei protocolli e degli strumenti per la sicurezza delle TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 8",
+              "title": "Politiche e procedure per le operazioni riguardanti le TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 9",
+              "title": "Gestione della capacità e delle prestazioni",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 10",
+              "title": "Gestione delle vulnerabilità e delle patch",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 11",
+              "title": "Sicurezza dei dati e dei sistemi",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 9(3)": {
+          "ref": "Articolo 9, paragrafo 3",
+          "heading": "Protezione e prevenzione",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 11",
+              "title": "Sicurezza dei dati e dei sistemi",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 14",
+              "title": "Protezione delle informazioni in transito",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 9(4)(a)": {
+          "ref": "Articolo 9, paragrafo 4, lettera a)",
+          "heading": "Protezione e prevenzione",
+          "text": "elaborano e documentano una politica di sicurezza dell’informazione che definisce le norme per tutelare la disponibilità, l’autenticità, l’integrità e la riservatezza dei dati, dei patrimoni informativi e delle risorse TIC, compresi quelli dei loro clienti, se del caso",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 2",
+              "title": "Elementi generali delle politiche, delle procedure, dei protocolli e degli strumenti per la sicurezza delle TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 9(4)(b)": {
+          "ref": "Articolo 9, paragrafo 4, lettera b)",
+          "heading": "Protezione e prevenzione",
+          "text": "seguendo un approccio basato sul rischio, realizzano una solida struttura di gestione della rete e delle infrastrutture impiegando tecniche, metodi e protocolli adeguati, che possono includere l’applicazione di meccanismi automatizzati, per isolare i patrimoni informativi colpiti in caso di attacchi informatici",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 13",
+              "title": "Gestione della sicurezza della rete",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 9(4)(c)": {
+          "ref": "Articolo 9, paragrafo 4, lettera c)",
+          "heading": "Protezione e prevenzione",
+          "text": "attuano politiche che limitano l’accesso fisico o logico ai patrimoni informativi e alle risorse TIC unicamente a quanto è necessario per funzioni e attività legittime e approvate, e stabiliscono a tale scopo una serie di politiche, procedure e controlli concernenti i diritti di accesso e garantiscono una solida amministrazione degli stessi",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 20",
+              "title": "Gestione delle identità",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 21",
+              "title": "Controllo degli accessi",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 9(4)(d)": {
+          "ref": "Articolo 9, paragrafo 4, lettera d)",
+          "heading": "Protezione e prevenzione",
+          "text": "attuano politiche e protocolli riguardanti robusti meccanismi di autenticazione, basati su norme pertinenti e sistemi di controllo dedicati, e misure di protezione delle chiavi crittografiche di cifratura dei dati sulla scorta dei risultati di processi approvati per la classificazione dei dati e la valutazione dei rischi informatici",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 6",
+              "title": "Cifratura e controlli crittografici",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 7",
+              "title": "Gestione delle chiavi crittografiche",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 21",
+              "title": "Controllo degli accessi",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 9(4)(e)": {
+          "ref": "Articolo 9, paragrafo 4, lettera e)",
+          "heading": "Protezione e prevenzione",
+          "text": "attuano politiche, procedure e controlli documentati per la gestione delle modifiche delle TIC, comprese le modifiche apportate a componenti software, hardware e firmware, sistemi o parametri di sicurezza, che adottano un approccio basato sulla valutazione del rischio e sono parte integrante del processo complessivo di gestione delle modifiche dell’entità finanziaria, in modo che tutte le modifiche apportate ai sistemi di TIC siano registrate, testate, valutate, approvate, attuate e verificate in maniera controllata",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 17",
+              "title": "Gestione delle modifiche delle TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 9(4)(f)": {
+          "ref": "Articolo 9, paragrafo 4, lettera f)",
+          "heading": "Protezione e prevenzione",
+          "text": "si dotano di politiche documentate, idonee ed esaustive in materia di correzioni ed aggiornamenti",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 10",
+              "title": "Gestione delle vulnerabilità e delle patch",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 10": {
+          "ref": "Articolo 10",
+          "heading": "Individuazione",
+          "name": "Individuazione",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 12",
+              "title": "Logging",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 23",
+              "title": "Individuazione di attività anomale e criteri per l’individuazione degli incidenti connessi alle TIC e la risposta agli stessi",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 11": {
+          "ref": "Articolo 11",
+          "heading": "Risposta e ripristino",
+          "name": "Risposta e ripristino",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 22",
+              "title": "Politica di gestione degli incidenti connessi alle TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 24",
+              "title": "Componenti della politica di continuità operativa delle TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 25",
+              "title": "Test dei piani di continuità operativa delle TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 26",
+              "title": "Piani di risposta e ripristino relativi alle TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 12": {
+          "ref": "Articolo 12",
+          "heading": "Politiche e procedure di backup — Procedure e metodi di ripristino e recupero",
+          "name": "Politiche e procedure di backup — Procedure e metodi di ripristino e recupero",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 8",
+              "title": "Politiche e procedure per le operazioni riguardanti le TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 25",
+              "title": "Test dei piani di continuità operativa delle TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            },
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 26",
+              "title": "Piani di risposta e ripristino relativi alle TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 13": {
+          "ref": "Articolo 13",
+          "heading": "Apprendimento ed evoluzione",
+          "name": "Apprendimento ed evoluzione",
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 13(6)": {
+          "ref": "Articolo 13, paragrafo 6",
+          "heading": "Apprendimento ed evoluzione",
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        },
+        "Art 14": {
+          "ref": "Articolo 14",
+          "heading": "Comunicazione",
+          "name": "Comunicazione",
+          "rts": [
+            {
+              "ref": "Regolamento delegato (UE) 2024/1774, articolo 24",
+              "title": "Componenti della politica di continuità operativa delle TIC",
+              "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32024R1774"
+            }
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32022R2554"
+        }
+      }
+    },
+    "gdpr32": {
+      "edition": "Regolamento (UE) 2016/679, articolo 32",
+      "title": "Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio del 27 aprile 2016",
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679",
+      "groups": {
+        "32": "Articolo 32 · Sicurezza del trattamento"
+      },
+      "rows": {
+        "32(1)(a)": {
+          "ref": "Articolo 32, paragrafo 1, lettera a)",
+          "heading": "Sicurezza del trattamento",
+          "name": "la pseudonimizzazione e la cifratura dei dati personali",
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679"
+        },
+        "32(1)(b)": {
+          "ref": "Articolo 32, paragrafo 1, lettera b)",
+          "heading": "Sicurezza del trattamento",
+          "name": "la capacità di assicurare su base permanente la riservatezza, l'integrità, la disponibilità e la resilienza dei sistemi e dei servizi di trattamento",
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679"
+        },
+        "32(1)(c)": {
+          "ref": "Articolo 32, paragrafo 1, lettera c)",
+          "heading": "Sicurezza del trattamento",
+          "name": "la capacità di ripristinare tempestivamente la disponibilità e l'accesso dei dati personali in caso di incidente fisico o tecnico",
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679"
+        },
+        "32(1)(d)": {
+          "ref": "Articolo 32, paragrafo 1, lettera d)",
+          "heading": "Sicurezza del trattamento",
+          "name": "una procedura per testare, verificare e valutare regolarmente l'efficacia delle misure tecniche e organizzative al fine di garantire la sicurezza del trattamento",
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679"
+        },
+        "32(2)": {
+          "ref": "Articolo 32, paragrafo 2",
+          "heading": "Sicurezza del trattamento",
+          "text": "Nel valutare l'adeguato livello di sicurezza, si tiene conto in special modo dei rischi presentati dal trattamento che derivano in particolare dalla distruzione, dalla perdita, dalla modifica, dalla divulgazione non autorizzata o dall'accesso, in modo accidentale o illegale, a dati personali trasmessi, conservati o comunque trattati.",
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679"
+        },
+        "32(4)": {
+          "ref": "Articolo 32, paragrafo 4",
+          "heading": "Sicurezza del trattamento",
+          "text": "Il titolare del trattamento e il responsabile del trattamento fanno sì che chiunque agisca sotto la loro autorità e abbia accesso a dati personali non tratti tali dati se non è istruito in tal senso dal titolare del trattamento, salvo che lo richieda il diritto dell'Unione o degli Stati membri.",
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679"
+        },
+        "33": {
+          "ref": "Articolo 33",
+          "heading": "Notifica di una violazione dei dati personali all'autorità di controllo",
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679"
+        },
+        "34": {
+          "ref": "Articolo 34",
+          "heading": "Comunicazione di una violazione dei dati personali all'interessato",
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679"
+        }
+      }
+    }
+  }
+}

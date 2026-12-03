@@ -1,0 +1,424 @@
+{
+  "_about": "Official French framework text from EUR-Lex (Official Journal, FR language version), keyed by pack id and row id, retrieved on 2026-12-01. Every string is copied verbatim from the official text; nothing is translated by us. Fields: article = official article number and heading; ref = citation form (built in the Official Journal's own citation style, \"Article 21, paragraphe 2, point a)\"); name = official short title (the point text, or the article heading) where one exists; text = the official provision text (verbatim; \"[…]\" marks omitted paragraphs); lead = the official introductory words of the paragraph; annex = official headings of Implementing Regulation (EU) 2024/2690, Annex (NIS2 only). A pack row or group not listed here has no official counterpart and stays in the pack's English. GDPR: EU text only (the UK GDPR has no French version). Retrieval note: eur-lex.europa.eu answers scripted requests with an empty HTTP 202 (bot challenge), so the same Official Journal documents were fetched from the Publications Office cellar (publications.europa.eu/resource/celex/<CELEX>, French manifestation, the source EUR-Lex renders); url/sources give the EUR-Lex address of that document. GDPR Arts 32-34 were also compared with the consolidated text 02016R0679-20160504 (corrigenda included): identical.",
+  "language": "fr",
+  "checked": "2026-12-01",
+  "nis2": {
+    "title": "Directive (UE) 2022/2555 du Parlement européen et du Conseil du 14 décembre 2022",
+    "annexTitle": "Règlement d’exécution (UE) 2024/2690 de la Commission du 17 octobre 2024 — Annexe : Exigences techniques et méthodologiques visées à l’article 2 du présent règlement",
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022L2555",
+      "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R2690"
+    ],
+    "rows": {
+      "21(2)(a)": {
+        "article": "Article 21. Mesures de gestion des risques en matière de cybersécurité",
+        "ref": "Article 21, paragraphe 2, point a)",
+        "name": "les politiques relatives à l’analyse des risques et à la sécurité des systèmes d’information",
+        "text": "les politiques relatives à l’analyse des risques et à la sécurité des systèmes d’information;",
+        "lead": "Les mesures visées au paragraphe 1 sont fondées sur une approche «tous risques» qui vise à protéger les réseaux et les systèmes d’information ainsi que leur environnement physique contre les incidents, et elles comprennent au moins:",
+        "annex": [
+          "1. Politique relative à la sécurité des réseaux et des systèmes d’information [article 21, paragraphe 2, point a), de la directive (UE) 2022/2555]",
+          "1.1. Politique relative à la sécurité des réseaux et des systèmes d’information",
+          "1.2. Rôles, responsabilités et pouvoirs",
+          "2. Politique de gestion des risques [article 21, paragraphe 2, point a), de la directive (UE) 2022/2555]",
+          "2.1. Cadre de gestion des risques",
+          "2.2. Contrôle de la conformité",
+          "2.3. Réexamen indépendant de la sécurité de l’information et des réseaux"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R2690"
+      },
+      "21(2)(b)": {
+        "article": "Article 21. Mesures de gestion des risques en matière de cybersécurité",
+        "ref": "Article 21, paragraphe 2, point b)",
+        "name": "la gestion des incidents",
+        "text": "la gestion des incidents;",
+        "lead": "Les mesures visées au paragraphe 1 sont fondées sur une approche «tous risques» qui vise à protéger les réseaux et les systèmes d’information ainsi que leur environnement physique contre les incidents, et elles comprennent au moins:",
+        "annex": [
+          "3. Gestion des incidents [article 21, paragraphe 2, point b), de la directive (UE) 2022/2555]",
+          "3.1. Politique de gestion des incidents",
+          "3.2. Surveillance et journalisation",
+          "3.3. Signalement des événements",
+          "3.4. Évaluation et classification des événements",
+          "3.5. Réponse aux incidents",
+          "3.6. Examens postincident"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R2690"
+      },
+      "21(2)(c)": {
+        "article": "Article 21. Mesures de gestion des risques en matière de cybersécurité",
+        "ref": "Article 21, paragraphe 2, point c)",
+        "name": "la continuité des activités, par exemple la gestion des sauvegardes et la reprise des activités, et la gestion des crises",
+        "text": "la continuité des activités, par exemple la gestion des sauvegardes et la reprise des activités, et la gestion des crises;",
+        "lead": "Les mesures visées au paragraphe 1 sont fondées sur une approche «tous risques» qui vise à protéger les réseaux et les systèmes d’information ainsi que leur environnement physique contre les incidents, et elles comprennent au moins:",
+        "annex": [
+          "4. Continuité des activités et gestion des crises [article 21, paragraphe 2, point c), de la directive (UE) 2022/2555]",
+          "4.1. Plan de continuité de l'activité et de rétablissement",
+          "4.2. Gestion des sauvegardes et des ressources redondantes",
+          "4.3. Gestion des crises"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R2690"
+      },
+      "21(2)(d)": {
+        "article": "Article 21. Mesures de gestion des risques en matière de cybersécurité",
+        "ref": "Article 21, paragraphe 2, point d)",
+        "name": "la sécurité de la chaîne d’approvisionnement, y compris les aspects liés à la sécurité concernant les relations entre chaque entité et ses fournisseurs ou prestataires de services directs",
+        "text": "la sécurité de la chaîne d’approvisionnement, y compris les aspects liés à la sécurité concernant les relations entre chaque entité et ses fournisseurs ou prestataires de services directs;",
+        "lead": "Les mesures visées au paragraphe 1 sont fondées sur une approche «tous risques» qui vise à protéger les réseaux et les systèmes d’information ainsi que leur environnement physique contre les incidents, et elles comprennent au moins:",
+        "annex": [
+          "5. Sécurité de la chaîne d’approvisionnement [article 21, paragraphe 2, point d), de la directive (UE) 2022/2555]",
+          "5.1. Politique de sécurité de la chaîne d’approvisionnement",
+          "5.2. Annuaire des fournisseurs et des prestataires de services"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R2690"
+      },
+      "21(2)(e)": {
+        "article": "Article 21. Mesures de gestion des risques en matière de cybersécurité",
+        "ref": "Article 21, paragraphe 2, point e)",
+        "name": "la sécurité de l’acquisition, du développement et de la maintenance des réseaux et des systèmes d’information, y compris le traitement et la divulgation des vulnérabilités",
+        "text": "la sécurité de l’acquisition, du développement et de la maintenance des réseaux et des systèmes d’information, y compris le traitement et la divulgation des vulnérabilités;",
+        "lead": "Les mesures visées au paragraphe 1 sont fondées sur une approche «tous risques» qui vise à protéger les réseaux et les systèmes d’information ainsi que leur environnement physique contre les incidents, et elles comprennent au moins:",
+        "annex": [
+          "6. Sécurité de l’acquisition, du développement et de la maintenance des réseaux et des systèmes d’information [article 21, paragraphe 2, point e), de la directive (UE) 2022/2555]",
+          "6.1. Sécurité de l’acquisition des services TIC ou des produits TIC",
+          "6.2. Cycle de vie du développement sécurisé",
+          "6.3. Gestion des configurations",
+          "6.4. Gestion des changements, réparations et entretien",
+          "6.5. Tests de sécurité",
+          "6.6. Gestion des correctifs de sécurité",
+          "6.7. Sécurité des réseaux",
+          "6.8. Segmentation du réseau",
+          "6.9. Protection contre les logiciels malveillants ou non autorisés",
+          "6.10. Gestion et divulgation des vulnérabilités"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R2690"
+      },
+      "21(2)(f)": {
+        "article": "Article 21. Mesures de gestion des risques en matière de cybersécurité",
+        "ref": "Article 21, paragraphe 2, point f)",
+        "name": "des politiques et des procédures pour évaluer l’efficacité des mesures de gestion des risques en matière de cybersécurité",
+        "text": "des politiques et des procédures pour évaluer l’efficacité des mesures de gestion des risques en matière de cybersécurité;",
+        "lead": "Les mesures visées au paragraphe 1 sont fondées sur une approche «tous risques» qui vise à protéger les réseaux et les systèmes d’information ainsi que leur environnement physique contre les incidents, et elles comprennent au moins:",
+        "annex": [
+          "7. Politiques et procédures visant à évaluer l’efficacité des mesures de gestion des risques en matière de cybersécurité [article 21, paragraphe 2, point f), de la directive (UE) 2022/2555]"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R2690"
+      },
+      "21(2)(g)": {
+        "article": "Article 21. Mesures de gestion des risques en matière de cybersécurité",
+        "ref": "Article 21, paragraphe 2, point g)",
+        "name": "les pratiques de base en matière de cyberhygiène et la formation à la cybersécurité",
+        "text": "les pratiques de base en matière de cyberhygiène et la formation à la cybersécurité;",
+        "lead": "Les mesures visées au paragraphe 1 sont fondées sur une approche «tous risques» qui vise à protéger les réseaux et les systèmes d’information ainsi que leur environnement physique contre les incidents, et elles comprennent au moins:",
+        "annex": [
+          "8. Pratiques de base en matière de cyberhygiène et formation à la sécurité [article 21, paragraphe 2, point g), de la directive (UE) 2022/2555]",
+          "8.1. Sensibilisation et pratiques de base en matière de cyberhygiène",
+          "8.2. Formation de sécurité"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R2690"
+      },
+      "21(2)(h)": {
+        "article": "Article 21. Mesures de gestion des risques en matière de cybersécurité",
+        "ref": "Article 21, paragraphe 2, point h)",
+        "name": "des politiques et des procédures relatives à l’utilisation de la cryptographie et, le cas échéant, du chiffrement",
+        "text": "des politiques et des procédures relatives à l’utilisation de la cryptographie et, le cas échéant, du chiffrement;",
+        "lead": "Les mesures visées au paragraphe 1 sont fondées sur une approche «tous risques» qui vise à protéger les réseaux et les systèmes d’information ainsi que leur environnement physique contre les incidents, et elles comprennent au moins:",
+        "annex": [
+          "9. Cryptographie [article 21, paragraphe 2, point h), de la directive (UE) 2022/2555]"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R2690"
+      },
+      "21(2)(i)": {
+        "article": "Article 21. Mesures de gestion des risques en matière de cybersécurité",
+        "ref": "Article 21, paragraphe 2, point i)",
+        "name": "la sécurité des ressources humaines, des politiques de contrôle d’accès et la gestion des actifs",
+        "text": "la sécurité des ressources humaines, des politiques de contrôle d’accès et la gestion des actifs;",
+        "lead": "Les mesures visées au paragraphe 1 sont fondées sur une approche «tous risques» qui vise à protéger les réseaux et les systèmes d’information ainsi que leur environnement physique contre les incidents, et elles comprennent au moins:",
+        "annex": [
+          "10. Sécurité des ressources humaines [article 21, paragraphe 2, point i), de la directive (UE) 2022/2555]",
+          "10.1. Sécurité des ressources humaines",
+          "10.2. Vérification des antécédents",
+          "10.3. Procédures en cas de cessation ou de changement d’emploi",
+          "10.4. Procédure disciplinaire",
+          "11. Contrôle d’accès [article 21, paragraphe 2, points i) et j), de la directive (UE) 2022/2555]",
+          "11.1. Politique de contrôle des accès",
+          "11.2. Gestion des droits d’accès",
+          "11.3. Comptes privilégiés et comptes d’administration du système",
+          "11.4. Systèmes d’administration",
+          "11.5. Identification",
+          "11.6. Authentification",
+          "11.7. Authentification à plusieurs facteurs",
+          "12. Gestion des actifs [article 21, paragraphe 2, point i), de la directive (UE) 2022/2555]",
+          "12.1. Classification des actifs",
+          "12.2. Gestion des actifs",
+          "12.3. Politique en matière de supports amovibles",
+          "12.4. Inventaire des actifs",
+          "12.5. Dépôt, restitution ou suppression d’actifs en cas de cessation d’emploi"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R2690"
+      },
+      "21(2)(j)": {
+        "article": "Article 21. Mesures de gestion des risques en matière de cybersécurité",
+        "ref": "Article 21, paragraphe 2, point j)",
+        "name": "l’utilisation de solutions d’authentification à plusieurs facteurs ou d’authentification continue, de communications vocales, vidéo et textuelles sécurisées et de systèmes sécurisés de communication d’urgence au sein de l’entité, selon les besoins",
+        "text": "l’utilisation de solutions d’authentification à plusieurs facteurs ou d’authentification continue, de communications vocales, vidéo et textuelles sécurisées et de systèmes sécurisés de communication d’urgence au sein de l’entité, selon les besoins.",
+        "lead": "Les mesures visées au paragraphe 1 sont fondées sur une approche «tous risques» qui vise à protéger les réseaux et les systèmes d’information ainsi que leur environnement physique contre les incidents, et elles comprennent au moins:",
+        "annex": [
+          "11.6. Authentification",
+          "11.7. Authentification à plusieurs facteurs"
+        ],
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022L2555",
+        "annexUrl": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R2690"
+      }
+    }
+  },
+  "dora": {
+    "title": "Règlement (UE) 2022/2554 du Parlement européen et du Conseil du 14 décembre 2022",
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554",
+      "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R1774"
+    ],
+    "rows": {
+      "Art 5": {
+        "article": "Article 5. Gouvernance et organisation",
+        "ref": "Article 5",
+        "name": "Gouvernance et organisation",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 6": {
+        "article": "Article 6. Cadre de gestion du risque lié aux TIC",
+        "ref": "Article 6",
+        "name": "Cadre de gestion du risque lié aux TIC",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 7": {
+        "article": "Article 7. Systèmes, protocoles et outils de TIC",
+        "ref": "Article 7",
+        "name": "Systèmes, protocoles et outils de TIC",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 10": {
+        "article": "Article 10. Détection",
+        "ref": "Article 10",
+        "name": "Détection",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 11": {
+        "article": "Article 11. Réponse et rétablissement",
+        "ref": "Article 11",
+        "name": "Réponse et rétablissement",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 12": {
+        "article": "Article 12. Politiques et procédures de sauvegarde, procédures et méthodes de restauration et de rétablissement",
+        "ref": "Article 12",
+        "name": "Politiques et procédures de sauvegarde, procédures et méthodes de restauration et de rétablissement",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 13": {
+        "article": "Article 13. Apprentissage et évolution",
+        "ref": "Article 13",
+        "name": "Apprentissage et évolution",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 14": {
+        "article": "Article 14. Communication",
+        "ref": "Article 14",
+        "name": "Communication",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 8(1)": {
+        "article": "Article 8. Identification",
+        "ref": "Article 8, paragraphe 1",
+        "text": "Aux fins du cadre de gestion du risque lié aux TIC visé à l’article 6, paragraphe 1, les entités financières identifient, classent et documentent de manière adéquate toutes les fonctions «métiers», tous les rôles et toutes les responsabilités s’appuyant sur les TIC, les actifs informationnels et les actifs de TIC qui soutiennent ces fonctions, ainsi que leurs rôles et dépendances en ce qui concerne le risque lié aux TIC. Les entités financières examinent si nécessaire, et au moins une fois par an, le caractère adéquat de cette classification et de toute documentation pertinente.",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 8(4)": {
+        "article": "Article 8. Identification",
+        "ref": "Article 8, paragraphe 4",
+        "text": "Les entités financières identifient tous les actifs informationnels et actifs de TIC, y compris ceux situés sur des sites extérieurs, les ressources du réseau et les équipements matériels, et répertorient ceux considérés comme critiques. Elles répertorient la configuration des actifs informationnels et des actifs de TIC et les liens et interdépendances entre les différents actifs informationnels et actifs de TIC.",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 8(7)": {
+        "article": "Article 8. Identification",
+        "ref": "Article 8, paragraphe 7",
+        "text": "Les entités financières, autres que les microentreprises, procèdent régulièrement, et au moins une fois par an, à une évaluation spécifique du risque lié aux TIC sur tous les systèmes de TIC hérités et, dans tous les cas, avant et après la connexion de technologies, d’applications ou de systèmes.",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(2)": {
+        "article": "Article 9. Protection et prévention",
+        "ref": "Article 9, paragraphe 2",
+        "text": "Les entités financières conçoivent, acquièrent et mettent en œuvre des stratégies, des politiques, des procédures, des protocoles et des outils de sécurité de TIC qui visent à garantir la résilience, la continuité et la disponibilité des systèmes de TIC, en particulier ceux qui soutiennent des fonctions critiques ou importantes, et à maintenir des normes élevées en matière de disponibilité, d’authenticité, d’intégrité et de confidentialité des données, que ce soit au repos, en cours d’utilisation ou en transit.",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(3)": {
+        "article": "Article 9. Protection et prévention",
+        "ref": "Article 9, paragraphe 3",
+        "text": "a) garantissent la sécurité des moyens de transfert de données; b) réduisent au minimum le risque de corruption ou de perte de données, d’accès non autorisé et de défauts techniques susceptibles d’entraver les activités; c) empêchent le manque de disponibilité, les atteintes à l’authenticité et à l’intégrité, les violations de la confidentialité et la perte de données; d) garantissent que les données sont protégées contre les risques découlant de la gestion des données, y compris une mauvaise administration, les risques relatifs au traitement et l’erreur humaine.",
+        "lead": "Pour atteindre les objectifs visés au paragraphe 2, les entités financières utilisent des solutions et des processus de TIC qui sont appropriés conformément à l’article 4. Ces solutions et processus de TIC:",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(a)": {
+        "article": "Article 9. Protection et prévention",
+        "ref": "Article 9, paragraphe 4, point a)",
+        "text": "élaborent et documentent une politique de sécurité de l’information qui définit des règles visant à protéger la disponibilité, l’authenticité, l’intégrité et la confidentialité des données, des actifs informationnels et des actifs de TIC, y compris ceux de leurs clients, le cas échéant;",
+        "lead": "Aux fins du cadre de gestion du risque lié aux TIC visé à l’article 6, paragraphe 1, les entités financières:",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(b)": {
+        "article": "Article 9. Protection et prévention",
+        "ref": "Article 9, paragraphe 4, point b)",
+        "text": "instaurent, selon une approche fondée sur les risques, une gestion solide des réseaux et des infrastructures en recourant aux techniques, aux méthodes et aux protocoles appropriés, qui peuvent inclure la mise en œuvre de mécanismes automatisés pour isoler les actifs informationnels affectés en cas de cyberattaques;",
+        "lead": "Aux fins du cadre de gestion du risque lié aux TIC visé à l’article 6, paragraphe 1, les entités financières:",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(c)": {
+        "article": "Article 9. Protection et prévention",
+        "ref": "Article 9, paragraphe 4, point c)",
+        "text": "mettent en œuvre des politiques qui limitent l’accès physique ou logique aux actifs informationnels et aux actifs de TIC, à ce qui est nécessaire pour les fonctions et les activités légitimes et approuvées uniquement, et définissent à cette fin un ensemble de politiques, de procédures et de contrôles qui portent sur les droits d’accès et veillent à leur bonne administration;",
+        "lead": "Aux fins du cadre de gestion du risque lié aux TIC visé à l’article 6, paragraphe 1, les entités financières:",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(d)": {
+        "article": "Article 9. Protection et prévention",
+        "ref": "Article 9, paragraphe 4, point d)",
+        "text": "mettent en œuvre des politiques et des protocoles pour des mécanismes d’authentification forte, fondés sur des normes pertinentes et des systèmes de contrôle spécifiques, et des mesures de protection des clés de chiffrement par lesquelles les données sont chiffrées sur la base des résultats des processus approuvés de classification des données et d’évaluation du risque lié aux TIC;",
+        "lead": "Aux fins du cadre de gestion du risque lié aux TIC visé à l’article 6, paragraphe 1, les entités financières:",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(e)": {
+        "article": "Article 9. Protection et prévention",
+        "ref": "Article 9, paragraphe 4, point e)",
+        "text": "mettent en œuvre des politiques, des procédures et des contrôles documentés pour la gestion des changements dans les TIC, y compris les changements apportés aux logiciels, au matériel, aux composants de micrologiciels, aux systèmes ou aux paramètres de sécurité, qui sont fondés sur une approche d’évaluation des risques et font partie intégrante du processus global de gestion des changements de l’entité financière, afin de garantir que tous les changements apportés aux systèmes de TIC sont consignés, testés, évalués, approuvés, mis en œuvre et vérifiés de manière contrôlée;",
+        "lead": "Aux fins du cadre de gestion du risque lié aux TIC visé à l’article 6, paragraphe 1, les entités financières:",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 9(4)(f)": {
+        "article": "Article 9. Protection et prévention",
+        "ref": "Article 9, paragraphe 4, point f)",
+        "text": "disposent de stratégies documentées appropriées et globales en matière de correctifs et de mises à jour.",
+        "lead": "Aux fins du cadre de gestion du risque lié aux TIC visé à l’article 6, paragraphe 1, les entités financières:",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      },
+      "Art 13(6)": {
+        "article": "Article 13. Apprentissage et évolution",
+        "ref": "Article 13, paragraphe 6",
+        "text": "Les entités financières élaborent des programmes de sensibilisation à la sécurité des TIC et des formations à la résilience opérationnelle numérique qu’elles intègrent à leurs programmes de formation du personnel sous forme de modules obligatoires. Ces programmes et formations sont destinés à tous les employés et aux membres de la direction et présentent un niveau de complexité proportionné à leurs fonctions. Le cas échéant, les entités financières incluent également les prestataires tiers de services TIC dans leurs programmes de formation pertinents conformément à l’article 30, paragraphe 2, point i).",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32022R2554"
+      }
+    },
+    "rts": {
+      "title": "Règlement délégué (UE) 2024/1774 de la Commission du 13 mars 2024",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R1774",
+      "articles": {
+        "2": "Éléments généraux des politiques, procédures, protocoles et outils de sécurité des TIC",
+        "3": "Gestion du risque lié aux TIC",
+        "4": "Politique de gestion des actifs de TIC",
+        "5": "Procédure de gestion des actifs de TIC",
+        "6": "Chiffrement et contrôles cryptographiques",
+        "7": "Gestion des clés cryptographiques",
+        "8": "Politiques et procédures pour les opérations de TIC",
+        "9": "Gestion des capacités et des performances",
+        "10": "Gestion des vulnérabilités et des correctifs",
+        "11": "Sécurité des données et des systèmes",
+        "12": "Journalisation",
+        "13": "Gestion de la sécurité des réseaux",
+        "14": "Sécurisation des informations en transit",
+        "15": "Gestion des projets de TIC",
+        "16": "Acquisition, développement et maintenance des systèmes de TIC",
+        "17": "Gestion des changements dans les TIC",
+        "18": "Sécurité physique et environnementale",
+        "19": "Politique des ressources humaines",
+        "20": "Gestion de l’identité",
+        "21": "Contrôle d’accès",
+        "22": "Politique de gestion des incidents liés aux TIC",
+        "23": "Détection des activités anormales et critères pour la détection des incidents liés aux TIC et la réponse à ces incidents",
+        "24": "Composantes de la politique de continuité des activités de TIC",
+        "25": "Tests des plans de continuité des activités de TIC",
+        "26": "Plans de réponse et de rétablissement des TIC",
+        "27": "Format et contenu du rapport sur le réexamen du cadre de gestion du risque lié aux TIC"
+      }
+    }
+  },
+  "gdpr32": {
+    "title": "Règlement (UE) 2016/679 du Parlement européen et du Conseil du 27 avril 2016",
+    "sources": [
+      "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016R0679"
+    ],
+    "groups": {
+      "32": {
+        "article": "Article 32",
+        "name": "Sécurité du traitement",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016R0679"
+      }
+    },
+    "rows": {
+      "33": {
+        "article": "Article 33. Notification à l'autorité de contrôle d'une violation de données à caractère personnel",
+        "ref": "Article 33, paragraphes 1 et 5",
+        "name": "Notification à l'autorité de contrôle d'une violation de données à caractère personnel",
+        "text": "En cas de violation de données à caractère personnel, le responsable du traitement en notifie la violation en question à l'autorité de contrôle compétente conformément à l'article 55, dans les meilleurs délais et, si possible, 72 heures au plus tard après en avoir pris connaissance, à moins que la violation en question ne soit pas susceptible d'engendrer un risque pour les droits et libertés des personnes physiques. Lorsque la notification à l'autorité de contrôle n'a pas lieu dans les 72 heures, elle est accompagnée des motifs du retard. […] Le responsable du traitement documente toute violation de données à caractère personnel, en indiquant les faits concernant la violation des données à caractère personnel, ses effets et les mesures prises pour y remédier. La documentation ainsi constituée permet à l'autorité de contrôle de vérifier le respect du présent article.",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "34": {
+        "article": "Article 34. Communication à la personne concernée d'une violation de données à caractère personnel",
+        "ref": "Article 34, paragraphe 1",
+        "name": "Communication à la personne concernée d'une violation de données à caractère personnel",
+        "text": "Lorsqu'une violation de données à caractère personnel est susceptible d'engendrer un risque élevé pour les droits et libertés d'une personne physique, le responsable du traitement communique la violation de données à caractère personnel à la personne concernée dans les meilleurs délais.",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(1)(a)": {
+        "article": "Article 32. Sécurité du traitement",
+        "ref": "Article 32, paragraphe 1, point a)",
+        "name": "la pseudonymisation et le chiffrement des données à caractère personnel",
+        "text": "la pseudonymisation et le chiffrement des données à caractère personnel;",
+        "lead": "Compte tenu de l'état des connaissances, des coûts de mise en œuvre et de la nature, de la portée, du contexte et des finalités du traitement ainsi que des risques, dont le degré de probabilité et de gravité varie, pour les droits et libertés des personnes physiques, le responsable du traitement et le sous-traitant mettent en œuvre les mesures techniques et organisationnelles appropriées afin de garantir un niveau de sécurité adapté au risque, y compris entre autres, selon les besoins:",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(1)(b)": {
+        "article": "Article 32. Sécurité du traitement",
+        "ref": "Article 32, paragraphe 1, point b)",
+        "name": "des moyens permettant de garantir la confidentialité, l'intégrité, la disponibilité et la résilience constantes des systèmes et des services de traitement",
+        "text": "des moyens permettant de garantir la confidentialité, l'intégrité, la disponibilité et la résilience constantes des systèmes et des services de traitement;",
+        "lead": "Compte tenu de l'état des connaissances, des coûts de mise en œuvre et de la nature, de la portée, du contexte et des finalités du traitement ainsi que des risques, dont le degré de probabilité et de gravité varie, pour les droits et libertés des personnes physiques, le responsable du traitement et le sous-traitant mettent en œuvre les mesures techniques et organisationnelles appropriées afin de garantir un niveau de sécurité adapté au risque, y compris entre autres, selon les besoins:",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(1)(c)": {
+        "article": "Article 32. Sécurité du traitement",
+        "ref": "Article 32, paragraphe 1, point c)",
+        "name": "des moyens permettant de rétablir la disponibilité des données à caractère personnel et l'accès à celles-ci dans des délais appropriés en cas d'incident physique ou technique",
+        "text": "des moyens permettant de rétablir la disponibilité des données à caractère personnel et l'accès à celles-ci dans des délais appropriés en cas d'incident physique ou technique;",
+        "lead": "Compte tenu de l'état des connaissances, des coûts de mise en œuvre et de la nature, de la portée, du contexte et des finalités du traitement ainsi que des risques, dont le degré de probabilité et de gravité varie, pour les droits et libertés des personnes physiques, le responsable du traitement et le sous-traitant mettent en œuvre les mesures techniques et organisationnelles appropriées afin de garantir un niveau de sécurité adapté au risque, y compris entre autres, selon les besoins:",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(1)(d)": {
+        "article": "Article 32. Sécurité du traitement",
+        "ref": "Article 32, paragraphe 1, point d)",
+        "name": "une procédure visant à tester, à analyser et à évaluer régulièrement l'efficacité des mesures techniques et organisationnelles pour assurer la sécurité du traitement",
+        "text": "une procédure visant à tester, à analyser et à évaluer régulièrement l'efficacité des mesures techniques et organisationnelles pour assurer la sécurité du traitement.",
+        "lead": "Compte tenu de l'état des connaissances, des coûts de mise en œuvre et de la nature, de la portée, du contexte et des finalités du traitement ainsi que des risques, dont le degré de probabilité et de gravité varie, pour les droits et libertés des personnes physiques, le responsable du traitement et le sous-traitant mettent en œuvre les mesures techniques et organisationnelles appropriées afin de garantir un niveau de sécurité adapté au risque, y compris entre autres, selon les besoins:",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(2)": {
+        "article": "Article 32. Sécurité du traitement",
+        "ref": "Article 32, paragraphe 2",
+        "text": "Lors de l'évaluation du niveau de sécurité approprié, il est tenu compte en particulier des risques que présente le traitement, résultant notamment de la destruction, de la perte, de l'altération, de la divulgation non autorisée de données à caractère personnel transmises, conservées ou traitées d'une autre manière, ou de l'accès non autorisé à de telles données, de manière accidentelle ou illicite.",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016R0679"
+      },
+      "32(4)": {
+        "article": "Article 32. Sécurité du traitement",
+        "ref": "Article 32, paragraphe 4",
+        "text": "Le responsable du traitement et le sous-traitant prennent des mesures afin de garantir que toute personne physique agissant sous l'autorité du responsable du traitement ou sous celle du sous-traitant, qui a accès à des données à caractère personnel, ne les traite pas, excepté sur instruction du responsable du traitement, à moins d'y être obligée par le droit de l'Union ou le droit d'un État membre.",
+        "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016R0679"
+      }
+    }
+  }
+}
