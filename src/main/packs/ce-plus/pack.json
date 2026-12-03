@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "id": "ce-plus",
+  "key": "CEPLUS",
+  "name": "Cyber Essentials Plus (v3.3 requirements)",
+  "edition": "v3.3 (Danzell) requirements, with the CE+ Test Specification v3.2",
+  "version": "2026.12",
+  "effective": "2026-04",
+  "reviewBy": "2027-06-01",
+  "regions": ["UK"],
+  "verticals": ["any"],
+  "unit": "requirements and CE+ test cases",
+  "assessor": "an IASME-licensed Certification Body",
+  "note": "CE+ mode: the 37 Cyber Essentials v3.3 requirements exactly as in the Cyber Essentials pack (same results), plus the CE+ test cases, which the Certification Body performs. Requirements for IT Infrastructure v3.3 (April 2026); Cyber Essentials Plus Test Specification v3.2 (April 2025).",
+  "lead": "The requirement rows are the same as in the Cyber Essentials report and score the same way. The CE+ test cases are shown as Not assessed: Liongard can't run them, and a CE+ certificate needs them to be passed in front of the Certification Body's assessor.",
+  "scope": "Certification scope is agreed with the Certification Body. Cloud services cannot be excluded from scope under v3.3. The CE+ technical audit tests are carried out by the Certification Body.",
+  "groups": {
+    "A2": "A2 · Scope",
+    "A4": "A4 · Firewalls",
+    "A5": "A5 · Secure configuration",
+    "A6": "A6 · Security update management",
+    "A7": "A7 · User access control",
+    "A8": "A8 · Malware protection",
+    "TS": "CE+ · Tests by the Certification Body"
+  },
+  "strict": ["mfa", "privMfa"],
+  "report": {
+    "view": "table",
+    "rowNoun": "Requirement or test",
+    "refLabel": "Q = question numbers in IASME’s Danzell v16 self-assessment question set (numbers only; the question wording is IASME’s). Test cases follow the NCSC CE+ Test Specification v3.2.",
+    "notOfficial": "Mapped to Cyber Essentials v3.3 and CE+ Test Specification v3.2 terms. Not a CE+ assessment report, its test results or a certificate.",
+    "disclaimers": [
+      "The client’s board, or an equivalent senior person, approves and signs the self-assessment; this report does not answer it for them.",
+      "These results do not predict whether a Certification Body will certify the client.",
+      "The CE+ tests are carried out by the Certification Body’s assessor on a sample the assessor chooses; this report lists only how to prepare for them.",
+      "Some answers in the question set are marked as automatic fail; the rows they relate to are flagged."
+    ],
+    "vocab": {
+      "label": "Nearest Cyber Essentials marking",
+      "owner": "assessor",
+      "map": {
+        "pass": "Compliant, if the assessor agrees",
+        "inpart": "Non-compliant until fixed (no partial answer)",
+        "fail": "Non-compliant",
+        "risk": "Non-compliant (no risk acceptance)",
+        "attested": "The client’s answer; the assessor marks it",
+        "awaiting": "Not yet answered",
+        "na": "Outside this report (CE+ tests are the assessor’s)",
+        "noEvidence": "Not evidenced here"
+      },
+      "notes": {
+        "inpart": "The self-assessment has no partial answer: read IN PART as not met until it is fixed.",
+        "risk": "Cyber Essentials has no risk acceptance: an accepted risk is still a No answer.",
+        "attested": "A client statement recorded by the MSP; the Certification Body decides whether the answer is acceptable."
+      }
+    },
+    "lint": [
+      "Cyber Essentials ready",
+      "\\bCE ready\\b",
+      "\\bCE certified",
+      "Cyber Essentials certified",
+      "passed CE\\b",
+      "passed Cyber Essentials",
+      "will pass Cyber Essentials",
+      "Readiness Action Plan",
+      "passed CE\\+",
+      "CE\\+ certified",
+      "Cyber Essentials Plus certified",
+      "will pass CE\\+"
+    ]
+  },
+  "governance": [
+    { "lcc": "LCC-GV-11", "origin": "crosswalk", "refs": ["A2.R1"] }
+  ],
+  "sources": [
+    "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf",
+    "https://www.ncsc.gov.uk/sites/default/files/2026-05/cyber-essentials-plus-test-specification-v3-2%20english.pdf",
+    "https://www.ncsc.gov.uk/cyberessentials/resources"
+  ],
+  "corrections": [],
+  "mode": { "of": "ce" }
+}
