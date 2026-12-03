@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "id": "hipaa",
+  "key": "HIPAA",
+  "name": "HIPAA Security Rule",
+  "edition": "45 CFR Part 164 Subpart C (Security Rule as in force)",
+  "version": "2026.12",
+  "effective": "2013-03-26",
+  "reviewBy": "2027-06-01",
+  "regions": [
+    "US"
+  ],
+  "verticals": [
+    "healthcare"
+  ],
+  "unit": "standards and specifications",
+  "assessor": "no formal scheme exists; HHS Office for Civil Rights enforces the Security Rule",
+  "note": "45 CFR 164 Subpart C standards and implementation specifications",
+  "scope": "Assessed against the Security Rule as in force. The 2025 proposed amendments are not final. Liongard can’t tell which systems hold electronic protected health information; the client declares that.",
+  "groups": {
+    "164.308": "Administrative safeguards (164.308)",
+    "164.310": "Physical safeguards (164.310)",
+    "164.312": "Technical safeguards (164.312)",
+    "164.316": "Policies and documentation (164.316)"
+  },
+  "strict": [],
+  "banner": "Security Rule NPRM not final: the 2025 proposed amendments are not in force, and this pack does not score them.",
+  "report": {
+    "view": "table",
+    "rowNoun": "Standard or specification",
+    "refLabel": "R = Required, A = Addressable implementation specification; Standard = a standard with no specification of its own (45 CFR Part 164).",
+    "notOfficial": "Mapped to HIPAA Security Rule (45 CFR Part 164 Subpart C) terms. Not a risk analysis or a HIPAA audit.",
+    "disclaimers": [
+      "Not a HIPAA certification: HHS does not endorse or recognise private certifications.",
+      "A technical input to the client’s risk analysis under 164.308(a)(1)(ii)(A), not the risk analysis itself."
+    ],
+    "vocab": {
+      "label": "Suggested implementation status",
+      "owner": "client",
+      "map": {
+        "pass": "Implemented, on what Liongard tested",
+        "inpart": "Partially implemented",
+        "fail": "Not implemented",
+        "risk": "Not implemented (risk accepted)",
+        "attested": "Client to decide",
+        "awaiting": "Client to decide",
+        "na": "Client to decide",
+        "noEvidence": "Client to decide"
+      },
+      "notes": {
+        "risk": "An accepted risk still counts as not met. For an Addressable specification, record why it isn’t reasonable and appropriate, and any equivalent alternative measure, in your risk analysis."
+      }
+    },
+    "lint": [
+      "HIPAA certified",
+      "HIPAA compliant",
+      "HIPAA certification",
+      "OCR[- ]approved",
+      "this (report )?is (your|the) risk analysis"
+    ]
+  },
+  "governance": [
+    {
+      "lcc": "LCC-GV-01",
+      "origin": "policy",
+      "refs": [
+        "164.308(a)(1)(ii)(A)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-02",
+      "origin": "policy",
+      "refs": [
+        "164.316(a)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-03",
+      "origin": "policy",
+      "refs": [
+        "164.308(a)(6)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-04",
+      "origin": "policy",
+      "refs": [
+        "164.308(a)(7)(ii)(D)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-05",
+      "origin": "policy",
+      "refs": [
+        "164.308(b)(1)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-06",
+      "origin": "crosswalk",
+      "refs": [
+        "164.308(a)(2)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-07",
+      "origin": "crosswalk",
+      "refs": [
+        "164.308(a)(7)(ii)(E)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-08",
+      "origin": "crosswalk",
+      "refs": [
+        "164.308(a)(8)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-09",
+      "origin": "crosswalk",
+      "refs": [
+        "164.310(a)(2)(ii)"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-12",
+      "origin": "crosswalk",
+      "refs": [
+        "164.308(a)(6)(ii)"
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C"
+  ],
+  "corrections": [
+    {
+      "ref": "C18",
+      "control": null,
+      "fields": [
+        "assessor"
+      ],
+      "affectsStatus": false,
+      "why": "Spec 2026-12-01 S2a: the basis box labelled this field \"Who certifies\", which is false for frameworks with no certification. Rewritten to say who carries out a formal assessment."
+    },
+    {
+      "ref": "C20",
+      "control": null,
+      "fields": [
+        "groups"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S7b: the 164.314 group had no rows. 164.314 was not opened in the S26 source check, so the empty group is removed rather than rows added from an unchecked source."
+    },
+    {
+      "ref": "C12",
+      "control": "164.308(a)(1)(ii)(A)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "164.308(a)(1)(ii)(D)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "164.308(a)(5)(ii)(B)",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "164.308(a)(6)(ii)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "164.308(a)(7)(ii)(D)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "164.308(b)(1)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "164.310(d)(2)(iii)",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "164.312(a)(2)(i)",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "164.312(d)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "164.312(e)(2)(i)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "164.316(a)",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "M6",
+      "control": "164.312(d)",
+      "fields": [
+        "caveats"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    }
+  ],
+  "generatedFrom": {
+    "file": "src/main/engine/frameworks/hipaa.json",
+    "sha256": "8ffd8eec3395b750a75f34d6235d7052c205907353423ad2056b5da03eea645f",
+    "opsPortal": "0.7.0"
+  }
+}
