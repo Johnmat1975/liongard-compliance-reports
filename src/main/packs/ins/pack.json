@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "id": "ins",
+  "key": "INS",
+  "name": "Cyber insurance readiness",
+  "edition": "Liongard insurer question set",
+  "version": "2026.12",
+  "effective": "2026-10",
+  "reviewBy": "2027-06-01",
+  "regions": [
+    "UK",
+    "EU",
+    "US",
+    "AU",
+    "ZA",
+    "Other"
+  ],
+  "verticals": [
+    "any"
+  ],
+  "unit": "questions",
+  "assessor": "the insurer, through its own application form",
+  "note": "Controls insurers commonly ask about",
+  "scope": "Insurers word their questions differently; confirm each answer against the insurer’s own proposal form.",
+  "groups": {
+    "it": "IT management and third-party access",
+    "email": "Email security",
+    "mfa": "Multi-factor authentication",
+    "priv": "Privileged access and accounts",
+    "endpoint": "Endpoint protection and monitoring",
+    "remote": "Remote access and network perimeter",
+    "patch": "Patching and end-of-life software",
+    "backup": "Backups",
+    "ir": "Incident response and business continuity",
+    "training": "Security awareness training"
+  },
+  "strict": [],
+  "report": {
+    "view": "table",
+    "rowNoun": "Question",
+    "notOfficial": "Mapped to the topics cyber insurers commonly ask about. Not an insurer’s application form or a statement of insurability.",
+    "disclaimers": [
+      "Evidence as of the date shown on this report.",
+      "The applicant’s officer signs the insurer’s form and should re-check each answer when signing and again before cover starts.",
+      "Insurers word their questions differently: answer each insurer’s own form."
+    ],
+    "vocab": {
+      "label": "Suggested answer on an insurer’s form",
+      "owner": "client",
+      "map": {
+        "pass": "Yes, on what Liongard tested",
+        "inpart": "Partly",
+        "fail": "No",
+        "risk": "No (explain the accepted risk)",
+        "attested": "Client to answer",
+        "awaiting": "Client to answer",
+        "na": "Client to answer",
+        "noEvidence": "Client to answer"
+      }
+    },
+    "superGroups": [
+      {
+        "title": "Organisation and email",
+        "groups": [
+          "it",
+          "email"
+        ]
+      },
+      {
+        "title": "Identity and access",
+        "groups": [
+          "mfa",
+          "priv"
+        ]
+      },
+      {
+        "title": "Endpoints, network and patching",
+        "groups": [
+          "endpoint",
+          "remote",
+          "patch"
+        ]
+      },
+      {
+        "title": "Resilience and people",
+        "groups": [
+          "backup",
+          "ir",
+          "training"
+        ]
+      }
+    ],
+    "lint": [
+      "insurable",
+      "qualifies for (cover|coverage|insurance)",
+      "meets (the )?insurer(’|')?s? requirements",
+      "guaranteed? cover",
+      "premium reduction"
+    ]
+  },
+  "governance": [
+    {
+      "lcc": "LCC-GV-01",
+      "origin": "policy",
+      "refs": [
+        "Risk assessment"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-03",
+      "origin": "policy",
+      "refs": [
+        "Incident response plan"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-04",
+      "origin": "policy",
+      "refs": [
+        "Restores tested"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-16",
+      "origin": "policy",
+      "refs": [
+        "Patching on time"
+      ]
+    }
+  ],
+  "sources": [],
+  "corrections": [
+    {
+      "ref": "C10",
+      "control": "INS-05",
+      "fields": [
+        "rating",
+        "gap"
+      ],
+      "affectsStatus": true,
+      "why": "The malware check tests managed Windows endpoints only, so it can't show \"every endpoint\": full → partial."
+    },
+    {
+      "ref": "C11",
+      "control": "INS-09",
+      "fields": [
+        "rating",
+        "gap"
+      ],
+      "affectsStatus": true,
+      "why": "The question names SPF, DKIM and DMARC; the dmarc check tests SPF and DMARC only: full → partial."
+    },
+    {
+      "ref": "C18",
+      "control": null,
+      "fields": [
+        "assessor"
+      ],
+      "affectsStatus": false,
+      "why": "Spec 2026-12-01 S2a: the basis box labelled this field \"Who certifies\", which is false for frameworks with no certification. Rewritten to say who carries out a formal assessment."
+    },
+    {
+      "ref": "C23",
+      "control": null,
+      "fields": [
+        "groups",
+        "group",
+        "order"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S7e: rows reordered into the carriers’ usual topic order (IT management, email, MFA, privileged access, endpoint, remote access, patching, backups, incident response, training) with topic groups. No row’s content or status changes."
+    },
+    {
+      "ref": "C12",
+      "control": "INS-17",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "INS-03",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "INS-14",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "INS-02",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "INS-15",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "M6",
+      "control": "INS-01",
+      "fields": [
+        "caveats"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    },
+    {
+      "ref": "M6",
+      "control": "INS-03",
+      "fields": [
+        "caveats",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    }
+  ],
+  "generatedFrom": {
+    "file": "src/main/engine/frameworks/ins.json",
+    "sha256": "59d55d9576ecd9ddf500d41a4beab7190aabf0ed7d73e8d8a836657c9b80ed78",
+    "opsPortal": "0.7.0"
+  }
+}
