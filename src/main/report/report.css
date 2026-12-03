@@ -1,0 +1,587 @@
+/* Report stylesheet (WP9; UI designer §3, accessibility reviewer §1 and §3, spec D9, D15, D16, D22).
+   Print-first and always light: the report never reads the app's tokens.css and never uses light-dark().
+   Every class starts rpt- so the preview iframe and the print window can't collide with app styles.
+   Sizes are in pt and mm because it prints. render-html.js inlines this file, then a :root block from brand.js
+   (the four --r-brand* values), then an @page rule for the chosen size.
+   Rules that keep the document honest and accessible:
+   - Status chips use only the fixed --r-pass/part/fail/att/na tokens. No status rule may reference a --r-brand token
+     (test/brand.test.js reads this file and fails if one does).
+   - DOM order is reading order: no CSS order, no reversed flex, no floats or absolute positioning for content.
+     (The DRAFT watermark is fixed-position, aria-hidden decoration; it repeats on every printed page.) */
+
+:root{
+  /* Neutrals (fixed, print-safe) */
+  --r-ink:#14202E; --r-ink-muted:#4A5868; --r-rule:#C9CED6; --r-rule-soft:#E3E7EC; --r-paper:#FFFFFF; --r-sunken:#F4F6F8;
+  /* Brand slot: defaults are Liongard navy; brand.js overrides these four only */
+  --r-brand:#0B1F3A; --r-on-brand:#FFFFFF; --r-brand-ink:#0B1F3A; --r-brand-tint:#E5EFFF;
+  /* Status (never brandable). Ink on tint pairs are tested at 4.5:1 or more (test/brand.test.js) */
+  --r-pass:#1B7A4B; --r-pass-ink:#14613B; --r-pass-tint:#E2F3EA;
+  --r-part:#7A5A00; --r-part-ink:#5E4500; --r-part-tint:#FFF6D6; --r-part-hatch:#EAD9A2;
+  --r-fail:#B42318; --r-on-fail:#FFFFFF;
+  --r-att:#2457C5;
+  --r-na:#5B6B82; --r-na-ink:#44526A; --r-na-tint:#EEF2F7; --r-none-dot:#C3CCD8;
+  /* Must-fix report-content: "Not monitored by Liongard" (attested, awaiting, not tested by Liongard). Violet-slate,
+     never brandable, always beside the word and the eye-off mark (colour is never the only cue). */
+  --r-out:#5B4B8A; --r-out-tint:#F1EEF8;
+  /* Type (pt, because it prints) */
+  /* i18n: Lato (embedded, Latin) first, then system fonts per script, so any client or MSP text prints without missing
+     glyphs in the offline print window (macOS, then Windows names). CJK gets its own order per language below. */
+  --r-f:"Lato",Arial,Helvetica,"Hiragino Sans","Hiragino Kaku Gothic ProN","PingFang SC","Apple SD Gothic Neo","Geeza Pro","SF Arabic","Arial Hebrew",Thonburi,"Kohinoor Devanagari","Noto Sans Devanagari","Yu Gothic","Microsoft YaHei","Malgun Gothic","Segoe UI","Leelawadee UI","Nirmala UI",sans-serif;
+  --r-mono:"IBM Plex Mono",Menlo,Consolas,"Hiragino Sans","PingFang SC","Apple SD Gothic Neo","Geeza Pro","Arial Hebrew",Thonburi,"Kohinoor Devanagari","Yu Gothic","Microsoft YaHei","Malgun Gothic","Segoe UI","Leelawadee UI","Nirmala UI",monospace;
+  --r-fs-cap:8pt; --r-fs-small:9pt; --r-fs-body:10.5pt; --r-fs-h4:11pt; --r-fs-h3:12.5pt; --r-fs-h2:19pt; --r-fs-cover:28pt; --r-fs-kpi:24pt;
+  --r-lead:1.45; --r-gap:6mm;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--r-paper);color:var(--r-ink);-webkit-text-size-adjust:100%}
+body.rpt{margin:0;background:var(--r-paper);color:var(--r-ink);font:400 var(--r-fs-body)/var(--r-lead) var(--r-f);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.rpt p{margin:0 0 2.6mm}
+.rpt ul,.rpt ol{margin:0 0 2.6mm;padding-inline-start:5mm}
+.rpt li{margin:0 0 1mm}
+.rpt strong{font-weight:700}
+.rpt a{color:var(--r-brand-ink)}
+.rpt h1,.rpt h2,.rpt h3,.rpt h4,.rpt h5{margin:0;font-family:var(--r-f);line-height:1.2;break-after:avoid;page-break-after:avoid}
+.rpt h2{font-size:var(--r-fs-h2);font-weight:900;color:var(--r-brand-ink);letter-spacing:-.005em;padding-bottom:2.4mm;margin-bottom:5mm;border-bottom:2pt solid var(--r-brand)}
+.rpt h3{font-size:var(--r-fs-h3);font-weight:700;color:var(--r-brand-ink);margin:7mm 0 2.6mm}
+.rpt h4{font-size:var(--r-fs-h4);font-weight:700;color:var(--r-ink);margin:5mm 0 2mm}
+.rpt h5{font-size:var(--r-fs-body);font-weight:700;color:var(--r-ink);margin:0}
+.rpt-mono,.rpt code{font-family:var(--r-mono);font-size:.92em}
+.rpt-muted{color:var(--r-ink-muted)}
+.rpt-small{font-size:var(--r-fs-small)}
+.rpt-cap{font-size:var(--r-fs-cap);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--r-ink-muted)}
+.rpt-vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Skip link and contents: screen only (the PDF gets bookmarks from the headings instead) */
+.rpt-skip{position:absolute;inset-inline-start:-999px;top:0;background:var(--r-ink);color:#fff;padding:2mm 4mm;z-index:20}
+.rpt-skip:focus{inset-inline-start:4mm;top:4mm}
+.rpt-toc{margin:0 0 8mm;padding:5mm 6mm;border:0.75pt solid var(--r-rule);border-radius:1.5mm}
+.rpt-toc h2{font-size:var(--r-fs-h3);border:0;padding:0;margin:0 0 2mm}
+.rpt-toc ol{margin:0;padding-inline-start:5mm;columns:2;column-gap:10mm}
+.rpt-toc a{color:var(--r-ink)}
+
+/* ---------- Page structure ---------- */
+.rpt-main{display:block}
+.rpt p,.rpt li,.rpt dd{orphans:3;widows:3}   /* L18: no one-line paragraph tails on a fresh page */
+/* Must-fix report-content (UI designer issue 3): only the summary, results, the outside-view list, the controls and the
+   first appendix start a page (render-html.js adds rpt-sec--page); short sections flow on after a 10 mm gap. */
+.rpt-sec{margin-top:10mm}
+.rpt-sec--page{break-before:page;page-break-before:always;margin-top:0}
+.rpt-sec:first-child{break-before:auto;page-break-before:auto;margin-top:0}
+.rpt-fwblock--page{break-before:page;page-break-before:always}
+.rpt-sec--signoff{break-inside:avoid;page-break-inside:avoid}
+.rpt-runhead{display:flex;align-items:center;gap:4mm;font-size:var(--r-fs-cap);color:var(--r-ink-muted);padding-bottom:1.6mm;margin-bottom:7mm;border-bottom:0.75pt solid var(--r-brand)}
+.rpt-runhead img{max-height:7mm;max-width:28mm;object-fit:contain}
+.rpt-runhead .rpt-rh-msp{font-weight:700;color:var(--r-ink)}
+.rpt-runhead .rpt-rh-mid{flex:1;text-align:center}
+.rpt-runhead .rpt-rh-end{white-space:nowrap}
+.rpt-lede{font-size:11.5pt;line-height:1.5;color:var(--r-ink);max-width:165mm}
+.rpt-intro{color:var(--r-ink-muted);max-width:165mm}
+
+/* ---------- Cover ---------- */
+.rpt-cover{display:flex;flex-direction:column;min-height:234mm}
+.rpt--Letter .rpt-cover{min-height:216mm}
+/* L12: the tighter cover spacing (once Letter only) applies on A4 too: a logo plate, a 2-line client name and the
+   personal-data notice overflowed an A4 cover with 2 frameworks. */
+.rpt-cover .rpt-band{padding:7mm 9mm 8mm}
+.rpt-cover .rpt-band--stripe{padding:7mm 0 6mm}
+.rpt-cover .rpt-band .rpt-logo-plate{margin-bottom:6mm}
+.rpt-cover .rpt-for{margin:5mm 0 3mm}
+.rpt-cover .rpt-logo-plate img{max-height:13mm}
+.rpt-cover .rpt-meta{gap:1.1mm 4mm;margin-bottom:4mm}
+.rpt-cover .rpt-coverage{margin-bottom:4mm}
+.rpt-cover .rpt-coverage li{padding:1.1mm 0}
+.rpt-cover .rpt-notcert{margin-bottom:3mm}
+.rpt-cover .rpt-warn{margin:0 0 3mm;padding:2mm 4mm}
+.rpt-band{background:var(--r-brand);color:var(--r-on-brand);padding:9mm 10mm 10mm}
+.rpt-band--stripe{background:var(--r-paper);color:var(--r-ink);border-top:4mm solid var(--r-brand);padding:9mm 0 6mm}
+.rpt-band .rpt-logo-plate{display:inline-block;background:#fff;border-radius:1.6mm;padding:2.4mm 3.2mm;margin-bottom:9mm;line-height:0}
+.rpt-band--stripe .rpt-logo-plate{padding:0}
+.rpt-logo-plate img{max-height:18mm;max-width:58mm;object-fit:contain}
+.rpt-band .rpt-msp-name{display:block;font-size:12pt;font-weight:900;margin-bottom:12mm;letter-spacing:.01em}
+.rpt-eyebrow{font-size:var(--r-fs-cap);font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 3mm;opacity:1}
+.rpt-cover h1{font-size:var(--r-fs-cover);font-weight:900;line-height:1.1;letter-spacing:-.01em;max-width:150mm;margin:0}
+.rpt-draftflag{display:inline-block;margin-top:5mm;border:1pt solid currentColor;border-radius:1mm;padding:.6mm 2.4mm;font-size:var(--r-fs-cap);font-weight:900;letter-spacing:.12em}
+.rpt-for{margin:8mm 0 5mm;display:flex;align-items:center;gap:6mm}
+.rpt-for img{max-height:16mm;max-width:45mm;object-fit:contain}
+.rpt-for .rpt-client{font-size:20pt;font-weight:700;line-height:1.15;margin:1mm 0 0}
+.rpt-meta{display:grid;grid-template-columns:34mm 1fr;gap:1.6mm 4mm;margin:0 0 6mm;font-size:var(--r-fs-body)}
+.rpt-meta dt{font-size:var(--r-fs-cap);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--r-ink-muted);padding-top:.6mm}
+.rpt-meta dd{margin:0}
+.rpt-coverage{list-style:none;margin:0 0 6mm;padding:0}
+.rpt-coverage li{display:grid;grid-template-columns:1fr 46mm;gap:4mm;align-items:center;padding:1.6mm 0;border-top:0.5pt solid var(--r-rule-soft);margin:0}
+.rpt-coverage li:last-child{border-bottom:0.5pt solid var(--r-rule-soft)}
+.rpt-coverage .rpt-fw{font-weight:700}
+.rpt-meter{display:flex;height:2.4mm;background:var(--r-sunken);border:0.5pt solid var(--r-rule);border-radius:1.2mm;overflow:hidden}
+.rpt-meter span{display:block}
+.rpt-meter .rpt-meter-on{background:var(--r-brand)}
+/* Must-fix report-content: three segments (tested in the brand colour, no data dotted, not monitored hatched violet). */
+.rpt-meter{height:4mm}
+.rpt-meter .rpt-meter-nodata{background:radial-gradient(circle,var(--r-na) 0.3mm,transparent 0.34mm) 0 0/1.2mm 1.2mm,var(--r-paper)}
+.rpt-meter .rpt-meter-out{background:repeating-linear-gradient(135deg,var(--r-out-tint) 0 .9mm,var(--r-out) .9mm 1.2mm);border-inline-start:0.5pt solid var(--r-out)}
+.rpt-meterwrap{display:flex;flex-direction:column;gap:.8mm}
+.rpt-meter-cap{font-size:7pt;line-height:1.25;color:var(--r-ink-muted)}
+.rpt-nw{white-space:nowrap}
+.rpt-cover-fws{font-size:14pt;font-weight:700;line-height:1.25;margin:2.4mm 0 0;max-width:165mm}
+.rpt-cover--compact .rpt-cover-fws{font-size:11.5pt;margin-top:1.6mm}
+.rpt-lowcov{font-weight:400;font-size:var(--r-fs-small);border-color:var(--r-out);border-inline-start:3pt solid var(--r-out)}
+.rpt-notcert{border:1pt solid var(--r-ink);background:var(--r-sunken);padding:3.4mm 5mm;margin:0 0 5mm;font-size:var(--r-fs-small);line-height:1.5;break-inside:avoid}
+.rpt-notcert strong{display:block;font-size:var(--r-fs-body);margin-bottom:1mm}
+.rpt-cover-foot{margin-top:auto;padding-top:3mm;border-top:0.5pt solid var(--r-rule);display:flex;justify-content:space-between;gap:6mm;font-size:var(--r-fs-cap);color:var(--r-ink-muted)}
+.rpt-cover-foot .rpt-class{font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--r-ink)}
+.rpt-cover-foot span:last-child{text-align:end}
+/* L12: the cover is one page whatever it holds. 3 or more frameworks (render-html.js adds rpt-cover--compact) get a
+   tighter band, a smaller client name and a 2-column coverage list, on A4 and Letter alike; the personal-data notice
+   sits above the coverage list. Nothing is hidden: locked text (coverage lines, "Not a certification") always prints.
+   test/cover-fit.smoke.test.js prints 4 frameworks + a 2-line client name + a logo on both sizes and checks page 2. */
+.rpt-cover--compact .rpt-band{padding:6mm 8mm 6.5mm}
+.rpt-cover--compact .rpt-band--stripe{padding:6mm 0 5mm}
+.rpt-cover--compact .rpt-band .rpt-logo-plate{margin-bottom:4mm}
+.rpt-cover--compact .rpt-logo-plate img{max-height:11mm}
+.rpt-cover--compact .rpt-band .rpt-msp-name{margin-bottom:5mm}
+.rpt-cover--compact h1{font-size:23pt;max-width:130mm}
+.rpt-cover--compact .rpt-draftflag{margin-top:3mm}
+.rpt-cover--compact .rpt-for{margin:4.5mm 0 3mm}
+.rpt-cover--compact .rpt-for img{max-height:12mm}
+.rpt-cover--compact .rpt-meta{gap:.8mm 4mm;margin-bottom:3.5mm;font-size:var(--r-fs-small)}
+.rpt-cover--compact .rpt-coverage{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;margin-bottom:3.5mm;font-size:var(--r-fs-small)}
+.rpt-cover--compact .rpt-coverage li{grid-template-columns:1fr;gap:1.2mm;padding:1.4mm 0;border-top:0;border-bottom:0.5pt solid var(--r-rule-soft)}
+.rpt-cover--compact .rpt-coverage li:nth-child(-n+2){border-top:0.5pt solid var(--r-rule-soft)}
+.rpt-cover--compact .rpt-meter{height:3mm}
+.rpt-cover--compact .rpt-notcert{padding:2.6mm 4mm;margin-bottom:3mm}
+.rpt-cover--compact .rpt-warn{margin:0 0 2.5mm;padding:1.6mm 3.5mm}
+/* Live 3 Dec: 4 frameworks with the longer "tests part of X of Y" coverage lines, the names notice (technical) and the
+   low-coverage list ran one line onto page 2 on Letter: the coverage cells and the list are set a step smaller. */
+/* (rules at the end of this file, after the per-count cover rules they override) */
+
+/* ---------- Status chips (fixed palette; word + glyph + pattern) ---------- */
+.rpt-chip{display:inline-flex;align-items:center;gap:1.1mm;padding:.5mm 1.8mm;min-height:4.6mm;border-radius:1mm;border:1pt solid transparent;
+  font:700 7.5pt/1.2 var(--r-f);letter-spacing:.04em;white-space:nowrap;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rpt-chip--sm{font-size:7pt;padding:.3mm 1.4mm;min-height:4mm}
+.rpt-glyph{width:2.9mm;height:2.9mm;flex:none}
+.rpt-chip-mod{display:inline-flex;align-items:center;gap:.8mm;font-weight:700}
+.rpt-chip--pass{background:var(--r-pass-tint);border-color:var(--r-pass);color:var(--r-pass-ink)}
+.rpt-chip--part{background:repeating-linear-gradient(135deg,var(--r-part-tint) 0 1.1mm,var(--r-part-hatch) 1.1mm 1.6mm);border-color:var(--r-part);color:var(--r-part-ink)}
+.rpt-chip--fail{background:var(--r-fail);border-color:var(--r-fail);color:var(--r-on-fail)}
+.rpt-chip--risk{background:var(--r-paper);border:1.6pt solid var(--r-fail);color:var(--r-fail)}
+.rpt-chip--att{background:var(--r-paper);border:1pt dotted var(--r-att);color:var(--r-att)}
+.rpt-chip--await{background:var(--r-paper);border:1pt dashed var(--r-na);color:var(--r-na-ink)}
+.rpt-chip--na{background:var(--r-na-tint);border-color:var(--r-na-tint);color:var(--r-na-ink);white-space:normal}
+.rpt-chip--none{background:radial-gradient(circle,var(--r-none-dot) 0.28mm,transparent 0.32mm) 0 0/1.2mm 1.2mm,var(--r-na-tint);border:1pt dotted var(--r-na);color:var(--r-na-ink)}
+.rpt-chip--stale{border-style:dashed}
+.rpt-chips{display:inline-flex;flex-wrap:wrap;gap:1.2mm}
+
+/* Segmented result bar: the same fills as the chips; the table next to it holds the numbers */
+.rpt-bar{display:flex;gap:.6mm;height:5mm;margin:2mm 0 1mm}
+.rpt-bar span{display:block;min-width:1.2mm;border-radius:.6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rpt-bar .rpt-seg--pass{background:var(--r-pass-tint);border:1pt solid var(--r-pass)}
+.rpt-bar .rpt-seg--part{background:repeating-linear-gradient(135deg,var(--r-part-tint) 0 1.1mm,var(--r-part) 1.1mm 1.5mm);border:1pt solid var(--r-part)}
+.rpt-bar .rpt-seg--fail{background:var(--r-fail)}
+.rpt-bar .rpt-seg--att{background:var(--r-paper);border:1pt dotted var(--r-att)}
+.rpt-bar .rpt-seg--await{background:var(--r-paper);border:1pt dashed var(--r-na)}
+.rpt-bar .rpt-seg--na{background:var(--r-na-tint);border:1pt solid var(--r-na-tint)}
+.rpt-bar .rpt-seg--none{background:radial-gradient(circle,var(--r-na) 0.3mm,transparent 0.34mm) 0 0/1.2mm 1.2mm,var(--r-na-tint);border:1pt dotted var(--r-na)}
+.rpt-bar-key{font-size:var(--r-fs-cap);color:var(--r-ink-muted);margin:0 0 3mm}
+
+/* ---------- At a glance (KPIs) ---------- */
+.rpt-glance{display:grid;grid-template-columns:repeat(2,1fr);gap:2.4mm;margin:0 0 4mm}
+.rpt-kpi{border:0.75pt solid var(--r-rule);border-radius:1.5mm;padding:2.6mm 3.6mm;break-inside:avoid}
+.rpt-kpi .rpt-kpi-n{display:block;font-size:20pt;font-weight:900;line-height:1.05;color:var(--r-ink);font-variant-numeric:tabular-nums}
+/* L18: after the L20 top risks the tiles may not fit under them: the panel may continue on the next page between
+   tile rows (a tile never splits; the label stays with the first row) instead of leaving half a page empty. */
+.rpt-locked--glance{break-inside:auto}
+.rpt-locked--glance > .rpt-label{break-after:avoid;page-break-after:avoid}
+.rpt-kpi .rpt-kpi-l{display:block;font-size:var(--r-fs-small);color:var(--r-ink-muted);margin-top:1mm}
+.rpt-kpi--wide{grid-column:1/-1}
+.rpt-glance > .rpt-kpi:last-child:nth-child(odd){grid-column:1/-1}   /* an odd tile count leaves no empty slot */
+/* Must-fix report-content: the "outside what Liongard monitors" tiles, one per framework. */
+.rpt-glance--out{grid-template-columns:1fr}
+.rpt-kpi--out{border-color:var(--r-out);border-inline-start:3pt solid var(--r-out);background:var(--r-out-tint)}
+.rpt-kpi--out .rpt-kpi-l{color:var(--r-ink)}
+.rpt-kpi--out .rpt-eyeoff{vertical-align:-0.4mm;color:var(--r-out)}
+.rpt-legendptr{margin-top:2mm}
+.rpt-closing{margin:2mm 0 0;padding-top:2mm;border-top:0.5pt solid var(--r-rule-soft);color:var(--r-ink)}
+
+/* ---------- Top risks (L20): the first thing the executive summary says ---------- */
+.rpt-risks{margin:0;padding-inline-start:6mm}
+.rpt-risks li{margin:0 0 2.4mm;padding-inline-start:1mm;break-inside:avoid}
+.rpt-risks li:last-child{margin-bottom:0}
+.rpt-risks .rpt-chip{margin-inline-end:1.2mm}
+
+/* ---------- Locked evidence and MSP blocks (provenance in words, not only styling) ---------- */
+.rpt-locked{border:0.75pt solid var(--r-rule);border-radius:1.5mm;padding:4mm 5mm;margin:0 0 5mm;break-inside:avoid}
+.rpt-label{display:block;font-size:var(--r-fs-cap);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--r-ink-muted);margin:0 0 2mm}
+.rpt-msp{border-inline-start:3pt solid var(--r-brand-ink);background:var(--r-sunken);padding:3mm 4.5mm;margin:2mm 0 4mm;break-inside:avoid}
+.rpt-msp .rpt-label{color:var(--r-ink)}
+.rpt-msp .rpt-by{display:block;font-size:var(--r-fs-cap);color:var(--r-ink-muted);margin-top:1.6mm}
+.rpt-msp p:last-child,.rpt-msp ul:last-child{margin-bottom:0}
+.rpt-template{border-inline-start:3pt solid var(--r-rule);padding:3mm 4.5mm;margin:2mm 0 4mm}
+/* L18: a text block's last paragraph never starts a page on its own (live: the starter summary's last line alone) */
+.rpt-template > p:last-child,.rpt-template > ul:last-child{break-before:avoid;page-break-before:avoid}
+.rpt-template > p:last-child{margin-bottom:0}
+.rpt-carried{display:inline-block;font-size:var(--r-fs-cap);font-weight:700;border:0.75pt dashed var(--r-ink-muted);padding:.2mm 1.6mm;margin-inline-start:2mm}
+.rpt-note{border:0.75pt solid var(--r-rule);border-inline-start:3pt solid var(--r-ink-muted);padding:3mm 4.5mm;margin:0 0 5mm;font-size:var(--r-fs-small);break-inside:avoid}
+.rpt-warn{border:1pt solid var(--r-ink);padding:3mm 4.5mm;margin:0 0 5mm;font-weight:700;break-inside:avoid}
+
+/* ---------- Tables ---------- */
+.rpt table{width:100%;border-collapse:collapse;margin:0 0 6mm;font-size:var(--r-fs-small);break-inside:auto}
+.rpt caption{caption-side:top;text-align:start;font-size:var(--r-fs-small);font-weight:700;color:var(--r-ink);padding:0 0 1.6mm}
+.rpt thead{display:table-header-group}
+.rpt th,.rpt td{text-align:start;vertical-align:top;padding:1.6mm 2mm;border-bottom:0.5pt solid var(--r-rule-soft);word-break:normal;overflow-wrap:break-word}
+.rpt thead th{background:var(--r-brand-tint);font-size:8.5pt;font-weight:700;color:var(--r-ink);border-bottom:1pt solid var(--r-brand);min-width:7ch}
+.rpt tbody th{font-weight:700}
+.rpt tbody tr:nth-child(even) td,.rpt tbody tr:nth-child(even) th{background:var(--r-sunken)}
+.rpt tr{break-inside:avoid;page-break-inside:avoid}
+.rpt td.rpt-n,.rpt th.rpt-n{text-align:end;white-space:nowrap}
+.rpt td.rpt-n{font-family:var(--r-mono)}
+.rpt td.rpt-date{white-space:nowrap}
+.rpt .rpt-id{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rpt-ctltab .rpt-col-id{width:17mm}
+.rpt-ctltab .rpt-col-req{width:36%}
+.rpt-ctltab .rpt-col-res{width:31mm}
+.rpt-srctab{table-layout:fixed}   /* L18: Appendix A widths come from its <colgroup> */
+.rpt td .rpt-msp{margin:1.6mm 0 0;padding:2mm 3mm}
+.rpt tfoot td,.rpt tfoot th{font-weight:700;border-top:1pt solid var(--r-rule);border-bottom:0}
+
+/* ---------- Results by framework ---------- */
+.rpt-fwres{break-inside:auto;margin:0 0 7mm}
+.rpt-fwres > h3,.rpt-fwres > .rpt-cov,.rpt-fwres > .rpt-bar{break-after:avoid;page-break-after:avoid}
+.rpt-restab .rpt-subhead th{background:var(--r-paper);font-size:8pt;font-weight:900;color:var(--r-ink);padding-top:2.4mm;border-bottom:0.75pt solid var(--r-rule)}
+.rpt-restab .rpt-grp--out .rpt-subhead th{color:var(--r-out);border-inline-start:2pt solid var(--r-out)}
+.rpt-restab .rpt-grp--out td:first-child{border-inline-start:2pt solid var(--r-out)}
+.rpt-restab .rpt-subtotal th,.rpt-restab .rpt-subtotal td{font-weight:700;background:var(--r-paper);border-top:0.75pt solid var(--r-rule)}
+.rpt-covlines{font-size:var(--r-fs-body);max-width:170mm}
+.rpt-subtotals{font-size:var(--r-fs-small);margin:0 0 3mm}
+.rpt-connect{font-size:var(--r-fs-small)}
+.rpt-fwlist{list-style:none;padding:0;font-size:var(--r-fs-small)}
+.rpt-fwlist li{margin:0 0 .8mm}
+
+/* ---------- Must-fix report-content: Controls outside Liongard's view ---------- */
+.rpt-outmark{display:inline-flex;align-items:center;gap:1mm;font-weight:700;color:var(--r-out)}
+.rpt-eyeoff{color:var(--r-out)}
+.rpt-out > th:first-child{border-inline-start:2pt solid var(--r-out)}
+.rpt-outtab{table-layout:fixed;font-size:8pt}
+.rpt-outtab th,.rpt-outtab td{padding:1.3mm 1.6mm}
+.rpt-outtab .rpt-outname{display:block;font-weight:400;margin-top:.6mm}
+.rpt-outtab .rpt-outstate{display:block;margin-top:.8mm}
+.rpt-outtab .rpt-msp{margin:1mm 0 0;padding:1.4mm 2mm}
+.rpt-outpills{display:flex;flex-wrap:wrap;gap:2mm;margin:0 0 3mm}
+.rpt-pill{display:inline-block;border:0.75pt solid var(--r-out);color:var(--r-out);background:var(--r-out-tint);border-radius:2mm;padding:.4mm 2.4mm;font-size:var(--r-fs-cap);font-weight:700}
+.rpt-outdef{border-inline-start-color:var(--r-out)}
+.rpt-howtested{color:var(--r-ink)}
+.rpt-context{font-style:italic}
+.rpt-outline{margin:0 0 .6mm;font-size:var(--r-fs-cap)}
+.rpt-restab .rpt-subhead th,.rpt-ctltab .rpt-subhead--out th{background:var(--r-paper);font-size:8pt;font-weight:900;padding-top:2.4mm;border-bottom:0.75pt solid var(--r-rule)}
+.rpt-ctltab .rpt-subhead--out th{border-inline-start:2pt solid var(--r-out)}
+.rpt-ctl[data-mon="out"]{border-inline-start:2pt solid var(--r-out);padding-inline-start:3mm}
+.rpt-fwres h3{margin-top:0}
+.rpt-fwres .rpt-cov{font-size:11pt;margin:0 0 1mm}
+.rpt-fwres table{width:100%}   /* L18: the table spans the same measure as the bar above it */
+
+/* ---------- Findings, recommendations, controls ---------- */
+.rpt-item{border-top:0.75pt solid var(--r-rule);padding:3.4mm 0 2mm;break-inside:avoid}
+.rpt-item-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2mm 3mm;margin:0 0 1.6mm}
+.rpt-item-head h3,.rpt-item-head h4,.rpt-item-head h5{margin:0}
+.rpt-facts{display:grid;grid-template-columns:30mm 1fr;gap:1mm 4mm;margin:0 0 2mm;font-size:var(--r-fs-small)}
+.rpt-facts dt{color:var(--r-ink-muted);font-weight:700}
+.rpt-facts dd{margin:0}
+.rpt-sev{font-size:var(--r-fs-cap);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--r-ink-muted)}
+.rpt-refs{font-size:var(--r-fs-cap);color:var(--r-ink-muted)}
+.rpt-ctl{border-top:0.5pt solid var(--r-rule-soft);padding:3mm 0 2.4mm;break-inside:avoid}
+.rpt-ctl-head{display:flex;align-items:baseline;gap:3mm;margin:0 0 1.4mm}
+.rpt-ctl-head h5{flex:1}
+.rpt-ctl .rpt-id{margin-inline-end:2mm}
+.rpt-detail{font-size:var(--r-fs-small);color:var(--r-ink-muted)}
+.rpt-detail p{margin:0 0 1.2mm}
+.rpt-group{break-after:avoid;page-break-after:avoid}
+/* L18: a control group's heading, caption and table header never end a page with no row under them. A group of
+   6 rows or fewer (render-html.js KEEP_ROWS) moves whole; a longer one keeps its first row with its header. Expanded
+   rows keep the heading with the first control block. */
+.rpt-ctlgroup--keep,.rpt-ctlgroup--head{break-inside:avoid;page-break-inside:avoid}
+.rpt-ctlgroup .rpt-ctltab tbody tr:first-child{break-before:avoid;page-break-before:avoid}
+.rpt-ctlgroup .rpt-ctltab{break-before:avoid}
+.rpt-sign{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin:4mm 0 0}
+.rpt-sign div{border-top:0.75pt solid var(--r-ink);padding-top:1.6mm;min-height:22mm;font-size:var(--r-fs-small)}
+.rpt-sign .rpt-sign-l{display:block;color:var(--r-ink-muted);font-size:var(--r-fs-cap);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+
+/* ---------- Framework-native presentation (spec 2026-12-01 S2-S19; render package) ----------
+   Pack data only fills these; no framework colour, mark, seal or check glyph is ever drawn next to a framework name
+   (G2). References sit under the ID in mono small type so the A4 control table keeps its 4 columns (S4). */
+.rpt h6{font-size:var(--r-fs-body);font-weight:700;color:var(--r-ink);margin:0;line-height:1.2;break-after:avoid;page-break-after:avoid}
+.rpt-notofficial{display:block;font-size:var(--r-fs-cap);line-height:1.35;color:var(--r-ink-muted);font-style:italic;margin-top:.6mm}
+.rpt-notofficial--box{font-size:var(--r-fs-small);font-style:normal;font-weight:700;color:var(--r-ink);margin:0 0 2mm}
+.rpt-disclaimers{font-size:var(--r-fs-small);margin:0 0 2mm}
+.rpt-xref{display:block;font:400 6.8pt/1.25 var(--r-mono);color:var(--r-ink-muted);font-weight:400;white-space:normal;margin-top:.6mm;overflow-wrap:anywhere}
+.rpt-badge{display:inline-block;border:0.5pt solid var(--r-ink-muted);border-radius:.6mm;padding:0 .8mm;font-weight:500}
+.rpt-xrefline{margin:0 0 1mm}
+.rpt-ctltab .rpt-col-id--xref{width:24mm}
+.rpt-ctltab .rpt-col-req--xref{width:32%}
+.rpt-suggest,.rpt-rating,.rpt-indic,.rpt-autofail,.rpt-seesub{display:block;font-size:7.5pt;line-height:1.3;margin-top:.8mm;color:var(--r-ink)}
+.rpt-suggest,.rpt-rating{color:var(--r-ink-muted)}
+.rpt-autofail{font-weight:700;border-inline-start:1.6pt solid var(--r-ink);padding-inline-start:1.4mm}
+.rpt-seesub{font-style:italic;color:var(--r-ink-muted);margin-top:0}
+.rpt-ctl-res{display:flex;flex-direction:column;align-items:flex-end;max-width:62mm;text-align:end}
+.rpt-evref{font-size:var(--r-fs-cap)}
+.rpt-prep{margin:1.2mm 0 0}
+.rpt-prep .rpt-prep-h{font-weight:700;color:var(--r-ink);margin:0 0 .6mm}
+.rpt-prep ul{margin:0;padding-inline-start:4mm}
+.rpt-prep li{margin:0 0 .4mm}
+.rpt-supergroup{font-size:var(--r-fs-h4);font-weight:900;color:var(--r-brand-ink);margin:6mm 0 1mm;padding-bottom:1mm;border-bottom:0.75pt solid var(--r-rule)}
+h5.rpt-group{font-size:var(--r-fs-body);margin:3.6mm 0 1.6mm}
+.rpt-groupline{margin:-1mm 0 1.6mm}
+.rpt-prompts{grid-template-columns:34mm 1fr}
+.rpt-tocomplete{border:0.75pt dashed var(--r-rule);padding:2mm 3mm;margin:1.6mm 0 0}
+.rpt-tocomplete .rpt-facts{margin:0}
+.rpt-blank{border-bottom:0.5pt solid var(--r-ink-muted);min-height:4.4mm}
+.rpt-vocab{break-inside:avoid;margin:0 0 4mm}
+.rpt-vocab table{margin-bottom:1.6mm}
+.rpt-vocab-notes{margin:0}
+.rpt-strategy{table-layout:fixed}
+.rpt-overall{font-size:var(--r-fs-body);margin:0 0 4mm}
+.rpt-gridh{margin-top:4mm}
+.rpt-grid .rpt-gridsuper th{background:var(--r-paper);font-size:8pt;font-weight:900;color:var(--r-brand-ink);padding-top:2.4mm;border-bottom:0.75pt solid var(--r-rule)}
+.rpt-grid thead th.rpt-n{white-space:normal;min-width:0;font-size:7.5pt}
+.rpt-advisory{border-top:0.75pt solid var(--r-rule);padding-top:3mm}
+.rpt-evindex{list-style:none;padding:0;columns:2;column-gap:8mm;font-size:var(--r-fs-small)}
+.rpt-evindex li{break-inside:avoid}
+
+/* Framework-native pagination (fw-render smoke): the framework's intro lines stay with its first group; a section's
+   last item, a table's last row and the short closing blocks never stand alone on a page; on the compact cover the
+   "Mapped to … terms" line is set small so four of them keep the cover to one page. */
+.rpt-groupline{break-after:avoid;page-break-after:avoid}
+.rpt caption .rpt-capnote{display:block;font-weight:400;color:var(--r-ink-muted);font-size:var(--r-fs-cap);line-height:1.35;margin-top:.6mm}
+.rpt caption .rpt-viewnote{color:var(--r-ink)}
+.rpt-sec--recommendations > .rpt-item:last-child,.rpt-sec--working > .rpt-item:last-child,.rpt-sec > .rpt-tail{break-before:avoid;page-break-before:avoid}
+.rpt-tail{break-inside:avoid;page-break-inside:avoid}
+.rpt-ctltab tbody tr:last-child{break-before:avoid;page-break-before:avoid}
+.rpt-cover--compact .rpt-coverage li{padding:1.1mm 0}
+.rpt-cover--native .rpt-band{padding-top:5mm;padding-bottom:5mm}
+.rpt-cover--native .rpt-notofficial{font-size:6.8pt;line-height:1.25;margin-top:.3mm}
+.rpt-cover--native h1{font-size:25pt}
+.rpt-cover--native .rpt-band .rpt-logo-plate img{max-height:11mm}
+.rpt-cover--native .rpt-coverage li{padding:1mm 0}
+.rpt-cover--native .rpt-for .rpt-client{font-size:18pt}
+.rpt-cover--native .rpt-band .rpt-logo-plate{margin-bottom:3.5mm}
+.rpt-cover--native .rpt-for{margin:3.5mm 0 2.5mm}
+.rpt-cover--native .rpt-meta{margin-bottom:3mm}
+.rpt-cover--native .rpt-notcert{margin-bottom:2.5mm}
+.rpt-cover--native.rpt-cover--compact .rpt-band .rpt-logo-plate img{max-height:9mm}
+.rpt-cover--native.rpt-cover--compact h1{font-size:21pt}
+.rpt-cover--native.rpt-cover--compact .rpt-notofficial{font-size:6.6pt}
+.rpt-cover--native.rpt-cover--compact .rpt-for .rpt-client{font-size:16pt}
+.rpt-cover--native.rpt-cover--compact .rpt-for img{max-height:10mm}
+.rpt-cover--native.rpt-cover--compact .rpt-meta{gap:.5mm 4mm}
+.rpt-cover--native.rpt-cover--compact .rpt-coverage li{padding:.9mm 0;gap:.8mm}
+.rpt-cover--native.rpt-cover--compact .rpt-warn{margin-bottom:2mm}
+
+/* ---------- Document footer (HTML export; the PDF also gets the printToPDF footer) ---------- */
+.rpt-docfoot{margin:10mm 0 0;padding-top:3mm;border-top:0.5pt solid var(--r-rule);font-size:var(--r-fs-cap);color:var(--r-ink-muted);display:flex;flex-wrap:wrap;gap:1mm 6mm;justify-content:space-between}
+
+/* ---------- DRAFT watermark (decoration: the word DRAFT is also printed on the cover in the text flow) ---------- */
+.rpt-watermark{position:fixed;inset-inline:0;top:42%;text-align:center;font:900 110pt/1 var(--r-f);color:rgba(20,32,46,.075);transform:rotate(-32deg);pointer-events:none;z-index:5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* ---------- Screen view of the HTML export and the preview: paper on a desk ---------- */
+@media screen{
+  html{background:#E6EAF0}
+  body.rpt{background:#E6EAF0;padding:8mm 4mm}
+  .rpt-paper{max-width:194mm;margin:0 auto;background:var(--r-paper);padding:16mm 15mm;box-shadow:0 1px 3px rgba(11,31,58,.12)}
+  .rpt-sec{margin-top:16mm;padding-top:10mm;border-top:1pt dashed var(--r-rule)}
+  .rpt-sec:first-child{margin-top:0;padding-top:0;border-top:0}
+  .rpt-cover{min-height:0}
+  .rpt-cover-foot{margin-top:8mm}
+}
+@media screen and (max-width:640px){
+  body.rpt{padding:0}
+  .rpt-paper{padding:6mm 4mm;box-shadow:none}
+  .rpt-meta,.rpt-facts{grid-template-columns:1fr}
+  .rpt-glance{grid-template-columns:1fr}
+  .rpt-coverage li{grid-template-columns:1fr}
+  .rpt-toc ol{columns:1}
+  .rpt table{display:block;overflow-x:auto}
+}
+@media print{
+  /* L18: printToPDF prints the same provenance, report ID and version in the page footer, so the in-flow document
+     footer is screen-only (it made a page of its own in the live Astro technical PDF). */
+  .rpt-skip,.rpt-toc,.rpt-docfoot{display:none}
+  .rpt-paper{padding:0;margin:0;max-width:none;box-shadow:none}
+  a{text-decoration:none;color:inherit}
+}
+
+/* Lead (live Wayne run, 1 Dec 2026): never strand a table's last row alone on a new page; carry the row before it too. */
+.rpt-sec tbody tr:last-child { break-before: avoid; page-break-before: avoid; }
+
+/* ---------- i18n: language and direction ----------
+   Han characters take the glyph forms of the report language (Japanese, Simplified or Traditional Chinese, Korean).
+   Right-to-left reports (dir="rtl" on <html>: ar, he, fa, ur) mirror through the logical properties above; Arabic
+   script never gets letter-spacing (it would break the joining of letters). */
+:root:lang(ja){--r-f:"Lato","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,Meiryo,Arial,sans-serif}
+:root:lang(zh),:root:lang(zh-Hans),:root:lang(zh-CN),:root:lang(zh-SG){--r-f:"Lato","PingFang SC","Microsoft YaHei","Hiragino Sans GB",Arial,sans-serif}
+:root:lang(zh-Hant),:root:lang(zh-TW),:root:lang(zh-HK),:root:lang(zh-MO){--r-f:"Lato","PingFang TC","Microsoft JhengHei",Arial,sans-serif}
+:root:lang(ko){--r-f:"Lato","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif}
+:root:lang(ar),:root:lang(fa),:root:lang(ur){--r-f:"Lato","Geeza Pro","SF Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+:root:lang(he){--r-f:"Lato","Arial Hebrew","Segoe UI",Arial,sans-serif}
+:root:lang(th){--r-f:"Lato",Thonburi,"Leelawadee UI",Tahoma,Arial,sans-serif}
+:root:lang(hi),:root:lang(mr),:root:lang(ne){--r-f:"Lato","Kohinoor Devanagari","Noto Sans Devanagari","Nirmala UI",Arial,sans-serif}
+[dir="rtl"] .rpt-chip,[dir="rtl"] .rpt-draftflag,[dir="rtl"] .rpt-cap{letter-spacing:0}
+
+/* ---------- i18n-qa (2 Dec 2026): layout fixes for the other report languages; English (:lang(en)) is untouched ---------- */
+/* A longer DRAFT word (ENTWURF, RASCUNHO, BORRADOR) never wraps onto a second line or runs off the page. */
+:root:not(:lang(en)) .rpt-watermark{white-space:nowrap;font-size:84pt}
+/* Japanese and Chinese: strict kinsoku, so no line starts with a small kana (ォ, ッ) or the prolonged sound mark (ー). */
+:root:lang(ja),:root:lang(zh){line-break:strict}
+/* A longer language must not push the last evidence-index entry, or the last row or two of a table, onto a page of
+   its own: the index moves whole, and a table's last three rows travel together. */
+:root:not(:lang(en)) .rpt-evindex{break-inside:avoid;page-break-inside:avoid}
+:root:not(:lang(en)) .rpt-sec tbody tr:nth-last-child(2){break-before:avoid;page-break-before:avoid}
+/* The English original of a translated "Not an official <form>" line, under the translation (non-English only). */
+.rpt-notofficial-en{display:block;font-weight:400;font-style:italic;color:var(--r-ink-muted);font-size:.92em;margin-top:.3mm}
+.rpt-caveat{color:var(--r-ink-muted)}
+.rpt-covpop{margin:0 0 3mm}
+/* Must-fix report-content: the compact cover (3 or 4 frameworks) carries the three-number coverage sentences and still
+   fits one page (L12): smaller coverage text, a tighter low-coverage box. */
+.rpt-cover--compact .rpt-coverage{font-size:8.2pt;line-height:1.3}
+.rpt-cover--compact .rpt-lowcov{font-size:8pt;line-height:1.3;padding:1.4mm 3mm;margin-bottom:2mm}
+.rpt-cover--compact .rpt-covpop{font-size:8.2pt;margin-bottom:2mm}
+.rpt-cover--compact h1{font-size:22pt}
+.rpt-cover--compact .rpt-band{padding:5mm 8mm 6mm}
+.rpt-cover--compact .rpt-band .rpt-logo-plate{margin-bottom:4mm}
+.rpt-cover--compact .rpt-band .rpt-msp-name{margin-bottom:6mm}
+.rpt-cover--compact .rpt-for{margin:3mm 0 2mm}
+.rpt-cover--compact .rpt-meta{gap:.5mm 4mm;margin-bottom:3mm}
+.rpt-cover--compact .rpt-notcert{padding-block:2mm}
+.rpt-cover--compact h1{font-size:19pt}
+.rpt-cover--compact .rpt-cover-fws{font-size:10pt;margin-top:1.2mm}
+.rpt-cover--compact .rpt-draftflag{margin-top:3mm}
+.rpt-cover--compact .rpt-meta{font-size:var(--r-fs-small)}
+.rpt-cover--compact .rpt-lowcov{padding:1.4mm 3mm;font-size:8.5pt}
+.rpt-cover--compact .rpt-lowcov .rpt-covpop{font-size:inherit}
+.rpt-cover.rpt-cover--compact h1{font-size:19pt}
+.rpt-cover.rpt-cover--compact .rpt-band{padding:4.5mm 8mm 5mm}
+.rpt-cover.rpt-cover--compact .rpt-band .rpt-logo-plate{margin-bottom:3mm;padding:1.6mm 2.4mm}
+.rpt-cover.rpt-cover--compact .rpt-logo-plate img{max-height:9mm}
+.rpt-cover.rpt-cover--compact .rpt-eyebrow{margin-bottom:1.6mm}
+.rpt-cover.rpt-cover--compact .rpt-warn{padding:1.4mm 3mm;margin-bottom:2mm}
+.rpt-cover.rpt-cover--compact .rpt-notcert{margin-bottom:2mm}
+.rpt-cover.rpt-cover--compact .rpt-coverage{margin-bottom:2mm}
+.rpt-cover--fw2 .rpt-coverage{font-size:9.5pt;line-height:1.35}
+.rpt-cover.rpt-cover--fw2 .rpt-warn{padding:1.6mm 3.4mm;margin-bottom:2.4mm}
+.rpt-cover.rpt-cover--fw2 h1{font-size:22pt}
+.rpt-cover.rpt-cover--fw2 .rpt-band{padding:5mm 8mm 5.5mm}
+.rpt-cover.rpt-cover--fw2 .rpt-band .rpt-logo-plate{margin-bottom:3.5mm}
+.rpt-cover.rpt-cover--fw2 .rpt-cover-fws{font-size:11pt;margin-top:1.6mm}
+.rpt-cover.rpt-cover--fw2 .rpt-for{margin:3.5mm 0 2.5mm}
+.rpt-cover.rpt-cover--fw2 .rpt-meta{gap:.8mm 4mm;margin-bottom:3mm}
+.rpt-cover.rpt-cover--fw2 .rpt-for img,.rpt-cover.rpt-cover--compact .rpt-for img{max-height:11mm}
+.rpt-cover.rpt-cover--fw2 .rpt-notcert,.rpt-cover.rpt-cover--compact .rpt-notcert{padding:2mm 4mm;margin-bottom:2mm}
+.rpt-cover.rpt-cover--fw2 .rpt-coverage{margin-bottom:2.4mm}
+
+/* ---------- Must-fix QA (mf-qa, 2 Dec 2026): print layout fixes found on the synthetic render matrix ---------- */
+/* At a glance may split between tile rows: `.rpt-locked{break-inside:avoid}` (declared later than
+   `.rpt-locked--glance{break-inside:auto}`) won, so the panel jumped whole to page 3 and left page 2 half empty. */
+.rpt-locked.rpt-locked--glance{break-inside:auto;page-break-inside:auto}
+/* The outside-view table's Status column is narrow: a long chip (AWAITING ATTESTATION, or a longer translation)
+   wraps instead of being clipped at the column edge. Same for the readiness list. */
+.rpt-outtab .rpt-chip,.rpt-readytab .rpt-chip{white-space:normal;max-width:100%}
+.rpt-outtab .rpt-chips,.rpt-readytab .rpt-chips{max-width:100%}
+@media print{
+  /* The running header is drawn in the flow. Sections that flow on after a gap (findings, needs, the outside view,
+     sign-off …) would print it in the middle of a page; print it only where a section or framework block starts a page. */
+  .rpt-sec:not(.rpt-sec--page) > .rpt-runhead{display:none}
+  /* The outside-view list flows from one framework to the next (each block is headed by its framework's name): a
+     forced break per framework left the tail of the previous list alone on a page (near-empty page rule). */
+  .rpt-sec--outside .rpt-fwblock--page{break-before:auto;page-break-before:auto;margin-top:8mm}
+  .rpt-sec--outside .rpt-fwblock > .rpt-runhead{display:none}
+}
+/* A framework's first control group sits at the top of a fresh page already: keeping it whole (L18 KEEP_ROWS) only
+   moved it to the next page and left the framework's heading alone (GDPR p36 shape). Later groups still move whole. */
+.rpt-fwblock > .rpt-subtotals + .rpt-ctlgroup--keep,
+.rpt-fwblock > .rpt-subtotals + .rpt-supergroup + .rpt-ctlgroup--keep{break-inside:auto;page-break-inside:auto}
+/* A technical-appendix item now carries its source table and its item list: kept whole, a tall item jumped to the next
+   page and left the previous list's last rows alone (ja Letter technical p66). It may split; its heading stays with
+   what follows. */
+.rpt-item:has(table){break-inside:auto;page-break-inside:auto;padding-bottom:0}
+.rpt-item-head{break-after:avoid;page-break-after:avoid}
+@media print{
+  /* Sign-off was left alone on a page (about 70% blank) before Appendix A's forced break: the first appendix follows
+     the sign-off on the same page instead, after the usual gap, and its in-flow header is not drawn mid-page. */
+  .rpt-sec--signoff + .rpt-sec--page{break-before:auto;page-break-before:auto;margin-top:12mm}
+  .rpt-sec--signoff + .rpt-sec--page > .rpt-runhead{display:none}
+}
+/* Cover fit at 100% scale. Until now the clipped chip above made the document wider than the page, so Chromium shrank
+   every page by about 3% and the worst cover (Letter, technical edition: personal-data notice + coverage warning +
+   two-line client name) fitted only because of that. Without the overflow it spilled its classification strip onto
+   page 2 (cover-fit fw2/fw4-US-technical). A cover carrying a notice box gives back about 5 mm of air. */
+.rpt-cover.rpt-cover:has(.rpt-warn) .rpt-band{padding-top:4mm;padding-bottom:4.5mm}
+.rpt-cover.rpt-cover:has(.rpt-warn) .rpt-for{margin:2.5mm 0 1.5mm}
+.rpt-cover.rpt-cover:has(.rpt-warn) .rpt-meta{row-gap:.4mm;margin-bottom:2.5mm}
+.rpt-cover.rpt-cover:has(.rpt-warn) .rpt-warn{margin-bottom:2mm}
+.rpt-cover:has(.rpt-warn) .rpt-cover-foot{padding-top:2mm;line-height:1.25}
+.rpt-cover.rpt-cover:has(.rpt-warn) .rpt-notcert{padding-block:1.5mm;margin-bottom:1.5mm}
+.rpt-cover.rpt-cover:has(.rpt-warn) .rpt-coverage{margin-bottom:1.5mm}
+.rpt-cover.rpt-cover:has(.rpt-warn) .rpt-eyebrow{margin-bottom:1.2mm}
+/* The 3-4 framework cover with the notice (and a longer language, de) needs a little more. */
+.rpt-cover.rpt-cover--compact:has(.rpt-warn) h1{font-size:17pt}
+.rpt-cover.rpt-cover--compact:has(.rpt-warn) .rpt-coverage li{padding-block:.6mm}
+.rpt-cover.rpt-cover--compact:has(.rpt-warn) .rpt-notcert{font-size:8.5pt;line-height:1.4}
+.rpt-cover.rpt-cover--compact:has(.rpt-warn) .rpt-band{padding-top:3.5mm;padding-bottom:4mm}
+
+/* ---------- Re-check — report-layout (2 Dec 2026): shorter, cleaner reports ---------- */
+/* UI N2: the outside-view list is two lines a row: ID + requirement, then type and the evidence to supply (muted 8pt). */
+.rpt-outtab--compact th[scope="row"]{font-weight:400}
+.rpt-outtab--compact .rpt-outhead{display:block;font-weight:700}
+.rpt-outtab--compact .rpt-outhead .rpt-xref{display:inline;margin-inline-start:1mm}
+.rpt-outtab--compact .rpt-outname{font-weight:700}
+.rpt-outev{margin:.6mm 0 0;font-size:8pt;line-height:1.3;color:var(--r-ink-muted);font-weight:400}
+.rpt-outwhy{font-style:italic}
+.rpt-outtab--compact td,.rpt-outtab--compact th{padding-top:1.4mm;padding-bottom:1.4mm;vertical-align:top}
+.rpt-pill--owner{white-space:nowrap}
+.rpt-outtypes{margin:0 0 2mm}
+.rpt-outtypes p{margin:0 0 .6mm}
+.rpt-outtypes ul{margin:0;padding-inline-start:4.5mm;color:var(--r-ink-muted)}
+/* Item 7: the framework row of the table header repeats on every page the list runs onto. */
+.rpt-outtab thead{display:table-header-group}
+.rpt-thead-fw th{font-size:7.5pt;font-weight:700;letter-spacing:.04em;color:var(--r-ink-muted);background:var(--r-paper);border-bottom:0.5pt solid var(--r-rule-soft);text-align:start}
+/* UI N3: a block head (heading, coverage, pills, type notes, caption, header row) keeps its first two rows under it. */
+.rpt-blockhead{break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}
+.rpt-blockhead + table{break-before:avoid;page-break-before:avoid}
+.rpt-outtab tbody tr:nth-child(-n+2),.rpt-ctlgroup .rpt-ctltab tbody tr:nth-child(-n+2){break-before:avoid;page-break-before:avoid}
+.rpt-outtab tr,.rpt-ctltab tr{break-inside:avoid;page-break-inside:avoid}
+.rpt-fwblock > h3,.rpt-fwblock > .rpt-covlines,.rpt-fwblock > .rpt-subtotals{break-after:avoid;page-break-after:avoid}
+/* UI N1: a not-monitored control is one compact line in Control-by-control. */
+.rpt-ctltab tr.rpt-out--line th,.rpt-ctltab tr.rpt-out--line td{padding-top:.8mm;padding-bottom:.8mm}
+.rpt-ctl[data-line="out"]{padding:1mm 0;border-inline-start:2pt solid var(--r-out);padding-inline-start:3mm}
+.rpt-ctlline{margin:0;font-size:var(--r-fs-small)}
+.rpt-ctlline .rpt-id{margin-inline-end:1.5mm}
+/* UI N4: the results table is small: kept whole; Total is its last body row. */
+.rpt-restab{break-inside:avoid;page-break-inside:avoid}
+.rpt-restab .rpt-total th,.rpt-restab .rpt-total td{font-weight:700;border-top:0.75pt solid var(--r-ink)}
+/* UI N5: the cover warning: one item per framework, regular weight, counts bold. */
+.rpt-lowcov p,.rpt-lowcov ul{margin:0}
+.rpt-lowcov .rpt-covpop{font-weight:700;margin-bottom:.8mm}
+.rpt-lowcov-list{padding-inline-start:4.5mm}
+.rpt-lowcov-list li{font-weight:400;margin:0 0 .4mm}
+.rpt-lowcov-list strong{font-weight:700}
+/* Document integrity: the snapshot SHA-256 in small mono (it is 64 characters). */
+.rpt-hash{font-size:7pt;word-break:break-all;line-height:1.3}
+/* UI N7: a tile that counts nothing is set smaller and muted. */
+.rpt-kpi--zero .rpt-kpi-n{font-size:12pt;color:var(--r-ink-muted)}
+.rpt-kpi--zero .rpt-kpi-l{color:var(--r-ink-muted)}
+/* UI N7: a finer, even hatch on the meter's not-monitored segment. */
+.rpt-meter .rpt-meter-out{background:repeating-linear-gradient(135deg,var(--r-out-tint) 0 .6mm,var(--r-out) .6mm .9mm)}
+/* Readiness: the summary box. */
+.rpt-readybox .rpt-covlines{margin:1mm 0 0;font-size:var(--r-fs-small)}
+.rpt-sharedr{margin:0 0 2mm}
+.rpt-outmark--sm{font-size:7pt;margin-inline-end:2mm}
+.rpt-out--line .rpt-evref{display:inline;margin:0;font-size:7.5pt}
+/* Live 3 Dec: technical rows are tall, so a group heading is kept with its first row only (two tall rows that do not
+   fit under the heading pushed both to the next page and stranded the heading). */
+.rpt-ctlgroup--tall .rpt-ctltab tbody tr:nth-child(2){break-before:auto;page-break-before:auto}
+/* fw-render: the last control of a framework never sits alone on a page before the next framework starts. */
+.rpt-ctl:last-child{break-before:avoid;page-break-before:avoid}
+/* Live 3 Dec (see the compact cover rules): 4 frameworks on Letter. */
+.rpt-cover.rpt-cover--fw4 .rpt-coverage li{padding:.8mm 0;line-height:1.22}
+.rpt-cover.rpt-cover--fw4 .rpt-lowcov{padding:1.4mm 3.5mm}
+.rpt-cover.rpt-cover--fw4 .rpt-lowcov li{line-height:1.22}
+.rpt-cover.rpt-cover--fw4 .rpt-for{margin:3mm 0 2mm}
+.rpt-cover.rpt-cover--fw4 .rpt-meta{margin-bottom:2.5mm}
