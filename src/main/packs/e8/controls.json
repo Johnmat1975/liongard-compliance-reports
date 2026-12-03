@@ -1,0 +1,127 @@
+[
+  {
+    "id": "E8-PA",
+    "name": "Patch applications",
+    "summary": "ML1: automated asset discovery at least fortnightly; vulnerability scanning daily for internet-facing services and at least weekly for office productivity suites, web browsers, email clients, PDF software and security products; patches for internet-facing services within 2 weeks, or within 48 hours when the vulnerability is vendor-rated critical or a working exploit exists; those application classes patched within 2 weeks; unsupported online services and applications removed.",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Answered as a governance question in this report (\"Applications are patched within a month\" - note ML1 says 2 weeks for these application classes).",
+    "gap": "Third-party application patch state is not read; browser versions could be checked from the software inventory.",
+    "source": "ASD Essential Eight Maturity Model (November 2023), Maturity Level One, \"Patch applications\". https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model ; ML1 requirements paraphrased from the model (last reviewed 27 Nov 2023) and checked on 1 Dec 2026: https://www.cyber.gov.au/publication/essential-eight-maturity-model",
+    "group": "",
+    "proposedChecks": [
+      "browserSupport",
+      "appPatch"
+    ],
+    "ratingWithProposed": "partial"
+  },
+  {
+    "id": "E8-PO",
+    "name": "Patch operating systems",
+    "summary": "ML1: OS patches on internet-facing services within 2 weeks, or within 48 hours when the vulnerability is vendor-rated critical or a working exploit exists; on workstations, non-internet-facing servers and network devices within one month; unsupported operating systems replaced.",
+    "rating": "partial",
+    "checks": [
+      "patch",
+      "os"
+    ],
+    "tested": "Agent-reporting Windows endpoints with any update waiting in Windows Update (AvailableUpdates). No severity, no age, no third-party applications, no firmware. Every endpoint seen (managed and unmanaged) whose operating system is past its vendor end-of-support date.",
+    "gap": "Patch age is not measured, so the 2-week / one-month windows cannot be applied: updates waiting print IN PART (\"updates waiting; age and severity unknown\"), not FAIL, unless Liongard shows an update past the window. Network device firmware not tested; vulnerability scanning not evidenced.",
+    "source": "ASD Essential Eight Maturity Model (November 2023), Maturity Level One, \"Patch operating systems\". https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model ; ML1 requirements paraphrased from the model (last reviewed 27 Nov 2023) and checked on 1 Dec 2026: https://www.cyber.gov.au/publication/essential-eight-maturity-model",
+    "group": "",
+    "proposedChecks": [
+      "critPatch14d",
+      "fwFirmwareCurrent"
+    ]
+  },
+  {
+    "id": "E8-MFA",
+    "name": "Multi-factor authentication",
+    "summary": "ML1: MFA for users of the organisation’s online services and of third-party online services that process, store or communicate sensitive data; for other third-party online services where available; for customers of online services that hold sensitive customer data; MFA combines something the user has with something they know, or something they have that is unlocked by something they know or are.",
+    "rating": "partial",
+    "checks": [
+      "privMfa",
+      "mfa"
+    ],
+    "tested": "Enabled accounts with admin rights in any inspected identity system, and whether each has MFA reported in every system it exists in. MFA here is registration as reported by the source (for Microsoft 365, isMFARegistered, which needs Entra ID P1 and stays \"Enabled\" after MFA is switched off). Share of enabled people and admin accounts with MFA reported in every system they exist in. Pass at 98% or more, partial at 80% or more. Registration, not enforcement.",
+    "gap": "Registration not enforcement; online services without an inspector unseen.",
+    "source": "ASD Essential Eight Maturity Model (November 2023), Maturity Level One, \"Multi-factor authentication\". https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model ; ML1 requirements paraphrased from the model (last reviewed 27 Nov 2023) and checked on 1 Dec 2026: https://www.cyber.gov.au/publication/essential-eight-maturity-model",
+    "group": "",
+    "proposedChecks": [
+      "condAccess"
+    ],
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
+    ]
+  },
+  {
+    "id": "E8-RAP",
+    "name": "Restrict administrative privileges",
+    "summary": "ML1: privileged access validated when first requested; a separate privileged account for privileged users; privileged accounts (except those explicitly authorised to access online services) prevented from accessing the internet, email and web services; separate privileged and unprivileged operating environments, with log-on restricted between them in both directions.",
+    "rating": "partial",
+    "checks": [
+      "adminAcct"
+    ],
+    "tested": "Enabled personal accounts that hold a top-level admin role (global admin, super admin, owner, domain admin) instead of a separate admin account.",
+    "gap": "Separate admin accounts only; internet/email access by admin accounts not tested (a licensed mailbox on an admin account is a usable proxy).",
+    "source": "ASD Essential Eight Maturity Model (November 2023), Maturity Level One, \"Restrict administrative privileges\". https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model ; ML1 requirements paraphrased from the model (last reviewed 27 Nov 2023) and checked on 1 Dec 2026: https://www.cyber.gov.au/publication/essential-eight-maturity-model",
+    "group": "",
+    "proposedChecks": [
+      "adminMailbox",
+      "privReview"
+    ]
+  },
+  {
+    "id": "E8-AC",
+    "name": "Application control",
+    "summary": "ML1: application control on workstations restricting execution of executables, libraries, scripts, installers, compiled HTML, HTA and control panel applets to an approved set in user profiles and temporary folders.",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Answered as a governance question in this report.",
+    "gap": "ThreatLocker (computers[].mode == Secure) would evidence it where deployed.",
+    "source": "ASD Essential Eight Maturity Model (November 2023), Maturity Level One, \"Application control\". https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model ; ML1 requirements paraphrased from the model (last reviewed 27 Nov 2023) and checked on 1 Dec 2026: https://www.cyber.gov.au/publication/essential-eight-maturity-model",
+    "group": "",
+    "proposedChecks": [
+      "appControl"
+    ],
+    "ratingWithProposed": "partial"
+  },
+  {
+    "id": "E8-MAC",
+    "name": "Restrict Microsoft Office macros",
+    "summary": "ML1: macros disabled for users without a business requirement; internet-sourced macros blocked; macro antivirus scanning enabled; users cannot change macro settings.",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Answered as a governance question in this report (labelled with the pre-2023 strategy name \"Configure Microsoft Office macro settings\").",
+    "gap": "Office macro policy is not in any verified dataprint.",
+    "source": "ASD Essential Eight Maturity Model (November 2023), Maturity Level One, \"Restrict Microsoft Office macros\". https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model ; ML1 requirements paraphrased from the model (last reviewed 27 Nov 2023) and checked on 1 Dec 2026: https://www.cyber.gov.au/publication/essential-eight-maturity-model Strategy name verified: https://blueprint.asd.gov.au/security-and-governance/essential-eight/restrict-microsoft-office-macros/",
+    "group": ""
+  },
+  {
+    "id": "E8-UAH",
+    "name": "User application hardening",
+    "summary": "ML1: browsers do not process Java or web ads from the internet; IE11 disabled or removed; users cannot change browser security settings.",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Answered as a governance question in this report (wording mentions Flash, which ASD dropped years ago).",
+    "gap": "Browser policy is not in any verified dataprint.",
+    "source": "ASD Essential Eight Maturity Model (November 2023), Maturity Level One, \"User application hardening\". https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model ; ML1 requirements paraphrased from the model (last reviewed 27 Nov 2023) and checked on 1 Dec 2026: https://www.cyber.gov.au/publication/essential-eight-maturity-model",
+    "group": ""
+  },
+  {
+    "id": "E8-RB",
+    "name": "Regular backups",
+    "summary": "ML1: backups of data, applications and settings performed and retained in line with business criticality and continuity requirements; synchronised so they restore to a common point in time; retained securely and resiliently; restoration tested in disaster recovery exercises; unprivileged accounts can’t access other accounts’ backups and can’t modify or delete backups.",
+    "rating": "partial",
+    "checks": [
+      "backup"
+    ],
+    "tested": "Backup inspectors (by stack capability or product name) that are fresh, plus current job findings that read failed, missed or stale. Does not test per-job recency, offsite copies or restore tests.",
+    "gap": "Monitoring only; retention, restore testing and backup access restrictions not evidenced.",
+    "source": "ASD Essential Eight Maturity Model (November 2023), Maturity Level One, \"Regular backups\". https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model ; ML1 requirements paraphrased from the model (last reviewed 27 Nov 2023) and checked on 1 Dec 2026: https://www.cyber.gov.au/publication/essential-eight-maturity-model",
+    "group": "",
+    "proposedChecks": [
+      "backupRecency",
+      "backupProtect"
+    ]
+  }
+]

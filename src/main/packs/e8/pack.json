@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "id": "e8",
+  "key": "E8",
+  "name": "Essential Eight",
+  "edition": "Maturity Model, Maturity Level One",
+  "version": "2026.12",
+  "effective": "2023-11",
+  "reviewBy": "2027-06-01",
+  "regions": [
+    "AU"
+  ],
+  "verticals": [
+    "any"
+  ],
+  "unit": "strategies",
+  "assessor": "no formal scheme exists; an assessor following ASD’s Essential Eight assessment process",
+  "note": "The eight strategies at Maturity Level One",
+  "scope": "Assessed at Maturity Level One only. Liongard can’t see most of the Essential Eight strategies directly; those are answered as statements.",
+  "groups": {},
+  "strict": [
+    "mfa",
+    "privMfa"
+  ],
+  "banner": "ASD published ASD Essentials in October 2026. This report uses the Essential Eight Maturity Model (November 2023); Essential Eight results do not carry over to ASD Essentials.",
+  "report": {
+    "view": "strategy",
+    "rowNoun": "Strategy",
+    "notOfficial": "Mapped to Essential Eight Maturity Model (November 2023) terms, target Maturity Level One. Not an Essential Eight assessment report.",
+    "disclaimers": [
+      "An independent pre-assessment against selected Maturity Level One requirements of the Essential Eight Maturity Model (November 2023).",
+      "Not an assessment under ASD’s Essential Eight assessment process, not endorsed by ASD, and it does not establish a maturity level.",
+      "Strategies marked ATTESTED rest on client statements, the lowest evidence quality in ASD’s assessment guide."
+    ],
+    "vocab": {
+      "label": "Nearest ASD assessment outcome",
+      "owner": "assessor",
+      "map": {
+        "pass": "Effective, pending assessment",
+        "inpart": "Ineffective (no partial outcome)",
+        "fail": "Ineffective",
+        "risk": "Not implemented; Alternate control only with a recorded compensating control",
+        "attested": "Not assessed: client statement only (evidence quality Poor)",
+        "awaiting": "Not assessed",
+        "na": "Not assessed",
+        "noEvidence": "No visibility"
+      },
+      "notes": {
+        "inpart": "The Essential Eight has no partial result: a strategy is met at a level only when every requirement at that level is met.",
+        "risk": "Risk acceptance can’t stand in for a strategy; without adequate compensating controls ASD treats it as not implemented.",
+        "attested": "A client statement recorded by the MSP: the lowest evidence quality (Poor) in ASD’s assessment guide."
+      }
+    },
+    "lint": [
+      "Maturity Level (One|Two|Three|1|2|3) (achieved|attained|met)",
+      "achieved Maturity Level",
+      "ML[123] (achieved|attained|met)",
+      "E8 compliant",
+      "Essential Eight compliant",
+      "Essential Eight certified",
+      "Essential Eight Assessment Report"
+    ]
+  },
+  "governance": [
+    {
+      "lcc": "LCC-GV-04",
+      "origin": "policy",
+      "refs": [
+        "Regular backups"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-13",
+      "origin": "policy",
+      "refs": [
+        "Application control"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-14",
+      "origin": "policy",
+      "refs": [
+        "Restrict Microsoft Office macros"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-15",
+      "origin": "policy",
+      "refs": [
+        "User application hardening"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-16",
+      "origin": "policy",
+      "refs": [
+        "Patch applications"
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model",
+    "https://www.cyber.gov.au/publication/essential-eight-maturity-model",
+    "https://blueprint.asd.gov.au/security-and-governance/essential-eight/restrict-microsoft-office-macros/"
+  ],
+  "corrections": [
+    {
+      "ref": "C15",
+      "control": "E8-PO",
+      "fields": [
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Wording: a patch result with no age or severity prints IN PART (roll-up rule R5, live review L17, F4)."
+    },
+    {
+      "ref": "C18",
+      "control": null,
+      "fields": [
+        "assessor"
+      ],
+      "affectsStatus": false,
+      "why": "Spec 2026-12-01 S2a: the basis box labelled this field \"Who certifies\", which is false for frameworks with no certification. Rewritten to say who carries out a formal assessment."
+    },
+    {
+      "ref": "C22",
+      "control": null,
+      "fields": [
+        "banner"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S7d, owner decision Q6: ASD Essentials banner (verification.md §3b, V11)."
+    },
+    {
+      "ref": "C25",
+      "control": "E8-PA",
+      "fields": [
+        "summary",
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (E8): 48 hours applies to critical or exploited vulnerabilities; asset discovery and scanning cadences added (verification.md §3c)."
+    },
+    {
+      "ref": "C25",
+      "control": "E8-PO",
+      "fields": [
+        "summary",
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (E8): 48 hours applies to critical or exploited vulnerabilities (verification.md §3c)."
+    },
+    {
+      "ref": "C25",
+      "control": "E8-MFA",
+      "fields": [
+        "summary",
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (E8): scope and factor rule as the model words them (verification.md §3c)."
+    },
+    {
+      "ref": "C25",
+      "control": "E8-RAP",
+      "fields": [
+        "summary",
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (E8): the exception is accounts explicitly authorised for online services, not \"privileged service accounts\" (verification.md §3c)."
+    },
+    {
+      "ref": "C25",
+      "control": "E8-RB",
+      "fields": [
+        "summary",
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (E8): restore to a common point, secure and resilient retention, and unprivileged accounts unable to change any backup (verification.md §3c)."
+    },
+    {
+      "ref": "C12",
+      "control": "E8-PA",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "E8-MFA",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "E8-AC",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "E8-MAC",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C12",
+      "control": "E8-UAH",
+      "fields": [
+        "tested"
+      ],
+      "affectsStatus": false,
+      "why": "Plain assessor language: a note written for the Ops Portal's developers (its page, source files or launchpoints) was rewritten or removed."
+    },
+    {
+      "ref": "C25",
+      "control": "E8-AC",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (E8): ML1 text checked against the maturity model (verification.md §3c, V10)."
+    },
+    {
+      "ref": "C25",
+      "control": "E8-MAC",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (E8): ML1 text checked against the maturity model (verification.md §3c, V10)."
+    },
+    {
+      "ref": "C25",
+      "control": "E8-UAH",
+      "fields": [
+        "source"
+      ],
+      "affectsStatus": false,
+      "why": "Spec S26 (E8): ML1 text checked against the maturity model (verification.md §3c, V10)."
+    },
+    {
+      "ref": "M6",
+      "control": "E8-MFA",
+      "fields": [
+        "caveats"
+      ],
+      "affectsStatus": false,
+      "why": "MFA is read as registration, not enforcement; the caveat was printed only in some rows (2 Dec review M6). Now carried as row data (`caveats`) and in the gap on every row an MFA check backs."
+    }
+  ],
+  "generatedFrom": {
+    "file": "src/main/engine/frameworks/e8.json",
+    "sha256": "7db982fdf1a375fb525c7782cc5abca2b670ba94420a6942677ab0245c476b27",
+    "opsPortal": "0.7.0"
+  }
+}
