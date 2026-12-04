@@ -45,24 +45,24 @@
     "id": "Art 8(4)",
     "name": "Identify all information and ICT assets and map critical ones",
     "framework_text_summary": "Identify all information and ICT assets, including remote sites, network resources and hardware; map critical ones.",
-    "rating": "partial",
+    "rating": "attest",
     "checks": [
       "assets"
     ],
-    "tested": "Endpoints seen by discovery tools that have no RMM, EDR or Liongard agent.",
-    "gap": "Unmanaged-device detection, not the inventory or criticality mapping.",
+    "tested": "Supporting only: the endpoints Liongard sees (managed and unmanaged), which shows an asset identification source exists. Whether all information and ICT assets (including remote sites, network resources and hardware) are identified, and the critical ones mapped, is not tested.",
+    "gap": "The financial entity confirms its identification of information and ICT assets and the mapping of the critical ones and their dependencies. Unmanaged devices Liongard sees are listed as supporting evidence, not scored here.",
     "source": "Regulation (EU) 2022/2554 (DORA), Article 8. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_8.html Scope rationale:."
   },
   {
     "id": "Art 8(7)",
     "name": "Yearly ICT risk assessment on legacy ICT systems",
     "framework_text_summary": "Non-microenterprises assess risk on all legacy ICT systems at least yearly.",
-    "rating": "partial",
+    "rating": "attest",
     "checks": [
       "os"
     ],
-    "tested": "Every endpoint seen (managed and unmanaged) whose operating system is past its vendor end-of-support date.",
-    "gap": "Identifies the legacy (out-of-support) systems; the risk assessment is a document. The page maps the OS check to Art 9(2) instead.",
+    "tested": "Supporting only: every endpoint seen (managed and unmanaged) whose operating system is past its vendor end-of-support date. It lists legacy systems the assessment should cover; it does not show whether the assessment was done.",
+    "gap": "The financial entity confirms that it carries out a specific ICT risk assessment of all legacy ICT systems at least yearly, and before and after connecting technologies, applications or systems. Out-of-support endpoints Liongard sees are supporting input, not scored here.",
     "source": "Regulation (EU) 2022/2554 (DORA), Article 8. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_8.html Scope rationale:."
   },
   {
@@ -136,7 +136,10 @@
     ],
     "tested": "Enabled accounts with admin rights in any inspected identity system, and whether each has MFA reported in every system it exists in (Identity & access \"Admins without MFA\"). MFA here is registration as reported by the source (for Microsoft 365, isMFARegistered, which needs Entra ID P1 and stays \"Enabled\" after MFA is switched off). Share of enabled people and admin accounts with MFA reported in every system they exist in. Pass at 98% or more, partial at 80% or more. Registration, not enforcement. Open BitLocker or \"not encrypted\" alerts on Windows devices, plus any current encryption-off finding from other tools. A device with no alert counts as encrypted.",
     "gap": "MFA registration; disk encryption alert-based; key management not seen. The page maps encryption to 9(4)(c).",
-    "source": "Regulation (EU) 2022/2554 (DORA), Article 9. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_9.html Scope rationale:."
+    "source": "Regulation (EU) 2022/2554 (DORA), Article 9. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_9.html Scope rationale:.",
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
+    ]
   },
   {
     "id": "Art 9(4)(e)",
@@ -232,15 +235,5 @@
     "tested": "Nothing scored.",
     "gap": "Document.",
     "source": "Regulation (EU) 2022/2554 (DORA), Article 14. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_14.html Scope rationale:."
-  },
-  {
-    "id": "Art 15",
-    "name": "Further harmonisation of ICT risk management tools (RTS)",
-    "framework_text_summary": "Mandate for regulatory technical standards specifying the ICT risk management elements (adopted as Delegated Regulation (EU) 2024/1774).",
-    "rating": "not_assessed",
-    "checks": [],
-    "tested": "Nothing scored.",
-    "gap": "A mandate article; the RTS detail should be used to refine Arts 9-12 mappings.",
-    "source": "Regulation (EU) 2022/2554 (DORA), Article 15. https://eur-lex.europa.eu/eli/reg/2022/2554/oj ; text checked via https://www.digital-operational-resilience-act.com/Article_15.html Scope rationale:."
   }
 ]

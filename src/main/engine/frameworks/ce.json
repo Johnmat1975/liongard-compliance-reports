@@ -43,11 +43,10 @@
     "framework_text_summary": "Protect every device in scope with a correctly configured boundary firewall, network device with firewall function, or software firewall (cloud: data flow policies).",
     "rating": "partial",
     "checks": [
-      "hostFw",
-      "boundary"
+      "hostFw"
     ],
-    "tested": "Windows Firewall on for the domain, private and public profiles on agent-reporting Windows endpoints. Firewall inspectors that could be read, failed if any row is \"bad\" (for example support or security subscription expired, HA not configured, health errors, warranty ended). It does not read rules, admin exposure or admin credentials.",
-    "gap": "Tests that a firewall exists and is on, not that it is \"correctly configured\". macOS, Linux and mobile firewalls are not read by the page; cloud data-flow policies (Azure NSG, AWS security groups) are not read. The boundary check fails on licence, HA and warranty items that are not CE requirements.",
+    "tested": "Windows Firewall on for the domain, private and public profiles on agent-reporting Windows endpoints. Boundary firewall support, subscription, HA, health and warranty findings are not scored here: they are upkeep for the IT provider, not a firewall requirement.",
+    "gap": "Tests that a host firewall is on, not that it is \"correctly configured\". Boundary firewalls are not scored here: Liongard does not yet separate \"a firewall exists and reports\" from its licence, HA and warranty status. Firewall rules and admin exposure are not read. macOS, Linux and mobile firewalls are not read by Liongard; cloud data-flow policies (Azure NSG, AWS security groups) are not read.",
     "source": "NCSC, Cyber Essentials: Requirements for IT Infrastructure v3.3 (April 2026), section E.1 \"Firewalls\", Requirements. https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf Requirement numbering (R1, R2...) is the order of the NCSC bullets in this section, not IASME question numbers; Danzell question numbers are Unverified.",
     "proposed_checks": [
       "macFw",
@@ -364,7 +363,10 @@
       "condAccess"
     ],
     "rating_with_proposed": "partial",
-    "iasme_section": "A7"
+    "iasme_section": "A7",
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
+    ]
   },
   {
     "id": "A7.R5",
@@ -457,12 +459,12 @@
     "id": "A8.R1",
     "name": "A malware protection mechanism active on every in-scope device",
     "framework_text_summary": "At least one of anti-malware software or application allow listing must be active on every device in scope.",
-    "rating": "full",
+    "rating": "partial",
     "checks": [
       "malware"
     ],
     "tested": "Managed endpoints (Windows agent, RMM or EDR seen) with an EDR product reported, or Microsoft Defender antivirus and real-time protection on. Fails on any endpoint where protection is off or absent.",
-    "gap": "Population: managed Windows endpoints. macOS (SecurityProducts, XProtect), Linux and mobile are not tested. EDR is not required by CE: the separate edrAll check must not count toward CE.",
+    "gap": "Managed Windows endpoints only; macOS, Linux, mobile and unmanaged devices not tested. The endpoints seen with no management (the asset check, shown beside this requirement as context) have no malware evidence here. EDR is not required by Cyber Essentials and is not counted here.",
     "source": "NCSC, Cyber Essentials: Requirements for IT Infrastructure v3.3 (April 2026), section E.5 \"Malware protection\", Requirements. https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf Requirement numbering (R1, R2...) is the order of the NCSC bullets in this section, not IASME question numbers; Danzell question numbers are Unverified.",
     "proposed_checks": [
       "macAv"

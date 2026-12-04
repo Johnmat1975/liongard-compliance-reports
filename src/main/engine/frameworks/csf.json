@@ -165,7 +165,7 @@
   },
   {
     "id": "ID.AM-03",
-    "name": "Representations of authorized network communication and data flows are maintained",
+    "name": "Representations of the organization’s authorized network communication and internal and external network data flows are maintained",
     "framework_text_summary": "Representations of authorized network communication and data flows are maintained.",
     "rating": "not_assessed",
     "checks": [],
@@ -224,11 +224,10 @@
     "framework_text_summary": "Vulnerabilities are identified, validated and recorded.",
     "rating": "partial",
     "checks": [
-      "os",
-      "patch"
+      "assets"
     ],
-    "tested": "Every endpoint seen (managed and unmanaged) whose operating system is past its vendor end-of-support date. Agent-reporting Windows endpoints with any update waiting in Windows Update (AvailableUpdates). No severity, no age, no third-party applications, no firmware.",
-    "gap": "Missing patches and unsupported OS are vulnerability indicators; no CVE scanning. The page maps the risk-assessment question to ID.RA-01, which is the wrong subcategory for a risk assessment (closer to ID.RA-05).",
+    "tested": "Endpoints seen by discovery tools that have no RMM, EDR or Liongard agent.",
+    "gap": "Shows unmanaged devices Liongard’s discovery finds; it does not identify, validate or record vulnerabilities (no CVE scanning). Unsupported operating systems and missing updates are evidenced under ID.AM-08 and PR.PS-02.",
     "source": "NIST Cybersecurity Framework 2.0 (NIST CSWP 29, February 2024), ID.RA-01. https://doi.org/10.6028/NIST.CSWP.29"
   },
   {
@@ -333,7 +332,7 @@
   },
   {
     "id": "ID.IM-02",
-    "name": "Improvements are identified from security tests and exercises",
+    "name": "Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties",
     "framework_text_summary": "Improvements are identified from security tests and exercises.",
     "rating": "attest",
     "checks": [],
@@ -398,6 +397,9 @@
     "source": "NIST Cybersecurity Framework 2.0 (NIST CSWP 29, February 2024), PR.AA-03. https://doi.org/10.6028/NIST.CSWP.29",
     "proposed_checks": [
       "condAccess"
+    ],
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
     ]
   },
   {
@@ -412,7 +414,7 @@
   },
   {
     "id": "PR.AA-05",
-    "name": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate least privilege and separation of duties",
+    "name": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",
     "framework_text_summary": "Least privilege and separation of duties.",
     "rating": "partial",
     "checks": [
@@ -453,7 +455,7 @@
   },
   {
     "id": "PR.AT-02",
-    "name": "Individuals in specialized roles are provided with awareness and training",
+    "name": "Individuals in specialized roles are provided with awareness and training so that they possess the knowledge and skills to perform relevant tasks with cybersecurity risks in mind",
     "framework_text_summary": "Individuals in specialized roles are provided with awareness and training.",
     "rating": "attest",
     "checks": [],

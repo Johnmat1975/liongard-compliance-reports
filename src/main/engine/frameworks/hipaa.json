@@ -459,7 +459,10 @@
     "tested": "Enabled accounts with admin rights in any inspected identity system, and whether each has MFA reported in every system it exists in (Identity & access \"Admins without MFA\"). MFA here is registration as reported by the source (for Microsoft 365, isMFARegistered, which needs Entra ID P1 and stays \"Enabled\" after MFA is switched off). Share of enabled people and admin accounts with MFA reported in every system they exist in. Pass at 98% or more, partial at 80% or more. Registration, not enforcement.",
     "gap": "Registration, not enforcement; only systems with an identity inspector.",
     "source": "45 CFR 164.312(d). https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C",
-    "required_or_addressable": "R"
+    "required_or_addressable": "R",
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
+    ]
   },
   {
     "id": "164.312(e)(2)(i)",

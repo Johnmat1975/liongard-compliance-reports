@@ -692,7 +692,10 @@
     "tested": "Enabled personal accounts that hold a top-level admin role (global admin, super admin, owner, domain admin) instead of a separate admin account. Enabled accounts with admin rights in any inspected identity system, and whether each has MFA reported in every system it exists in (Identity & access \"Admins without MFA\"). MFA here is registration as reported by the source (for Microsoft 365, isMFARegistered, which needs Entra ID P1 and stays \"Enabled\" after MFA is switched off).",
     "gap": "Top-level roles only.",
     "source": "ISO/IEC 27001:2022 Annex A, control 8.2 (titles as in ISO/IEC 27002:2022). https://www.iso.org/standard/27001 ; licensed text not reproduced, titles Unverified against a licensed copy.",
-    "theme": "Technological"
+    "theme": "Technological",
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
+    ]
   },
   {
     "id": "8.3",
@@ -728,7 +731,10 @@
     "tested": "Enabled accounts with admin rights in any inspected identity system, and whether each has MFA reported in every system it exists in (Identity & access \"Admins without MFA\"). MFA here is registration as reported by the source (for Microsoft 365, isMFARegistered, which needs Entra ID P1 and stays \"Enabled\" after MFA is switched off). Share of enabled people and admin accounts with MFA reported in every system they exist in. Pass at 98% or more, partial at 80% or more. Registration, not enforcement.",
     "gap": "Registration, not enforcement.",
     "source": "ISO/IEC 27001:2022 Annex A, control 8.5 (titles as in ISO/IEC 27002:2022). https://www.iso.org/standard/27001 ; licensed text not reproduced, titles Unverified against a licensed copy.",
-    "theme": "Technological"
+    "theme": "Technological",
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
+    ]
   },
   {
     "id": "8.6",

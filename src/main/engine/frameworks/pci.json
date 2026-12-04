@@ -5,10 +5,9 @@
     "framework_text_summary": "Network security controls (firewalls and equivalents) are defined, configured and maintained.",
     "rating": "partial",
     "checks": [
-      "hostFw",
-      "boundary"
+      "hostFw"
     ],
-    "tested": "Roll-up of 1.2.1 and 1.5.1.",
+    "tested": "Roll-up of 1.5.1 (host firewalls on agent-reporting Windows endpoints). 1.2.1 is answered by the client. Boundary firewall support, subscription, HA, health and warranty findings are not scored here.",
     "gap": "Rule-set review, CDE segmentation and inbound/outbound restriction are not tested. Liongard does not know which systems are in the cardholder data environment (CDE); results cover every system Liongard sees, which the QSA must reconcile to the CDE.",
     "source": "PCI DSS v4.0.1, Requirement 1. https://www.pcisecuritystandards.org/document_library/ (PCI DSS v4.0.1, June 2024). Wording paraphrased; exact text Unverified (licence click-through).",
     "level": "requirement"
@@ -17,12 +16,10 @@
     "id": "1.2.1",
     "name": "Configuration standards for NSC rule sets are defined, implemented and maintained",
     "framework_text_summary": "NSC configuration standards are defined, implemented and maintained.",
-    "rating": "partial",
-    "checks": [
-      "boundary"
-    ],
-    "tested": "Firewall inspectors that could be read, failed if any row is \"bad\" (for example support or security subscription expired, HA not configured, health errors, warranty ended). It does not read rules, admin exposure or admin credentials.",
-    "gap": "The check reads support, licence and health, not rule sets or configuration standards.",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing scored. Liongard does not read firewall rule sets or configuration standards.",
+    "gap": "The client confirms that configuration standards for network security control rule sets are defined, implemented and maintained. Boundary firewall support, licence, HA, health and warranty findings do not bear on this requirement and are not counted here. Liongard does not know which systems are in the cardholder data environment (CDE).",
     "source": "PCI DSS v4.0.1, Requirement 1.2.1. https://www.pcisecuritystandards.org/document_library/ (PCI DSS v4.0.1, June 2024). Wording paraphrased; exact text Unverified (licence click-through).",
     "proposed_checks": [
       "fwInboundDefault"
@@ -240,7 +237,10 @@
       "pwdPolicy",
       "lockout"
     ],
-    "level": "requirement"
+    "level": "requirement",
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
+    ]
   },
   {
     "id": "8.2.5",
@@ -282,7 +282,10 @@
     "gap": "Registration, not per-session enforcement; CDE unknown. Liongard does not know which systems are in the cardholder data environment (CDE); results cover every system Liongard sees, which the QSA must reconcile to the CDE.",
     "source": "PCI DSS v4.0.1, Requirement 8.4.1. https://www.pcisecuritystandards.org/document_library/ (PCI DSS v4.0.1, June 2024). Wording paraphrased; exact text Unverified (licence click-through).",
     "level": "sub",
-    "parent": "8"
+    "parent": "8",
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
+    ]
   },
   {
     "id": "8.4.2",
@@ -296,7 +299,10 @@
     "gap": "Measures MFA across all identities, which is a superset proxy; cannot show the CDE access path enforces it. Liongard does not know which systems are in the cardholder data environment (CDE); results cover every system Liongard sees, which the QSA must reconcile to the CDE.",
     "source": "PCI DSS v4.0.1, Requirement 8.4.2. https://www.pcisecuritystandards.org/document_library/ (PCI DSS v4.0.1, June 2024). Wording paraphrased; exact text Unverified (licence click-through).",
     "level": "sub",
-    "parent": "8"
+    "parent": "8",
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
+    ]
   },
   {
     "id": "8.4.3",
@@ -357,11 +363,10 @@
     "framework_text_summary": "Policy, risk analysis, inventory, awareness, third-party management, incident response.",
     "rating": "partial",
     "checks": [
-      "assets",
       "training"
     ],
-    "tested": "Roll-up of 12.5.1 and 12.6.3; the rest are policy questions.",
-    "gap": "Mostly attestation (12.1.1, 12.3.1, 12.8.1, 12.10.1 are on the page as questions).",
+    "tested": "Roll-up of 12.6.3; 12.5.1 is answered by the client and the rest are governance questions.",
+    "gap": "Mostly attestation (12.1.1, 12.3.1, 12.8.1 and 12.10.1 are governance questions in this report).",
     "source": "PCI DSS v4.0.1, Requirement 12. https://www.pcisecuritystandards.org/document_library/ (PCI DSS v4.0.1, June 2024). Wording paraphrased; exact text Unverified (licence click-through).",
     "level": "requirement"
   },
@@ -369,12 +374,12 @@
     "id": "12.3.4",
     "name": "Hardware and software technologies reviewed at least every 12 months",
     "framework_text_summary": "Technologies are reviewed for continued vendor support and end-of-life plans.",
-    "rating": "partial",
+    "rating": "attest",
     "checks": [
       "os"
     ],
-    "tested": "Every endpoint seen (managed and unmanaged) whose operating system is past its vendor end-of-support date.",
-    "gap": "OS end-of-support only; the review itself is an attestation. The page maps the OS check to 6.3.3 instead.",
+    "tested": "Supporting only: every endpoint seen (managed and unmanaged) whose operating system is past its vendor end-of-support date. It is input to the review; it does not show the review was done.",
+    "gap": "The review itself is an attestation: the client confirms that hardware and software technologies in use are reviewed at least every 12 months, including continued vendor support and end-of-life plans. Out-of-support endpoints Liongard sees are supporting input, not scored here. Liongard does not know which systems are in the cardholder data environment (CDE).",
     "source": "PCI DSS v4.0.1, Requirement 12.3.4. https://www.pcisecuritystandards.org/document_library/ (PCI DSS v4.0.1, June 2024). Wording paraphrased; exact text Unverified (licence click-through).",
     "level": "sub",
     "parent": "12"
@@ -383,12 +388,12 @@
     "id": "12.5.1",
     "name": "Inventory of system components in scope for PCI DSS maintained",
     "framework_text_summary": "Inventory of in-scope system components, with function/use, is maintained.",
-    "rating": "partial",
+    "rating": "attest",
     "checks": [
       "assets"
     ],
-    "tested": "Endpoints seen by discovery tools that have no RMM, EDR or Liongard agent.",
-    "gap": "Flags unmanaged devices; does not establish which components are in PCI scope.",
+    "tested": "Supporting only: the endpoints Liongard sees (managed and unmanaged), which shows an inventory source exists. Which components are in PCI scope, and whether the inventory is kept current, are not tested.",
+    "gap": "The client confirms the inventory of system components in PCI DSS scope. Unmanaged devices Liongard sees are listed as supporting evidence, not scored here.",
     "source": "PCI DSS v4.0.1, Requirement 12.5.1. https://www.pcisecuritystandards.org/document_library/ (PCI DSS v4.0.1, June 2024). Wording paraphrased; exact text Unverified (licence click-through).",
     "proposed_checks": [
       "assetInventory"

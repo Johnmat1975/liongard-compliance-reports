@@ -1,0 +1,197 @@
+[
+  {
+    "id": "AC.L1-b.1.i",
+    "name": "Only authorised users, processes and devices can access the systems",
+    "framework_text_summary": "Limit information system access to authorized users, processes acting on behalf of authorized users, or devices (including other information systems).",
+    "rating": "partial",
+    "checks": [
+      "stale",
+      "leavers",
+      "assets"
+    ],
+    "tested": "Enabled accounts that have not signed in for 90 days or are reported stale; disabled accounts still present in other tools; endpoints on the network with no RMM, EDR or agent.",
+    "gap": "Not tested: whether each account is authorised (there is no list of authorised users to compare with), service and process accounts, device authentication to the network (for example 802.1X), and systems that don’t report to Liongard. Liongard can’t tell which systems process Federal Contract Information (FCI); the client declares the assessment scope.",
+    "source": "FAR 52.204-21(b)(1)(i) (clause dated Nov 2021); CMMC identifier and NIST SP 800-171 r2 3.1.1 from 32 CFR 170.15(c)(1)(ii), Table 2. https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.204-21 and https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170 (both checked 4 Dec 2026, eCFR current to 2 Dec 2026)",
+    "theme": "AC",
+    "xref": "NIST SP 800-171 r2 3.1.1"
+  },
+  {
+    "id": "AC.L1-b.1.ii",
+    "name": "Users can only run the transactions and functions they are allowed to",
+    "framework_text_summary": "Limit information system access to the types of transactions and functions that authorized users are permitted to execute.",
+    "rating": "partial",
+    "checks": [
+      "adminAcct"
+    ],
+    "tested": "Whether top-level admin roles are held by everyday accounts, a sign that access isn’t limited to the functions each user needs.",
+    "gap": "Not tested: the contractor’s definition of what each role may do (3.1.2[a]), application and file-share permissions, and least privilege beyond admin roles.",
+    "source": "FAR 52.204-21(b)(1)(ii) (clause dated Nov 2021); CMMC identifier and NIST SP 800-171 r2 3.1.2 from 32 CFR 170.15(c)(1)(ii), Table 2. https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.204-21 and https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170 (both checked 4 Dec 2026, eCFR current to 2 Dec 2026)",
+    "theme": "AC",
+    "xref": "NIST SP 800-171 r2 3.1.2"
+  },
+  {
+    "id": "AC.L1-b.1.iii",
+    "name": "Connections to and use of external systems are verified and controlled",
+    "framework_text_summary": "Verify and control/limit connections to and use of external information systems.",
+    "rating": "not_assessed",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Personal devices, third-party and cloud systems used with FCI, and the rules for connecting to them are outside what Liongard reads.",
+    "source": "FAR 52.204-21(b)(1)(iii) (clause dated Nov 2021); CMMC identifier and NIST SP 800-171 r2 3.1.20 from 32 CFR 170.15(c)(1)(ii), Table 2. https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.204-21 and https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170 (both checked 4 Dec 2026, eCFR current to 2 Dec 2026)",
+    "theme": "AC",
+    "xref": "NIST SP 800-171 r2 3.1.20"
+  },
+  {
+    "id": "AC.L1-b.1.iv",
+    "name": "Information posted on public systems is controlled",
+    "framework_text_summary": "Control information posted or processed on publicly accessible information systems.",
+    "rating": "not_assessed",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Who may post to public websites and social media, and the review that keeps FCI off them, are processes Liongard can’t see.",
+    "source": "FAR 52.204-21(b)(1)(iv) (clause dated Nov 2021); CMMC identifier and NIST SP 800-171 r2 3.1.22 from 32 CFR 170.15(c)(1)(ii), Table 2. https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.204-21 and https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170 (both checked 4 Dec 2026, eCFR current to 2 Dec 2026)",
+    "theme": "AC",
+    "xref": "NIST SP 800-171 r2 3.1.22"
+  },
+  {
+    "id": "IA.L1-b.1.v",
+    "name": "Users, processes and devices are identified",
+    "framework_text_summary": "Identify information system users, processes acting on behalf of users, or devices.",
+    "rating": "not_assessed",
+    "checks": [],
+    "tested": "Nothing scored. Liongard’s device and identity inventories (listed in the evidence annex of a CIS or CSF report) can support 3.5.1[a] and [c], but don’t show that every user, process and device is identified. Unmanaged devices are judged under AC.L1-b.1.i, not here: a device a discovery tool lists is identified.",
+    "gap": "Shared or generic accounts, service and process identities, and devices that never appear to a discovery tool.",
+    "source": "FAR 52.204-21(b)(1)(v) (clause dated Nov 2021); CMMC identifier and NIST SP 800-171 r2 3.5.1 from 32 CFR 170.15(c)(1)(ii), Table 2. https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.204-21 and https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170 (both checked 4 Dec 2026, eCFR current to 2 Dec 2026)",
+    "theme": "IA",
+    "xref": "NIST SP 800-171 r2 3.5.1"
+  },
+  {
+    "id": "IA.L1-b.1.vi",
+    "name": "Identities are authenticated before access is allowed",
+    "framework_text_summary": "Authenticate (or verify) the identities of those users, processes, or devices, as a prerequisite to allowing access to organizational information systems.",
+    "rating": "not_assessed",
+    "checks": [],
+    "tested": "Nothing scored. Liongard reports MFA registration, but Level 1 does not require MFA, so MFA results are not used to judge this requirement.",
+    "gap": "Whether every system asks for a password or other authenticator before access, default passwords changed, and device authentication. Liongard’s MFA registration data (in a CIS or CSF report) shows which accounts use a second factor; Level 1 doesn’t require MFA, so it isn’t scored here.",
+    "source": "FAR 52.204-21(b)(1)(vi) (clause dated Nov 2021); CMMC identifier and NIST SP 800-171 r2 3.5.2 from 32 CFR 170.15(c)(1)(ii), Table 2. https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.204-21 and https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170 (both checked 4 Dec 2026, eCFR current to 2 Dec 2026)",
+    "theme": "IA",
+    "xref": "NIST SP 800-171 r2 3.5.2"
+  },
+  {
+    "id": "MP.L1-b.1.vii",
+    "name": "Media holding FCI is sanitised or destroyed before disposal or reuse",
+    "framework_text_summary": "Sanitize or destroy information system media containing Federal Contract Information before disposal or release for reuse.",
+    "rating": "not_assessed",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Disposal and reuse of disks, laptops, phones and paper is a process with records (for example certificates of destruction) that Liongard can’t see.",
+    "source": "FAR 52.204-21(b)(1)(vii) (clause dated Nov 2021); CMMC identifier and NIST SP 800-171 r2 3.8.3 from 32 CFR 170.15(c)(1)(ii), Table 2. https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.204-21 and https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170 (both checked 4 Dec 2026, eCFR current to 2 Dec 2026)",
+    "theme": "MP",
+    "xref": "NIST SP 800-171 r2 3.8.3"
+  },
+  {
+    "id": "PE.L1-b.1.viii",
+    "name": "Physical access to systems and equipment is limited to authorised people",
+    "framework_text_summary": "Limit physical access to organizational information systems, equipment, and the respective operating environments to authorized individuals.",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: physical access is controlled).",
+    "source": "FAR 52.204-21(b)(1)(viii) (clause dated Nov 2021); CMMC identifier and NIST SP 800-171 r2 3.10.1 from 32 CFR 170.15(c)(1)(ii), Table 2. https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.204-21 and https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170 (both checked 4 Dec 2026, eCFR current to 2 Dec 2026)",
+    "theme": "PE",
+    "xref": "NIST SP 800-171 r2 3.10.1"
+  },
+  {
+    "id": "PE.L1-b.1.ix",
+    "name": "Visitors are escorted and physical access is logged and controlled",
+    "framework_text_summary": "Escort visitors and monitor visitor activity; maintain audit logs of physical access; and control and manage physical access devices.",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: physical access is controlled), with the visitor log and key or badge records as evidence.",
+    "source": "FAR 52.204-21(b)(1)(ix) (clause dated Nov 2021); CMMC identifier and NIST SP 800-171 r2 3.10.3, 3.10.4, 3.10.5 from 32 CFR 170.15(c)(1)(ii), Table 2. https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.204-21 and https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170 (both checked 4 Dec 2026, eCFR current to 2 Dec 2026)",
+    "theme": "PE",
+    "xref": "NIST SP 800-171 r2 3.10.3, 3.10.4, 3.10.5"
+  },
+  {
+    "id": "SC.L1-b.1.x",
+    "name": "Communications are monitored, controlled and protected at the boundaries",
+    "framework_text_summary": "Monitor, control, and protect organizational communications (i.e., information transmitted or received by organizational information systems) at the external boundaries and key internal boundaries of the information systems.",
+    "rating": "partial",
+    "checks": [
+      "boundary"
+    ],
+    "tested": "Network devices Liongard inspects (firewalls, and also switches, access points and network monitors): critical findings such as expired security subscriptions or firmware. Firewall rules aren’t read.",
+    "gap": "Not tested: the firewall rules themselves, key internal boundaries, cloud network controls, and boundaries Liongard doesn’t inspect.",
+    "source": "FAR 52.204-21(b)(1)(x) (clause dated Nov 2021); CMMC identifier and NIST SP 800-171 r2 3.13.1 from 32 CFR 170.15(c)(1)(ii), Table 2. https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.204-21 and https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170 (both checked 4 Dec 2026, eCFR current to 2 Dec 2026)",
+    "theme": "SC",
+    "xref": "NIST SP 800-171 r2 3.13.1"
+  },
+  {
+    "id": "SC.L1-b.1.xi",
+    "name": "Public-facing systems are on separate subnetworks",
+    "framework_text_summary": "Implement subnetworks for publicly accessible system components that are physically or logically separated from internal networks.",
+    "rating": "not_assessed",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Network segmentation (DMZ or VLAN design) isn’t read from the inspectors. Confirm it from the network design; with no public-facing systems this requirement is NOT APPLICABLE, which counts as MET.",
+    "source": "FAR 52.204-21(b)(1)(xi) (clause dated Nov 2021); CMMC identifier and NIST SP 800-171 r2 3.13.5 from 32 CFR 170.15(c)(1)(ii), Table 2. https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.204-21 and https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170 (both checked 4 Dec 2026, eCFR current to 2 Dec 2026)",
+    "theme": "SC",
+    "xref": "NIST SP 800-171 r2 3.13.5"
+  },
+  {
+    "id": "SI.L1-b.1.xii",
+    "name": "System flaws are identified, reported and corrected in time",
+    "framework_text_summary": "Identify, report, and correct information and information system flaws in a timely manner.",
+    "rating": "partial",
+    "checks": [
+      "patch",
+      "os"
+    ],
+    "tested": "Windows updates waiting on agent-reporting endpoints, and devices on an operating system past end of support.",
+    "gap": "Not tested: application and firmware patching, macOS and Linux updates, how fast flaws are fixed (no severity or age is read), and vulnerability scanning.",
+    "source": "FAR 52.204-21(b)(1)(xii) (clause dated Nov 2021); CMMC identifier and NIST SP 800-171 r2 3.14.1 from 32 CFR 170.15(c)(1)(ii), Table 2. https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.204-21 and https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170 (both checked 4 Dec 2026, eCFR current to 2 Dec 2026)",
+    "theme": "SI",
+    "xref": "NIST SP 800-171 r2 3.14.1"
+  },
+  {
+    "id": "SI.L1-b.1.xiii",
+    "name": "Malicious code protection is in place",
+    "framework_text_summary": "Provide protection from malicious code at appropriate locations within organizational information systems.",
+    "rating": "partial",
+    "checks": [
+      "malware"
+    ],
+    "tested": "An EDR or active antivirus on each managed endpoint that reports protection data.",
+    "gap": "Not tested: email and web filtering, servers and endpoints that don’t report protection, and unmanaged endpoints.",
+    "source": "FAR 52.204-21(b)(1)(xiii) (clause dated Nov 2021); CMMC identifier and NIST SP 800-171 r2 3.14.2 from 32 CFR 170.15(c)(1)(ii), Table 2. https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.204-21 and https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170 (both checked 4 Dec 2026, eCFR current to 2 Dec 2026)",
+    "theme": "SI",
+    "xref": "NIST SP 800-171 r2 3.14.2"
+  },
+  {
+    "id": "SI.L1-b.1.xiv",
+    "name": "Malicious code protection is kept up to date",
+    "framework_text_summary": "Update malicious code protection mechanisms when new releases are available.",
+    "rating": "not_assessed",
+    "checks": [],
+    "tested": "Nothing scored. Liongard’s Windows agent reports Microsoft Defender’s signatures-out-of-date flag, but no check uses it yet.",
+    "gap": "Signature and engine currency of every anti-malware product on in-scope endpoints.",
+    "source": "FAR 52.204-21(b)(1)(xiv) (clause dated Nov 2021); CMMC identifier and NIST SP 800-171 r2 3.14.4 from 32 CFR 170.15(c)(1)(ii), Table 2. https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.204-21 and https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170 (both checked 4 Dec 2026, eCFR current to 2 Dec 2026)",
+    "theme": "SI",
+    "xref": "NIST SP 800-171 r2 3.14.4"
+  },
+  {
+    "id": "SI.L1-b.1.xv",
+    "name": "Systems are scanned periodically and files from outside are scanned in real time",
+    "framework_text_summary": "Perform periodic scans of the information system and real-time scans of files from external sources as files are downloaded, opened, or executed.",
+    "rating": "partial",
+    "checks": [
+      "malware"
+    ],
+    "tested": "An anti-malware product reported on each managed endpoint that reports protection data, and Microsoft Defender’s real-time protection not reported off. Real-time status of third-party products isn’t read.",
+    "gap": "Not tested: the defined scan frequency (3.14.5[a]), evidence that scans ran (3.14.5[b]), and scanning on endpoints that don’t report protection.",
+    "source": "FAR 52.204-21(b)(1)(xv) (clause dated Nov 2021); CMMC identifier and NIST SP 800-171 r2 3.14.5 from 32 CFR 170.15(c)(1)(ii), Table 2. https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.204-21 and https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170 (both checked 4 Dec 2026, eCFR current to 2 Dec 2026)",
+    "theme": "SI",
+    "xref": "NIST SP 800-171 r2 3.14.5"
+  }
+]

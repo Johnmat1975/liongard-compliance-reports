@@ -3,12 +3,12 @@
     "id": "1.1",
     "name": "Establish and Maintain Detailed Enterprise Asset Inventory",
     "framework_text_summary": "Maintain an accurate, detailed inventory of all enterprise assets that store or process data; review twice a year.",
-    "rating": "partial",
+    "rating": "attest",
     "checks": [
       "assets"
     ],
-    "tested": "Endpoints seen by discovery tools that have no RMM, EDR or Liongard agent.",
-    "gap": "The check tests unmanaged devices, not the inventory. Liongard's Asset Inventory (union of endpoint, RMM and discovery sources) is the inventory itself but its completeness and review are not tested.",
+    "tested": "Supporting only: the endpoints Liongard sees (managed and unmanaged), which shows an inventory source exists. Its completeness and review are not tested, so the client confirms them.",
+    "gap": "Unmanaged devices are scored under 1.2 (unauthorised assets), not here. Liongard's Asset Inventory (endpoint, RMM and discovery sources together) is an inventory, but its completeness and review are not tested.",
     "source": "CIS Critical Security Controls v8.1 (June 2024), Safeguard 1.1, IG1. https://www.cisecurity.org/controls/v8-1",
     "proposed_checks": [
       "assetInventory"
@@ -317,6 +317,9 @@
     "source": "CIS Critical Security Controls v8.1 (June 2024), Safeguard 6.3, IG1. https://www.cisecurity.org/controls/v8-1",
     "proposed_checks": [
       "condAccess"
+    ],
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
     ]
   },
   {
@@ -346,6 +349,9 @@
     "source": "CIS Critical Security Controls v8.1 (June 2024), Safeguard 6.5, IG1. https://www.cisecurity.org/controls/v8-1",
     "proposed_checks": [
       "fwAdminMfa"
+    ],
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
     ]
   },
   {
@@ -464,12 +470,12 @@
     "id": "10.1",
     "name": "Deploy and Maintain Anti-Malware Software",
     "framework_text_summary": "Deploy and maintain anti-malware software on all enterprise assets.",
-    "rating": "full",
+    "rating": "partial",
     "checks": [
       "malware"
     ],
     "tested": "Managed endpoints (Windows agent, RMM or EDR seen) with an EDR product reported, or Microsoft Defender antivirus and real-time protection on. Fails on any endpoint where protection is off or absent.",
-    "gap": "Population: managed Windows endpoints; macOS and Linux not tested. The page also maps edrAll here, which double-counts one fact and fails devices that have compliant AV.",
+    "gap": "Managed Windows endpoints only; macOS, Linux, mobile and unmanaged devices not tested.",
     "source": "CIS Critical Security Controls v8.1 (June 2024), Safeguard 10.1, IG1. https://www.cisecurity.org/controls/v8-1",
     "proposed_checks": [
       "macAv"

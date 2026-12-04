@@ -45,6 +45,9 @@
     "source": "ASD Essential Eight Maturity Model (November 2023), Maturity Level One, \"Multi-factor authentication\". https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model ; ML1 thresholds paraphrased from memory, Unverified against the current model text.",
     "proposed_checks": [
       "condAccess"
+    ],
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
     ]
   },
   {

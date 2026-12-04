@@ -12,6 +12,9 @@
     "source": "No single standard. Items reflect controls commonly asked in SMB cyber insurance applications and broker guidance (for example Marsh McLennan, \"Cyber hygiene: 12 key controls\"). Insurer wording varies; Unverified against any specific carrier form.",
     "proposed_checks": [
       "condAccess"
+    ],
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
     ]
   },
   {
@@ -42,6 +45,9 @@
     "source": "No single standard. Items reflect controls commonly asked in SMB cyber insurance applications and broker guidance (for example Marsh McLennan, \"Cyber hygiene: 12 key controls\"). Insurer wording varies; Unverified against any specific carrier form.",
     "proposed_checks": [
       "fwAdminMfa"
+    ],
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
     ]
   },
   {
@@ -60,12 +66,12 @@
     "id": "INS-05",
     "name": "Anti-malware on every endpoint",
     "framework_text_summary": "Is anti-virus/anti-malware active on all endpoints?",
-    "rating": "full",
+    "rating": "partial",
     "checks": [
       "malware"
     ],
     "tested": "Managed endpoints (Windows agent, RMM or EDR seen) with an EDR product reported, or Microsoft Defender antivirus and real-time protection on. Fails on any endpoint where protection is off or absent.",
-    "gap": "Windows managed endpoints only.",
+    "gap": "Managed Windows endpoints only; macOS, Linux, mobile and unmanaged devices not tested.",
     "source": "No single standard. Items reflect controls commonly asked in SMB cyber insurance applications and broker guidance (for example Marsh McLennan, \"Cyber hygiene: 12 key controls\"). Insurer wording varies; Unverified against any specific carrier form."
   },
   {
@@ -115,12 +121,12 @@
     "id": "INS-09",
     "name": "Email authentication (SPF, DKIM, DMARC)",
     "framework_text_summary": "Are SPF, DKIM and DMARC configured?",
-    "rating": "full",
+    "rating": "partial",
     "checks": [
       "dmarc"
     ],
     "tested": "Inspected domains that are spoofable (no enforcing DMARC or failing SPF for sending domains; no reject policy and -all SPF for non-sending domains).",
-    "gap": "Only domains with an Internet Domain/DNS inspector.",
+    "gap": "DKIM not tested. Only domains with an Internet Domain/DNS inspector are checked.",
     "source": "No single standard. Items reflect controls commonly asked in SMB cyber insurance applications and broker guidance (for example Marsh McLennan, \"Cyber hygiene: 12 key controls\"). Insurer wording varies; Unverified against any specific carrier form."
   },
   {

@@ -1,0 +1,396 @@
+[
+  {
+    "id": "CC1.1",
+    "name": "Commitment to integrity and ethical values",
+    "framework_text_summary": "",
+    "rating": "not_assessed",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Integrity and ethical values are shown by a code of conduct and how it is enforced, which Liongard can’t see. An information security policy is not a code of conduct.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC1.1. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC1"
+  },
+  {
+    "id": "CC1.2",
+    "name": "Board independence and oversight of internal control",
+    "framework_text_summary": "",
+    "rating": "not_assessed",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Governance structure and board oversight are outside what Liongard sees.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC1.2. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC1"
+  },
+  {
+    "id": "CC1.3",
+    "name": "Structures, reporting lines and responsibilities set by management",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: a named person is responsible for information security).",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC1.3. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC1"
+  },
+  {
+    "id": "CC1.4",
+    "name": "Attracting, developing and keeping competent people",
+    "framework_text_summary": "",
+    "rating": "not_assessed",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Hiring, background checks and competence are HR processes. Security awareness training is shown under CC2.2.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC1.4. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC1"
+  },
+  {
+    "id": "CC1.5",
+    "name": "People held accountable for their internal control responsibilities",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: a named person is responsible for information security).",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC1.5. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC1"
+  },
+  {
+    "id": "CC2.1",
+    "name": "Relevant, quality information is used to support internal control",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: data is inventoried and classified; the systems in scope are declared).",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC2.1. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC2"
+  },
+  {
+    "id": "CC2.2",
+    "name": "Security information and responsibilities are communicated internally",
+    "framework_text_summary": "",
+    "rating": "partial",
+    "checks": [
+      "training"
+    ],
+    "tested": "Security awareness training enrolment for licensed users, where a training platform (for example KnowBe4) reports to Liongard.",
+    "gap": "Not tested: policy acknowledgement, internal communication of responsibilities and how security issues are reported internally.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC2.2. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC2"
+  },
+  {
+    "id": "CC2.3",
+    "name": "Relevant matters are communicated with external parties",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: a breach notification process is in place), with customer and supplier commitments as evidence.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC2.3. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC2"
+  },
+  {
+    "id": "CC3.1",
+    "name": "Objectives are specified clearly enough to identify risks",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: a risk assessment was done in the last 12 months), with the documented objectives (service commitments and system requirements) it was based on.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC3.1. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC3"
+  },
+  {
+    "id": "CC3.2",
+    "name": "Risks to objectives are identified and analysed",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: a risk assessment was done in the last 12 months).",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC3.2. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC3"
+  },
+  {
+    "id": "CC3.3",
+    "name": "The potential for fraud is considered when assessing risk",
+    "framework_text_summary": "",
+    "rating": "not_assessed",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Fraud risk assessment is outside what Liongard sees.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC3.3. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC3"
+  },
+  {
+    "id": "CC3.4",
+    "name": "Changes that could affect internal control are identified and assessed",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: a risk assessment was done in the last 12 months), with the record of how significant business, leadership and technology changes were assessed.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC3.4. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC3"
+  },
+  {
+    "id": "CC4.1",
+    "name": "Internal control is evaluated through ongoing or separate evaluations",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: vulnerability scanning and penetration testing are done), with internal audit or control reviews as evidence.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC4.1. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC4"
+  },
+  {
+    "id": "CC4.2",
+    "name": "Control deficiencies are evaluated and communicated in time",
+    "framework_text_summary": "",
+    "rating": "not_assessed",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "How deficiencies are tracked and reported to management is a process Liongard can’t see.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC4.2. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC4"
+  },
+  {
+    "id": "CC5.1",
+    "name": "Control activities are selected and developed to reduce risk",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: an approved information security policy).",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC5.1. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC5"
+  },
+  {
+    "id": "CC5.2",
+    "name": "General controls over technology are selected and developed",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: an approved information security policy). The technical controls themselves are shown under CC6 to CC8.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC5.2. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC5"
+  },
+  {
+    "id": "CC5.3",
+    "name": "Control activities are deployed through policies and procedures",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: an approved information security policy).",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC5.3. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC5"
+  },
+  {
+    "id": "CC6.1",
+    "name": "Logical access security over information assets",
+    "framework_text_summary": "",
+    "rating": "partial",
+    "checks": [
+      "assets",
+      "privMfa",
+      "encrypt"
+    ],
+    "tested": "Endpoints with no RMM, EDR or agent (the asset inventory), MFA on every account with admin rights, and no open BitLocker alert or tool reporting disk encryption off on Windows endpoints with the Liongard agent (encryption status itself isn’t read).",
+    "gap": "Not tested: access control in applications and databases, network segmentation, macOS FileVault and endpoints without the agent, encryption of servers, databases and cloud storage, and key management. MFA is read as registration, not enforcement.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC6.1. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC6",
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
+    ]
+  },
+  {
+    "id": "CC6.2",
+    "name": "Users are registered, authorised and removed",
+    "framework_text_summary": "",
+    "rating": "partial",
+    "checks": [
+      "leavers",
+      "stale"
+    ],
+    "tested": "Disabled accounts still present in other tools, and enabled accounts unused for 90 days or more.",
+    "gap": "Not tested: the approval records for new access, and how quickly leavers are removed (no leaver dates are read).",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC6.2. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC6"
+  },
+  {
+    "id": "CC6.3",
+    "name": "Access is granted, changed and removed by role, with least privilege",
+    "framework_text_summary": "",
+    "rating": "partial",
+    "checks": [
+      "adminAcct"
+    ],
+    "tested": "Whether top-level admin roles sit on dedicated admin accounts.",
+    "gap": "Not tested: role design, segregation of duties, and periodic access reviews.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC6.3. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC6"
+  },
+  {
+    "id": "CC6.4",
+    "name": "Physical access to facilities and assets is restricted",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: physical access is controlled). For hosted systems the provider’s physical controls are usually carved out of the examination; the client reviews the provider’s SOC report (see CC9.2).",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC6.4. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC6"
+  },
+  {
+    "id": "CC6.5",
+    "name": "Protections stay on assets until their data can no longer be read or recovered",
+    "framework_text_summary": "",
+    "rating": "not_assessed",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Secure disposal of equipment and media is a process with records Liongard can’t see.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC6.5. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC6"
+  },
+  {
+    "id": "CC6.6",
+    "name": "Protection against threats from outside the system boundary",
+    "framework_text_summary": "",
+    "rating": "partial",
+    "checks": [
+      "boundary",
+      "mfa"
+    ],
+    "tested": "Network devices Liongard inspects (firewalls, and also switches, access points and network monitors): critical findings such as expired security subscriptions or firmware; and MFA for every person. Firewall rules aren’t read. Email anti-spoofing (SPF, DKIM, DMARC) protects recipients of the client’s mail rather than the system boundary, so it isn’t scored here.",
+    "gap": "Not tested: firewall rules, remote access design, web application protection, and external attack surface. MFA is read as registration, not enforcement.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC6.6. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC6",
+    "caveats": [
+      "MFA is read as registration reported by each source, not enforcement: Conditional Access and security defaults are not read."
+    ]
+  },
+  {
+    "id": "CC6.7",
+    "name": "Movement and removal of information is restricted and protected",
+    "framework_text_summary": "",
+    "rating": "partial",
+    "checks": [
+      "encrypt"
+    ],
+    "tested": "No open BitLocker alert, and no tool reporting disk encryption off, on Windows endpoints with the Liongard agent. Encryption status itself isn’t read.",
+    "gap": "Not tested: macOS FileVault and endpoints without the agent, encryption in transit (TLS, VPN), email encryption, data loss prevention, and removable media controls.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC6.7. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC6"
+  },
+  {
+    "id": "CC6.8",
+    "name": "Unauthorised or malicious software is prevented or detected",
+    "framework_text_summary": "",
+    "rating": "partial",
+    "checks": [
+      "malware"
+    ],
+    "tested": "An EDR or active antivirus on each managed endpoint that reports protection data.",
+    "gap": "Not tested: application allow-listing, software installation rights, and endpoints that don’t report protection.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC6.8. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC6"
+  },
+  {
+    "id": "CC7.1",
+    "name": "Configuration changes and new vulnerabilities are detected",
+    "framework_text_summary": "",
+    "rating": "partial",
+    "checks": [
+      "patch",
+      "os"
+    ],
+    "tested": "Windows updates waiting on agent-reporting endpoints, and operating systems past end of support.",
+    "gap": "Not tested: configuration baselines and change detection, vulnerability scanning results, and application patching.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC7.1. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC7"
+  },
+  {
+    "id": "CC7.2",
+    "name": "System components are monitored for anomalies",
+    "framework_text_summary": "",
+    "rating": "partial",
+    "checks": [
+      "edrAll"
+    ],
+    "tested": "An EDR sensor on every managed endpoint.",
+    "gap": "Not tested: log collection and review, SIEM or alert monitoring, and whether anyone acts on alerts.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC7.2. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC7"
+  },
+  {
+    "id": "CC7.3",
+    "name": "Security events are evaluated to decide whether they are incidents",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: an incident response plan is written and tested).",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC7.3. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC7"
+  },
+  {
+    "id": "CC7.4",
+    "name": "Security incidents are responded to under a defined programme",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: an incident response plan is written and tested).",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC7.4. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC7"
+  },
+  {
+    "id": "CC7.5",
+    "name": "Recovery from security incidents",
+    "framework_text_summary": "",
+    "rating": "partial",
+    "checks": [
+      "backup"
+    ],
+    "tested": "Backup systems reporting to Liongard, and failed or warning backup jobs in their data.",
+    "gap": "Not tested: restore testing (asked as a statement under CC9.1), recovery plans and lessons learned. Backup and recovery are also covered by the Availability criteria (A1.2, A1.3), which are not in this pack.",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC7.5. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC7"
+  },
+  {
+    "id": "CC8.1",
+    "name": "Changes to systems are authorised, tested, approved and implemented",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: changes to systems are approved and recorded).",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC8.1. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC8"
+  },
+  {
+    "id": "CC9.1",
+    "name": "Risks from business disruption are identified and mitigated",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: a risk assessment was done; restoring from backup has been tested).",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC9.1. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC9"
+  },
+  {
+    "id": "CC9.2",
+    "name": "Risks from vendors and business partners are assessed and managed",
+    "framework_text_summary": "",
+    "rating": "attest",
+    "checks": [],
+    "tested": "Nothing technical.",
+    "gap": "Recorded as a statement (governance: suppliers’ security risk is reviewed).",
+    "source": "AICPA Trust Services Criteria (2017, with revised points of focus, 2022), CC9.2. Names here are paraphrased; the licensed AICPA text is not reproduced. https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022 (checked 4 Dec 2026)",
+    "theme": "CC9"
+  }
+]
