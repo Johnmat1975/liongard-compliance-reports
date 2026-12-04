@@ -1140,7 +1140,7 @@
   },
   "model.cov.warnLow": "Liongard prüft heute **{achieved}** der **{total}** {unit} in {name} teilweise. Die meisten Ergebnisse hier benötigen eine Erklärung, einen Prüfer oder eine andere Quelle.",
   "model.cov.warnNone": "Nur Nachweisbereitschaft: Liongard hat noch keine aktuellen Nachweise für {name}. Binden Sie die in diesem Bericht aufgeführten Quellen an, bevor Sie ihn für {name} verwenden.",
-  "model.cov.tile": "{name}: {unit} außerhalb dessen, was Liongard überwacht. {statement} benötigen Ihre Erklärung, {other} den Prüfer oder eine andere Quelle.",
+  "model.cov.tile": "{name}: {unit} außerhalb dessen, was Liongard überwacht. {statement} benötigen Ihre Erklärung, {other} Nachweise aus einer anderen Quelle.",
   "model.readiness.title": "Nachweisbereitschaft: {name}",
   "model.vocab.notEvidenced": "Hier nicht nachgewiesen: Der Kunde muss antworten",
   "model.ask.other": {
@@ -1489,5 +1489,7 @@
   "annex.csv.launchpointId": "Liongard-Launchpoint-ID",
   "annex.csv.sourceSystemIds": "IDs der meldenden Systeme",
   "annex.csv.snapshotId": "ID der Momentaufnahme der Nachweise",
-  "annex.csv.annexSha256": "SHA-256 des Anhangs"
+  "annex.csv.annexSha256": "SHA-256 des Anhangs",
+  "pack.cmmc-l1.notOfficial": "Auf die Begriffe von CMMC Level 1 abgebildet. Weder eine CMMC-Selbstbewertung noch ein SPRS-Score oder eine Konformitätserklärung (Affirmation).",
+  "pack.soc2.notOfficial": "Auf die Begriffe der AICPA Trust Services Criteria abgebildet. Weder ein SOC-2-Bericht noch eine Systembeschreibung oder das Urteil eines CPA."
 }

@@ -1146,7 +1146,7 @@
   },
   "model.cov.warnLow": "Liongard toetst vandaag **{achieved}** van de **{total}** {unit} in {name} gedeeltelijk. De meeste resultaten hier vereisen een verklaring, een beoordelaar of een andere bron.",
   "model.cov.warnNone": "Alleen gereedheid van bewijs: Liongard heeft nog geen actueel bewijs voor {name}. Koppel de bronnen die in dit rapport worden genoemd voordat u het voor {name} gebruikt.",
-  "model.cov.tile": "{name}: {unit} vallen buiten wat Liongard bewaakt. {statement} hebben uw verklaring nodig, {other} de beoordelaar of een andere bron.",
+  "model.cov.tile": "{name}: {unit} vallen buiten wat Liongard bewaakt. {statement} hebben uw verklaring nodig, {other} bewijs uit een andere bron.",
   "model.readiness.title": "Gereedheid van bewijs: {name}",
   "model.vocab.notEvidenced": "Hier niet aangetoond: de klant moet antwoorden",
   "model.ask.other": {
@@ -1495,5 +1495,7 @@
   "annex.csv.launchpointId": "Liongard-launchpoint-ID",
   "annex.csv.sourceSystemIds": "ID’s van rapporterende systemen",
   "annex.csv.snapshotId": "ID van de momentopname van het bewijs",
-  "annex.csv.annexSha256": "SHA-256 van de bijlage"
+  "annex.csv.annexSha256": "SHA-256 van de bijlage",
+  "pack.cmmc-l1.notOfficial": "Afgestemd op de termen van CMMC Level 1. Geen CMMC-zelfbeoordeling, SPRS-score of bevestiging van naleving.",
+  "pack.soc2.notOfficial": "Afgestemd op de termen van de AICPA Trust Services Criteria. Geen SOC 2-rapport, systeembeschrijving of oordeel van een CPA."
 }

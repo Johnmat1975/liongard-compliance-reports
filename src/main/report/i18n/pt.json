@@ -1135,7 +1135,7 @@
   },
   "model.cov.warnLow": "Atualmente, a Liongard testa em parte **{achieved}** de **{total}** {unit} de {name}. A maioria dos resultados aqui apresentados precisa de uma declaração, de um avaliador ou de outra fonte.",
   "model.cov.warnNone": "Apenas prontidão das evidências: a Liongard ainda não tem evidências atuais para {name}. Ligue as fontes indicadas neste relatório antes de o utilizar para {name}.",
-  "model.cov.tile": "{name}: {unit} fora do que a Liongard monitoriza. {statement} precisam da sua declaração, {other} do avaliador ou de outra fonte.",
+  "model.cov.tile": "{name}: {unit} fora do que a Liongard monitoriza. {statement} precisam da sua declaração, {other} de evidências de outra fonte.",
   "model.readiness.title": "Prontidão das evidências: {name}",
   "model.vocab.notEvidenced": "Sem evidências aqui: o cliente tem de responder",
   "model.ask.other": {
@@ -1484,5 +1484,7 @@
   "annex.csv.launchpointId": "ID de launchpoint Liongard",
   "annex.csv.sourceSystemIds": "IDs dos sistemas de origem",
   "annex.csv.snapshotId": "ID do instantâneo das evidências",
-  "annex.csv.annexSha256": "SHA-256 do anexo"
+  "annex.csv.annexSha256": "SHA-256 do anexo",
+  "pack.cmmc-l1.notOfficial": "Mapeado para os termos do CMMC Level 1. Não é uma autoavaliação CMMC, uma pontuação SPRS nem uma afirmação de conformidade.",
+  "pack.soc2.notOfficial": "Mapeado para os termos dos AICPA Trust Services Criteria. Não é um relatório SOC 2, uma descrição do sistema nem a opinião de um CPA."
 }

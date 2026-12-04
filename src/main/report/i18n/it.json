@@ -1138,7 +1138,7 @@
   },
   "model.cov.warnLow": "Oggi Liongard verifica in parte **{achieved}** su **{total}** {unit} di {name}. La maggior parte degli esiti qui riportati richiede una dichiarazione, un assessor o un'altra fonte.",
   "model.cov.warnNone": "Solo preparazione delle evidenze: Liongard non dispone ancora di evidenze aggiornate per {name}. Collegate le fonti elencate nel presente rapporto prima di utilizzarlo per {name}.",
-  "model.cov.tile": "{name}: {unit} al di fuori di ciò che Liongard monitora. {statement} richiedono la vostra dichiarazione, {other} l'assessor o un'altra fonte.",
+  "model.cov.tile": "{name}: {unit} al di fuori di ciò che Liongard monitora. {statement} richiedono la vostra dichiarazione, {other} prove da un'altra fonte.",
   "model.readiness.title": "Preparazione delle evidenze: {name}",
   "model.vocab.notEvidenced": "Nessuna evidenza qui: il cliente deve rispondere",
   "model.ask.other": {
@@ -1487,5 +1487,7 @@
   "annex.csv.launchpointId": "ID launchpoint Liongard",
   "annex.csv.sourceSystemIds": "ID dei sistemi di provenienza",
   "annex.csv.snapshotId": "ID istantanea delle evidenze",
-  "annex.csv.annexSha256": "SHA-256 dell'allegato"
+  "annex.csv.annexSha256": "SHA-256 dell'allegato",
+  "pack.cmmc-l1.notOfficial": "Ricondotto ai termini di CMMC Level 1. Non è un'autovalutazione CMMC, un punteggio SPRS o un'affermazione di conformità.",
+  "pack.soc2.notOfficial": "Ricondotto ai termini degli AICPA Trust Services Criteria. Non è un report SOC 2, una descrizione del sistema o il giudizio di un CPA."
 }

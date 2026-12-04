@@ -1075,7 +1075,7 @@
   },
   "model.cov.warnLow": "現在Liongardが部分的に検査しているのは、{name}の{unit} **{total}**件中**{achieved}**件です。ここでの結果の大半は、申告、評価者、または別の情報源を必要とします。",
   "model.cov.warnNone": "証跡の準備状況のみ：Liongardには{name}の最新の証跡がまだありません。{name}に本レポートを使用する前に、本レポートに記載の情報源を接続してください。",
-  "model.cov.tile": "Liongardの監視範囲外にある{name}の{unit}。{statement}件は貴社の申告が、{other}件は評価者または別の情報源が必要です。",
+  "model.cov.tile": "Liongardの監視範囲外にある{name}の{unit}。{statement}件は貴社の申告が、{other}件は別の情報源からの証拠が必要です。",
   "model.readiness.title": "証跡の準備状況：{name}",
   "model.vocab.notEvidenced": "ここでは証明されていません：クライアントの回答が必要",
   "model.ask.other": {
@@ -1407,5 +1407,7 @@
   "annex.csv.launchpointId": "LiongardローンチポイントID",
   "annex.csv.sourceSystemIds": "報告元システムID",
   "annex.csv.snapshotId": "証跡のスナップショットID",
-  "annex.csv.annexSha256": "付録のSHA-256"
+  "annex.csv.annexSha256": "付録のSHA-256",
+  "pack.cmmc-l1.notOfficial": "CMMC Level 1の用語に対応付けたものです。CMMC自己評価、SPRSスコア、または準拠の確認（affirmation）ではありません。",
+  "pack.soc2.notOfficial": "AICPA Trust Services Criteriaの用語に対応付けたものです。SOC 2報告書、システムの記述書、またはCPAの意見ではありません。"
 }

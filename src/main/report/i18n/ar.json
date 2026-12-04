@@ -1327,7 +1327,7 @@
   },
   "model.cov.warnLow": "يختبر Liongard اليوم جزئيًا **{achieved}** من أصل **{total}** {unit} في {name}. ومعظم النتائج هنا تحتاج إلى إقرار أو مُقيِّم أو مصدر آخر.",
   "model.cov.warnNone": "جاهزية الأدلة فقط: ليس لدى Liongard بعدُ أدلة حديثة لـ {name}. اربطوا المصادر المذكورة في هذا التقرير قبل استخدامه لـ {name}.",
-  "model.cov.tile": "{name}: {unit} خارج نطاق ما يراقبه Liongard. {statement} تحتاج إلى إقراركم، و{other} تحتاج إلى المُقيِّم أو مصدر آخر.",
+  "model.cov.tile": "{name}: {unit} خارج نطاق ما يراقبه Liongard. {statement} تحتاج إلى إقراركم، و{other} تحتاج إلى أدلة من مصدر آخر.",
   "model.readiness.title": "جاهزية الأدلة: {name}",
   "model.vocab.notEvidenced": "غير مُثبت هنا: على العميل أن يجيب",
   "model.ask.other": {
@@ -1693,5 +1693,7 @@
   "annex.csv.launchpointId": "معرّف نقطة الإطلاق في Liongard",
   "annex.csv.sourceSystemIds": "معرّفات الأنظمة المُبلِّغة",
   "annex.csv.snapshotId": "معرّف لقطة الأدلة",
-  "annex.csv.annexSha256": "قيمة SHA-256 للملحق"
+  "annex.csv.annexSha256": "قيمة SHA-256 للملحق",
+  "pack.cmmc-l1.notOfficial": "مُواءَم مع مصطلحات CMMC Level 1. وليس تقييمًا ذاتيًا لـ CMMC ولا درجة SPRS ولا إقرارًا بالامتثال.",
+  "pack.soc2.notOfficial": "مُواءَم مع مصطلحات AICPA Trust Services Criteria. وليس تقرير SOC 2 ولا وصفًا للنظام ولا رأي محاسب قانوني (CPA)."
 }

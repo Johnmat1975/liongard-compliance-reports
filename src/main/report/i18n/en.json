@@ -1128,7 +1128,7 @@
   },
   "model.cov.warnLow": "Liongard tests part of **{achieved}** of the **{total}** {unit} in {name} today. Most results here need a statement, an assessor or another source.",
   "model.cov.warnNone": "Evidence readiness only: Liongard has no current evidence for {name} yet. Connect the sources listed in this report before using it for {name}.",
-  "model.cov.tile": "{name} {unit} are outside what Liongard monitors. {statement} need your statement, {other} need the assessor or another source.",
+  "model.cov.tile": "{name} {unit} are outside what Liongard monitors. {statement} need your statement, {other} need evidence from another source.",
   "model.readiness.title": "Evidence readiness: {name}",
   "model.vocab.notEvidenced": "Not evidenced here: the client must answer",
   "model.ask.other": {
@@ -1477,5 +1477,7 @@
   "annex.csv.launchpointId": "Liongard launchpoint ID",
   "annex.csv.sourceSystemIds": "Reporting system IDs",
   "annex.csv.snapshotId": "Evidence snapshot ID",
-  "annex.csv.annexSha256": "Annex SHA-256"
+  "annex.csv.annexSha256": "Annex SHA-256",
+  "pack.cmmc-l1.notOfficial": "Mapped to CMMC Level 1 terms. Not a CMMC self-assessment, an SPRS score or an affirmation of compliance.",
+  "pack.soc2.notOfficial": "Mapped to AICPA Trust Services Criteria terms. Not a SOC 2 report, a description of the system or a CPA’s opinion."
 }
