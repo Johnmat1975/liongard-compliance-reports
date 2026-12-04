@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "id": "soc2",
+  "key": "SOC2",
+  "name": "SOC 2 readiness (Security)",
+  "edition": "AICPA Trust Services Criteria (2017, revised points of focus 2022): Security, the Common Criteria CC1 to CC9",
+  "version": "2026.12",
+  "effective": "2022-10-31",
+  "reviewBy": "2027-02-01",
+  "regions": [
+    "US",
+    "UK",
+    "EU",
+    "AU",
+    "ZA",
+    "Other"
+  ],
+  "verticals": [
+    "any"
+  ],
+  "unit": "criteria",
+  "assessor": "an independent CPA firm, in a SOC 2 examination",
+  "note": "The 33 Common Criteria (the Security category), which apply in every SOC 2 examination whichever categories are in scope. The Availability, Confidentiality, Processing Integrity and Privacy criteria are not in this pack.",
+  "lead": "SOC 2 is an examination by a CPA firm of the service organisation’s own description of its system and the controls it chose. Most of the Common Criteria are about governance, risk and process. Liongard shows the state of some technical controls on the systems that report to it, at one point in time; the rest are recorded as statements. The criteria are applied to the client’s service commitments and system requirements. Where the MSP runs controls (patching, EDR, backups), the MSP is usually a subservice organisation, and the auditor will ask for its SOC report or test its controls.",
+  "banner": "The AICPA has exposed proposed 2027 Trust Services Criteria (announced 28 Oct 2026; comments to 15 Jan 2027). If approved they apply to SOC 2 engagements beginning on or after 31 Dec 2027, with early adoption allowed. The draft consolidates and renumbers the Common Criteria, so this pack’s CC references will change. This pack uses the 2017 criteria (revised points of focus, 2022), which apply to current engagements.",
+  "scope": "A readiness view only. It does not describe the system or set its boundaries (the service organisation does), does not test how controls operated over a period (a Type 2 examination does), and covers only the Security category. It is not a SOC 2 report or a CPA’s opinion. Liongard can’t tell which systems are inside the SOC 2 system boundary; the client declares that.",
+  "groups": {
+    "CC1": "CC1 · Control environment",
+    "CC2": "CC2 · Communication and information",
+    "CC3": "CC3 · Risk assessment",
+    "CC4": "CC4 · Monitoring activities",
+    "CC5": "CC5 · Control activities",
+    "CC6": "CC6 · Logical and physical access",
+    "CC7": "CC7 · System operations",
+    "CC8": "CC8 · Change management",
+    "CC9": "CC9 · Risk mitigation"
+  },
+  "strict": [],
+  "report": {
+    "view": "table",
+    "rowNoun": "Criterion",
+    "notOfficial": "Mapped to AICPA Trust Services Criteria terms. Not a SOC 2 report, a description of the system or a CPA’s opinion.",
+    "disclaimers": [
+      "Only a SOC 2 examination by an independent CPA firm results in a SOC 2 report.",
+      "Evidence is from one pull at one point in time; a Type 2 examination tests how controls operated over a period.",
+      "Nor is it a Type 1 examination: a Type 1 report is a CPA’s opinion on the system description and on whether controls are suitably designed, at a date.",
+      "The service organisation chooses its controls and describes its system; this report does neither.",
+      "Trust Services Criteria © AICPA. Criterion names are paraphrased here; the licensed text is not reproduced."
+    ],
+    "vocab": {
+      "label": "Readiness reading",
+      "owner": "client",
+      "map": {
+        "pass": "Evidence seen for the tested part",
+        "inpart": "Not yet shown: close any gap listed, and evidence the untested part",
+        "fail": "Gap to close before the examination",
+        "risk": "Gap the client accepts (may be a deviation or a qualified opinion)",
+        "attested": "Client to evidence",
+        "awaiting": "Client to evidence",
+        "na": "Client to evidence",
+        "noEvidence": "Client to evidence"
+      }
+    },
+    "lint": [
+      "SOC 2 certified",
+      "SOC 2 compliant",
+      "SOC 2 certification",
+      "unqualified opinion",
+      "clean opinion",
+      "SOC 2 Type (1|2|I|II) report",
+      "SOC 2 (ready|audited|passed)",
+      "passed (a |the )?SOC 2",
+      "AICPA (certified|approved)"
+    ],
+    "bannerInResults": true
+  },
+  "governance": [
+    {
+      "lcc": "LCC-GV-01",
+      "origin": "crosswalk",
+      "refs": [
+        "CC3.1",
+        "CC3.2",
+        "CC3.4",
+        "CC9.1"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-02",
+      "origin": "crosswalk",
+      "refs": [
+        "CC5.1",
+        "CC5.2",
+        "CC5.3"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-03",
+      "origin": "crosswalk",
+      "refs": [
+        "CC7.3",
+        "CC7.4"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-04",
+      "origin": "crosswalk",
+      "refs": [
+        "CC9.1"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-05",
+      "origin": "crosswalk",
+      "refs": [
+        "CC9.2"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-06",
+      "origin": "crosswalk",
+      "refs": [
+        "CC1.3",
+        "CC1.5"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-07",
+      "origin": "crosswalk",
+      "refs": [
+        "CC2.1"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-08",
+      "origin": "crosswalk",
+      "refs": [
+        "CC4.1"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-09",
+      "origin": "crosswalk",
+      "refs": [
+        "CC6.4"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-10",
+      "origin": "crosswalk",
+      "refs": [
+        "CC8.1"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-11",
+      "origin": "crosswalk",
+      "refs": [
+        "CC2.1"
+      ]
+    },
+    {
+      "lcc": "LCC-GV-12",
+      "origin": "crosswalk",
+      "refs": [
+        "CC2.3"
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+  ],
+  "corrections": [
+    {
+      "ref": "F16",
+      "control": "CC1.1",
+      "fields": [
+        "rating",
+        "lccs",
+        "gap",
+        "outside"
+      ],
+      "affectsStatus": true,
+      "why": "A security policy is not a code of conduct; CC1.1 is no longer attested through GV-02 (4 Dec review F16)."
+    },
+    {
+      "ref": "F17",
+      "control": "CC3.4",
+      "fields": [
+        "lccs",
+        "gap"
+      ],
+      "affectsStatus": false,
+      "why": "Significant-change assessment is part of the risk assessment (GV-01), not system change control (GV-10, now CC8.1 only) (4 Dec review F17)."
+    },
+    {
+      "ref": "F19",
+      "control": "CC6.6",
+      "fields": [
+        "lccs",
+        "tested"
+      ],
+      "affectsStatus": true,
+      "why": "Email anti-spoofing protects recipients, not the system boundary; a DMARC gap no longer fails CC6.6 (4 Dec review F19)."
+    },
+    {
+      "ref": "F1",
+      "control": null,
+      "fields": [
+        "report"
+      ],
+      "affectsStatus": false,
+      "why": "IN PART no longer prints \"Gap to close\" when nothing failed (4 Dec review F1); the 2027 banner corrected and also printed on the results page (F14)."
+    }
+  ]
+}
