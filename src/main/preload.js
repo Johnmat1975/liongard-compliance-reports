@@ -78,4 +78,10 @@ contextBridge.exposeInMainWorld('lgcr', {
     get: call('drift:get'),                  // { baseline? } → DriftView (ipc/drift.js)
     export: call('drift:export'),            // { baseline?, format, edition, pageSize?, language?, confirmNames? } → { file } | null
   },
+  app: {
+    about: none('app:about'),                // → AboutView (ipc/about.js): version, system, engine, packs, instance host
+    copyDetails: none('app:copyDetails'),    // → { ok, text }: support details on the clipboard (no key, no client data)
+    open: call('app:open'),                  // { target: 'releaseNotes'|'licences' } → { ok, message? }
+    onShow: on('app:show'),                  // fn({ screen: 'about' }) when the app menu's About item is chosen
+  },
 });

@@ -1,5 +1,5 @@
 // Evidence: pull one client's technical-control evidence from Liongard and score it against every framework.
-// The engine in ./engine is the Ops Portal's compliance engine (vendored from MSP_Ops_Portal_App 0.7.1, commit d136f6f),
+// The engine in ./engine is the Ops Portal's compliance engine (vendored from MSP_Ops_Portal_App; version and commit in engine/VENDORED.json),
 // so the two apps give the same answer for the same data. Edit the framework catalogues in engine/frameworks, not MAP.
 // Live fixes (1 Dec 2026): four engine files carry local patches ahead of the Ops Portal (L1, L2, L5, L6, L7), each
 // recorded in engine/PATCHES.md and VENDORED.json ("localPatches") until the Ops Portal takes them. The should-fix round
@@ -58,6 +58,9 @@ function score(raw, { profile = null, marks = {}, history = [], thresholds, msp,
   return COMPLIANCE.compute({
     ...raw, stack: stackEnv || undefined, profile, marks, history, remediation: {},
     thresholds: thresholds || { device: 45, account: 90 }, msp, coveragePolicy,
+    // The engine's shared scoring rules (engine/compliance-rules.js) stay off here: a snapshot freezes the engine's own
+    // results, and report/rollup.js applies the same rules (in the report's language) once, at roll-up.
+    gates: false,
   });
 }
 

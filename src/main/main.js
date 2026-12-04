@@ -1,7 +1,7 @@
 // Electron main process: wiring only (lifecycle, window, permissions, single instance, IPC loading).
 // Main owns the API key, talks to Liongard and builds every report; the renderer only gets results.
 // IPC handlers live in ./ipc/*.js: each exports register(handle, ctx). ctx is documented in docs/build/contracts.md.
-const { app, BrowserWindow, ipcMain, safeStorage, shell, session } = require('electron');
+const { app, BrowserWindow, ipcMain, safeStorage, shell, session, Menu } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const { createStore } = require('./store');
@@ -10,6 +10,7 @@ const IPC = require('./ipc/handle');
 const V = require('./ipc/validate');
 const { createJobs } = require('./ipc/conn');
 const { createCreds, createApiFactory } = require('./secure/creds');
+const ABOUT = require('./ipc/about');
 
 // QA hooks (LGCR_SNAPSHOT, LGCR_PAGE, LGCR_EVAL, LGCR_SIZE, LGCR_USERDATA, LGCR_SYNTH) only work in development,
 // never in an installed copy: qa() returns undefined when packaged.
@@ -139,6 +140,12 @@ else {
     const ctx = buildCtx();
     loadIpc(ctx);
     win = createWindow();
+    // App menu with our own About (4 Dec 2026): it opens the About screen in the window instead of the bare default box.
+    Menu.setApplicationMenu(Menu.buildFromTemplate(ABOUT.menuTemplate({
+      isMac: process.platform === 'darwin', packaged: app.isPackaged,
+      showAbout: () => { if (win && !win.isDestroyed()) { if (win.isMinimized()) win.restore(); win.focus(); ctx.send('app:show', { screen: 'about' }); } },
+      openReleaseNotes: () => shell.openExternal(ABOUT.viewOf(ctx).releaseNotes),
+    })));
     if (qa('LGCR_SNAPSHOT')) snapshot(win);
   });
   app.on('window-all-closed', () => app.quit());
