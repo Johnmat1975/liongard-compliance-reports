@@ -1,65 +1,73 @@
 {
   "note": "Frozen vendored copy of the Ops Portal compliance engine (D1). Never edit by hand: change the Ops Portal, then run scripts/vendor-sync.js.",
   "source": "~/Documents/Claude/MSP_Ops_Portal_App/src/main",
-  "opsPortalVersion": "0.7.1",
-  "commit": "d136f6f",
+  "opsPortalVersion": "0.9.0",
+  "commit": "64e8ee7",
   "algorithm": "sha256",
   "files": {
     "api.js": {
       "source": "src/main/api.js",
-      "sha256": "86b966169b19f126c77bba88c7a8c4a3274005fc6bba039950b7e43fc277cd8a",
-      "upstreamSha256": "d4c3b0c42400117f7944948c76bfb72f337d88631131af59bfb1831dd9812cc9",
-      "localPatches": [
-        "L16"
-      ]
+      "sha256": "86b966169b19f126c77bba88c7a8c4a3274005fc6bba039950b7e43fc277cd8a"
     },
     "catalog.js": {
       "source": "src/main/catalog.js",
       "sha256": "f6d446d5ba91b9f71207bda08831abd045ee5b342e702b58ae18bec741a016d7"
     },
+    "compliance-rules.js": {
+      "source": "src/main/compliance-rules.js",
+      "sha256": "49ef0e447ed0a9526daa92c460e33d9adfe92fed3fa97b9112541116fbbf3b42"
+    },
     "frameworks/ce.json": {
       "source": "src/main/frameworks/ce.json",
-      "sha256": "c7242d6e82608ba99c43203eff9be14482c3bba40eebc3148e1e799441fdcc0c"
+      "sha256": "a3f3f4e8d0568b301ccab96965aeb0823ab7b75a31766d1d58459fe34417ca20"
     },
     "frameworks/cis-ig1.json": {
       "source": "src/main/frameworks/cis-ig1.json",
-      "sha256": "2746036250af3b3373461ddaf935857230d13fef4285dc53d0dd8a4755abf08b"
+      "sha256": "01a5c12f1ae424d4ed8de0d36affb806e719f5a5df9965f92685731dc38ee08f"
+    },
+    "frameworks/cmmc-l1.json": {
+      "source": "src/main/frameworks/cmmc-l1.json",
+      "sha256": "1e0c84337fa7a2cb8e3a81880aa77ccda05992e539754c652c115cad97ef1961"
     },
     "frameworks/csf.json": {
       "source": "src/main/frameworks/csf.json",
-      "sha256": "a4e37466d717555327084bf4492cd32d4bfdbed8abf38bd8744c3d16f1a09629"
+      "sha256": "54948a7bf3181dbacad80b820a95f8db207791c316ed0da412112f7f1c167579"
     },
     "frameworks/dora.json": {
       "source": "src/main/frameworks/dora.json",
-      "sha256": "31a7fa5fe0f67e30f043ecdb864cdce0e811ff77523165b513e186512784b3b0"
+      "sha256": "adad0f4fc1c98e6242ea49ba9d68e1067fbd91f2cd19ce602be7213db9efa7d8"
     },
     "frameworks/e8.json": {
       "source": "src/main/frameworks/e8.json",
-      "sha256": "7db982fdf1a375fb525c7782cc5abca2b670ba94420a6942677ab0245c476b27"
+      "sha256": "e080eafb6f238050d684732de12805fd7f8ae0189713ce1cda88752e0b8fd4cd"
     },
     "frameworks/hipaa.json": {
       "source": "src/main/frameworks/hipaa.json",
-      "sha256": "8ffd8eec3395b750a75f34d6235d7052c205907353423ad2056b5da03eea645f"
+      "sha256": "af2ad5806b1e9871ba987d8d2fd30f03871f76ac0e7a3f72077597604ceebf37"
     },
     "frameworks/ins.json": {
       "source": "src/main/frameworks/ins.json",
-      "sha256": "59d55d9576ecd9ddf500d41a4beab7190aabf0ed7d73e8d8a836657c9b80ed78"
+      "sha256": "a7b8afee0e3e2a64626926500f078662942587fdd8aa9b295edaa70972beab60"
     },
     "frameworks/iso.json": {
       "source": "src/main/frameworks/iso.json",
-      "sha256": "5df280db500e71b1e36cb11af6999eff1c087bf35864a1c8f34bc42d6b68d3a8"
+      "sha256": "923047fa0e98f1d72b34c679f37d919a2dcfd155f5da18531ab4f4cba37a61e7"
     },
     "frameworks/nis2.json": {
       "source": "src/main/frameworks/nis2.json",
-      "sha256": "f5c39950b977a7e98fced1fcb74bb45668649e2da30115f762bcd5b600157218"
+      "sha256": "440e4d283b70c14281cfc111fcf1f829b6a0569d3edc7c9af4f0da441b7e1539"
     },
     "frameworks/pci.json": {
       "source": "src/main/frameworks/pci.json",
-      "sha256": "5cd9b052e3150f5a945069de0121a79b2435ba4324207ee6fa2d39ccc6e1df1f"
+      "sha256": "92cd63d2eb489eb4c333a4f55bbc45c891d3e609241a9d8a6ef87393f4b8c097"
     },
     "frameworks/popia.json": {
       "source": "src/main/frameworks/popia.json",
-      "sha256": "e1b30d98b94e39b2c3dee4c1f0cabcebdeffacde45a71a534876b70b28e954de"
+      "sha256": "1672270c47d64ffcc14a5cdf6a9191959e7007d0d6ad92c69586481d99e56ea6"
+    },
+    "frameworks/soc2.json": {
+      "source": "src/main/frameworks/soc2.json",
+      "sha256": "1033b0be32901207bea37240f8fdfddfdab0388ccb75421f2b060b5ca3e978f3"
     },
     "metric-signals.js": {
       "source": "src/main/metric-signals.js",
@@ -67,7 +75,7 @@
     },
     "panels/compliance.js": {
       "source": "src/main/panels/compliance.js",
-      "sha256": "1dcd583ef97f38239b16d2b82df799347fbc97d207d8692fdd794d7df4a0445f"
+      "sha256": "206892d3254c5eb4dc5a4403b84c4ad80712e12eff9f50c34bf0cfbe8b8591b5"
     },
     "panels/coverage.js": {
       "source": "src/main/panels/coverage.js",
@@ -103,11 +111,7 @@
     },
     "panels/licences.js": {
       "source": "src/main/panels/licences.js",
-      "sha256": "8d469dbb230fe38ec560290de3c1dc2dcdf1ecf5a59b8020edc6bdf25e7fcd5a",
-      "upstreamSha256": "69f0466ffab77fad35e9c04aead848aa82512dafdf7228675f03c73828dd8c87",
-      "localPatches": [
-        "L16"
-      ]
+      "sha256": "8d469dbb230fe38ec560290de3c1dc2dcdf1ecf5a59b8020edc6bdf25e7fcd5a"
     },
     "panels/network.js": {
       "source": "src/main/panels/network.js",

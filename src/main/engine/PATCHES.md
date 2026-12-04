@@ -1,7 +1,7 @@
 # Local patches to the vendored engine
 
 The engine in this folder is a copy of the Ops Portal's compliance engine (decision D1), re-vendored from Ops Portal
-0.7.1, commit d136f6f, on 2 Dec 2026. The first set of local patches (L1, L2, L5, L6, L7 in panels/compliance.js,
+0.7.1, commit d136f6f, on 2 Dec 2026, and again after the 0.9.0 rules work (4 Dec 2026; VENDORED.json has the commit). The first set of local patches (L1, L2, L5, L6, L7 in panels/compliance.js,
 coverage.js, identity.js and network.js) shipped in Ops Portal 0.7.1, so those files are byte-identical to upstream again.
 
 Files may still be patched here ahead of the Ops Portal, as long as every patch is recorded:
@@ -20,37 +20,9 @@ Each patch is commented in the code with its ID. To port: apply the same change 
 
 # Still to port
 
-Patches made during the live should-fix round (1 Dec 2026, package collect-engine), after the first port of the
-sections above to the Ops Portal had started. A later port picks these up the same way: apply the change to the Ops
-Portal file named, then re-vendor. Notes: `docs/build/live-should-collect-engine.md`.
+Nothing. L16 (api.js pacing counters, parallel licence reads) shipped in Ops Portal 0.8.0, and the shared scoring rules
+(R1-R6, D4a, D4b, M5) moved into the engine as `compliance-rules.js` for 0.9.0. The engine was re-vendored with
+`--drop-local-patches` on 4 Dec 2026, so every file is byte-identical to the Ops Portal.
 
-## api.js
-
-Upstream: `src/main/api.js`.
-
-- **L16** (Astro's 61 s was the app's own 80-a-minute throttle: silent, and no way to diagnose it afterwards).
-  - Upstream lines 17-26 (`RATE`, `WINDOW`, `sent`, `throttle()`): the limit now lives in an exported
-    `PACE = { rate: 80, windowMs: 60000, sent: [] }` (same values; tests may shorten the window, the app never raises
-    the rate). `throttle(api)` takes the client: before each wait it adds to `api.stats.throttleWaits` /
-    `throttleWaitMs` and calls `api.onPace({ waitMs, calls })` if the client has one (errors in the hook are ignored).
-  - Upstream lines 50-68 (`_req`): `api.stats` also counts `busy` (429 answers), `serverErrors` (5xx), `retries` and
-    `retryWaitMs`. Counts only, no paths or data. Retry behaviour unchanged.
-  - Upstream line 125 (`_systems`): `lastGoodRun()` is no longer called for a launchpoint that can't have produced
-    data: its record carries a `System` field that is empty and its latest run names no system, or its `Status` is
-    Discovered. A record with no `System` field at all is still looked up. `api.stats.lastGoodRuns` /
-    `lastGoodSkipped` count both. Saves one timeline call per never-read launchpoint (Astro: up to 9).
-  - Port: additive. The Ops Portal can show its own pacing message from `onPace`.
-
-## panels/licences.js
-
-Upstream: `src/main/panels/licences.js`.
-
-- **L16** (serial licence and seat evaluates). Upstream lines 15-23: the licence-rule dataprint reads (Microsoft 365,
-  KnowBe4, Duo, ThreatLocker, …) ran one after another, and the seat reads (`licences-seats.js`) only started after
-  them. Now the seat reads start first and the licence-rule reads run together (`Promise.all`). Same requests, same
-  results; a failed licence-rule read still fails the part (after the seat reads settle), seat reads are still caught
-  per system. Only latency changes; the call count is the same. Also new: `collect(api, env, { seats: false })` skips
-  the seat reads entirely (one dataprint read per billable system, which includes every Windows agent): Compliance
-  Reports only needs the licence rules for its training check (`compute()` takes training from the rules' people and
-  KnowBe4 data; `withSeats` only adds Subscriptions rows). Without the flag the behaviour is upstream's. Port: additive;
-  the Ops Portal's licence page keeps calling without it.
+The rules are switched off when a snapshot is scored (`evidence.js` passes `gates: false`): a snapshot freezes the
+engine's own results, and `report/rollup.js` applies the same rules once, at roll-up, in the report's language.
