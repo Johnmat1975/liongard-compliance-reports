@@ -15,7 +15,9 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 const ROOT = path.join(__dirname, '..');
-const ENGINE = path.join(ROOT, 'src/main/engine');
+// The 0.7.1 catalogues the corrections were written against (scripts/pack-baseline/README.md). The live engine
+// (src/main/engine) carries the corrections already since Ops Portal 0.8.0.
+const ENGINE = path.join(ROOT, 'scripts/pack-baseline/engine-0.7.1');
 const PACKS = path.join(ROOT, 'src/main/packs');
 const COMPLIANCE = require(path.join(ENGINE, 'panels/compliance.js'));
 
