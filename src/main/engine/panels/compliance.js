@@ -9,16 +9,17 @@ const inspectors = require('./inspectors');
 const licences = require('./licences');
 const { SIGNALS, current } = require('../stack');
 const { profileOf } = require('../stack-catalog');
+const RULES_ = require('../compliance-rules');
 
 const BACKUP = /\b(veeam|datto (bcdr|saas|siris|backup)|acronis|axcient|cove data protection|n-able backup|backupify|dropsuite|spanning|redstor|barracuda backup|rubrik|commvault|carbonite|storagecraft|backup)\b/i;   // whole words: "Discovery" contains "cove"
 
 // Each framework's own control list (from the Cyber Security Specialist's review, docs/reviews/2026-10-28): ID, name,
 // what Liongard tests, what it can't, the source citation, and a rating: full or partial (Liongard evidence), attest
 // (policy or process the client or MSP confirms) or not_assessed (outside what Liongard can see).
-const CAT_FILES = { CE: 'ce', CIS: 'cis-ig1', PCI: 'pci', HIPAA: 'hipaa', NIS2: 'nis2', DORA: 'dora', CSF: 'csf', ISO: 'iso', E8: 'e8', POPIA: 'popia', INS: 'ins' };
+const CAT_FILES = { CE: 'ce', CIS: 'cis-ig1', PCI: 'pci', HIPAA: 'hipaa', NIS2: 'nis2', DORA: 'dora', CSF: 'csf', ISO: 'iso', E8: 'e8', POPIA: 'popia', INS: 'ins', CMMCL1: 'cmmc-l1', SOC2: 'soc2' };
 const CATALOGUE = Object.fromEntries(Object.entries(CAT_FILES).map(([k, f]) => [k, require(`../frameworks/${f}.json`).map(c => ({
   id: c.id, name: c.name, summary: c.framework_text_summary || '', rating: c.rating, checks: c.checks || [], tested: c.tested || '', gap: c.gap || '', source: c.source || '',
-  group: c.iasme_section || c.theme || null, ra: c.required_or_addressable || null }))]));
+  group: c.iasme_section || c.theme || null, ra: c.required_or_addressable || null, xref: c.xref || '', caveats: Array.isArray(c.caveats) ? c.caveats : [] }))]));
 const CHECK_KEYS = ['privMfa', 'mfa', 'malware', 'os', 'patch', 'encrypt', 'hostFw', 'boundary', 'assets', 'edrAll', 'dmarc', 'training', 'backup', 'evidence', 'leavers', 'stale', 'adminAcct'];
 // Framework references per check, derived from the catalogues: the controls a check evidences (full or partial).
 // Attest-rated controls a check only supports, and the MSP's own evidence-freshness check, aren't framework references.
@@ -34,7 +35,7 @@ const FRAMEWORKS = [
   { key: 'CIS', name: 'CIS Controls v8.1 (IG1)', note: 'Implementation Group 1 safeguards', unit: 'safeguards', assessor: 'assessor',
     lead: 'Controls 13, 16 and 18 have no IG1 safeguards, so they are not in scope at this Implementation Group (not the same as 0%).',
     groups: { 1: '1 · Inventory and control of enterprise assets', 2: '2 · Inventory and control of software assets', 3: '3 · Data protection', 4: '4 · Secure configuration', 5: '5 · Account management', 6: '6 · Access control management', 7: '7 · Continuous vulnerability management', 8: '8 · Audit log management', 9: '9 · Email and web browser protections', 10: '10 · Malware defenses', 11: '11 · Data recovery', 12: '12 · Network infrastructure management', 14: '14 · Security awareness and skills training', 15: '15 · Service provider management', 17: '17 · Incident response management' } },
-  { key: 'PCI', name: 'PCI DSS v4.0.1', note: 'Requirements 1–12, with the sub-requirements Liongard evidences', unit: 'requirements', assessor: 'QSA',
+  { key: 'PCI', name: 'PCI DSS v4.0.1', note: 'Requirements 1–12, with the sub-requirements Liongard tests part of', unit: 'requirements', assessor: 'QSA',
     extra: 'Liongard does not identify which systems are in the cardholder data environment. Results cover all systems Liongard observed and must be reconciled to the CDE by the assessor.',
     groups: { 1: 'Req 1 · Network security controls', 2: 'Req 2 · Secure configurations', 3: 'Req 3 · Protect stored account data', 4: 'Req 4 · Protect data in transmission', 5: 'Req 5 · Malicious software', 6: 'Req 6 · Secure systems and software', 7: 'Req 7 · Restrict access by need to know', 8: 'Req 8 · Identify and authenticate', 9: 'Req 9 · Physical access', 10: 'Req 10 · Log and monitor', 11: 'Req 11 · Test security regularly', 12: 'Req 12 · Policies and programs' } },
   { key: 'HIPAA', name: 'HIPAA Security Rule', note: '45 CFR 164 Subpart C standards and implementation specifications', unit: 'standards and specifications', assessor: 'auditor',
@@ -50,6 +51,12 @@ const FRAMEWORKS = [
     extra: 'POPIA applies to the systems that hold personal information. The client declares which those are; Liongard can’t tell which systems process personal information. The MSP is usually itself an operator under sections 20–21.',
     groups: { acc: 'Accountability (s8)', lim: 'Processing limitation (s9–12)', pur: 'Purpose specification (s13–14)', fur: 'Further processing limitation (s15)', qual: 'Information quality (s16)', open: 'Openness (s17–18)', sec: 'Security safeguards (s19–22)', dsp: 'Data subject participation (s23–24)', io: 'Information Officer (s55)', reg: 'Regulations 2018 (reg 4)' } },
   { key: 'INS', name: 'Cyber insurance readiness', note: 'Controls insurers commonly ask about', unit: 'questions', assessor: 'insurer or broker', groups: {} },
+  { key: 'CMMCL1', short: 'CMMC L1', name: 'CMMC Level 1', note: 'The 15 FAR 52.204-21 basic safeguarding requirements (32 CFR 170), each with its NIST SP 800-171 r2 match', unit: 'requirements', assessor: 'the contractor’s own annual self-assessment, affirmed in SPRS',
+    extra: 'At Level 1 every requirement must be MET: there is no partial credit, so IN PART means not met until it is fixed. The contractor declares which systems handle Federal Contract Information. Liongard cannot inspect Microsoft 365 GCC High tenants.',
+    groups: { AC: 'Access Control (AC)', IA: 'Identification and Authentication (IA)', MP: 'Media Protection (MP)', PE: 'Physical Protection (PE)', SC: 'System and Communications Protection (SC)', SI: 'System and Information Integrity (SI)' } },
+  { key: 'SOC2', short: 'SOC 2', name: 'SOC 2 readiness (Security)', note: 'AICPA Trust Services Criteria (2017, revised points of focus 2022): the Common Criteria CC1 to CC9', unit: 'criteria', assessor: 'an independent CPA firm, in a SOC 2 examination',
+    extra: 'Readiness only: not a SOC 2 report or a CPA’s opinion. Results are point-in-time; a Type 2 report needs evidence that controls operated over the whole period.',
+    groups: { CC1: 'CC1 · Control environment', CC2: 'CC2 · Communication and information', CC3: 'CC3 · Risk assessment', CC4: 'CC4 · Monitoring activities', CC5: 'CC5 · Control activities', CC6: 'CC6 · Logical and physical access', CC7: 'CC7 · System operations', CC8: 'CC8 · Change management', CC9: 'CC9 · Risk mitigation' } },
 ];
 // Which group a control sits in, for the evidence pack's sections.
 const POPIA_GROUP = id => { if (/^reg/.test(id)) return 'reg'; const n = parseInt(id.replace(/^s/, ''), 10); return n === 8 ? 'acc' : n <= 12 ? 'lim' : n <= 14 ? 'pur' : n === 15 ? 'fur' : n === 16 ? 'qual' : n <= 18 ? 'open' : n <= 22 ? 'sec' : n <= 24 ? 'dsp' : 'io'; };
@@ -73,6 +80,8 @@ const RULES = {
   E8: p => p.region === 'Australia' && 'Australian organisation',
   POPIA: p => p.region === 'South Africa' && 'Processes personal information in South Africa',
   INS: p => p.insurance && 'Has cyber insurance',
+  CMMCL1: p => p.fci && 'Holds US federal contracts (Federal Contract Information)',
+  SOC2: p => p.soc2 && 'Customers ask for a SOC 2 report',
 };
 // Score areas for the posture score (0-10). Every check sits in exactly one area.
 const AREAS = [
@@ -87,11 +96,11 @@ const SOURCE = { privMfa: ['identity'], mfa: ['identity'], leavers: ['identity']
 // Questions Liongard can't answer from data: policies, process and the Essential Eight strategies it can't see.
 // They're answered on this page (yes, partly, no) and shown apart from the technical score.
 const POLICY = [
-  { key: 'riskAssess', name: 'A risk assessment was done in the last 12 months', refs: { CIS: [], PCI: ['12.3.1'], HIPAA: ['164.308(a)(1)(ii)(A)'], NIS2: ['21(2)(a)'], DORA: ['Art 6(8)'], CSF: ['ID.RA-01'], ISO: ['Clause 6.1.2'], INS: ['Risk assessment'] } },
-  { key: 'policy', name: 'An information security policy is approved by management', refs: { PCI: ['12.1.1'], HIPAA: ['164.316(a)'], NIS2: ['21(2)(a)'], DORA: ['Art 5(2)'], CSF: ['GV.PO-01'], ISO: ['5.1'] } },
-  { key: 'irPlan', name: 'An incident response plan is written and tested', refs: { CIS: ['17.1', '17.3'], PCI: ['12.10.1'], HIPAA: ['164.308(a)(6)'], NIS2: ['21(2)(b)'], DORA: ['Art 11'], CSF: ['RS.MA-01'], ISO: ['5.24'], INS: ['Incident response plan'] } },
-  { key: 'restoreTest', name: 'Restoring from backup has been tested', refs: { HIPAA: ['164.308(a)(7)(ii)(D)'], NIS2: ['21(2)(c)'], DORA: ['Art 12(2)'], CSF: ['PR.DS-11'], ISO: ['8.13'], E8: ['Regular backups'], INS: ['Restores tested'] } },
-  { key: 'suppliers', name: 'Suppliers’ security risk is reviewed', refs: { PCI: ['12.8.1'], HIPAA: ['164.308(b)(1)'], NIS2: ['21(2)(d)'], DORA: ['Art 28'], CSF: ['GV.SC-07'], ISO: ['5.19'] } },
+  { key: 'riskAssess', name: 'A risk assessment was done in the last 12 months', refs: { CIS: [], PCI: ['12.3.1'], HIPAA: ['164.308(a)(1)(ii)(A)'], NIS2: ['21(2)(a)'], DORA: ['Art 6(8)'], CSF: ['ID.RA-01'], ISO: ['Clause 6.1.2'], INS: ['Risk assessment'], SOC2: ['CC3.1', 'CC3.2', 'CC3.4', 'CC9.1'] } },
+  { key: 'policy', name: 'An information security policy is approved by management', refs: { PCI: ['12.1.1'], HIPAA: ['164.316(a)'], NIS2: ['21(2)(a)'], DORA: ['Art 5(2)'], CSF: ['GV.PO-01'], ISO: ['5.1'], SOC2: ['CC5.1', 'CC5.2', 'CC5.3'] } },
+  { key: 'irPlan', name: 'An incident response plan is written and tested', refs: { CIS: ['17.1', '17.3'], PCI: ['12.10.1'], HIPAA: ['164.308(a)(6)'], NIS2: ['21(2)(b)'], DORA: ['Art 11'], CSF: ['RS.MA-01'], ISO: ['5.24'], INS: ['Incident response plan'], SOC2: ['CC7.3', 'CC7.4'] } },
+  { key: 'restoreTest', name: 'Restoring from backup has been tested', refs: { HIPAA: ['164.308(a)(7)(ii)(D)'], NIS2: ['21(2)(c)'], DORA: ['Art 12(2)'], CSF: ['PR.DS-11'], ISO: ['8.13'], E8: ['Regular backups'], INS: ['Restores tested'], SOC2: ['CC9.1'] } },
+  { key: 'suppliers', name: 'Suppliers’ security risk is reviewed', refs: { PCI: ['12.8.1'], HIPAA: ['164.308(b)(1)'], NIS2: ['21(2)(d)'], DORA: ['Art 28'], CSF: ['GV.SC-07'], ISO: ['5.19'], SOC2: ['CC9.2'] } },
   { key: 'appControl', name: 'Application control blocks unapproved programs', refs: { E8: ['Application control'], CIS: ['2.3'] } },
   { key: 'macros', name: 'Office macros are blocked unless trusted', refs: { E8: ['Restrict Microsoft Office macros'] } },
   { key: 'appHarden', name: 'Browsers and apps are hardened (no Flash, Java or ads in browsers)', refs: { E8: ['User application hardening'] } },
@@ -312,16 +321,9 @@ function compute(input) {
   // "Done" is only a claim until Liongard's data agrees: verified when the check passes on data pulled after it was
   // marked, reopened when data pulled after it still fails. Attesting is only for checks Liongard has no evidence
   // for; when evidence turns up it wins. Attestations last 12 months, exceptions until their date.
+  // (The marks are read after the scoring rules below, so "verified" means the check passes after every rule.)
   const marks = input.marks || {}, now = new Date(P || Date.now());
-  for (const c of checks) {
-    const mk = marks[c.key];
-    if (!mk) continue;
-    c.mark = mk;
-    const after = P && mk.at && new Date(P) > new Date(mk.at);
-    if (mk.state === 'done') c.state = c.status === 'pass' ? 'verified' : after && !c.unread ? 'reopened' : 'awaiting';
-    else if (mk.state === 'attested') c.state = c.status !== 'none' || c.unread ? 'superseded' : now - new Date(mk.at) > 365 * DAY ? 'expired' : 'attested';
-    else if (mk.state === 'exception') c.state = c.status === 'pass' ? 'superseded' : mk.until && new Date(mk.until) < now ? 'expired' : 'exception';
-  }
+  const GATES = RULES_.gatesOf(input.gates);
   // ---------- Evidence source and age per check, from Inspector health ----------
   // L1 (Compliance Reports local patch, see engine/PATCHES.md). A check's sources are the inspectors that contributed
   // rows to its population (the devices, accounts, firewalls or backup systems it counted), not every inspector that
@@ -371,7 +373,10 @@ function compute(input) {
       const days = rows.map(r => r.days).filter(d => d != null);   // null: never produced data (counted as stale below)
       const stale = rows.filter(r => r.health === 'Stale' || r.health === 'Failing');
       c.sources = { tools: [...new Set(rows.map(r => r.inspector))], days: days.length ? Math.max(...days) : null, stale: stale.length, of: rows.length,
-        lpIds: rows.map(r => r.lpId), notUsed: capRows.filter(r => !used.has(r.lpId)).map(r => r.lpId), basis };
+        lpIds: rows.map(r => r.lpId), notUsed: capRows.filter(r => !used.has(r.lpId)).map(r => r.lpId), basis,
+        // M5: every contributing source with its own age and role; the recency rule (compliance-rules.js) reads these.
+        items: rows.map(r => ({ inspector: r.inspector || '', name: r.name || '', lpId: r.lpId ?? null, systemId: r.systemId ?? null, days: r.days ?? null, lastGood: r.lastGood || null,
+          caps: capsOf(r), role: RULES_.roleOf(c.key, r.inspector, roleOf(r)) })) };
     }
     // L1(g) / L2: why each check without a result has no evidence (the report words its copy and fix by this cause).
     for (const c of checks) {
@@ -384,6 +389,17 @@ function compute(input) {
       if (cause !== 'noInspector' && /^Connect /.test(c.fix || '')) c.fix = NO_EVIDENCE[cause].fix;   // never "connect" when an inspector exists
     }
   } else for (const c of checks) if (c.status === 'none' && !c.noEvidence && c.unread) c.noEvidence = { cause: 'unread', inspectors: [], ...NO_EVIDENCE.unread };
+  // ---------- Shared scoring rules (compliance-rules.js): recency, 0 of 0, patch age, unread items, unmanaged estate ----------
+  RULES_.applyChecks(checks, { pulledOn: P, gates: GATES });
+  for (const c of checks) {
+    const mk = marks[c.key];
+    if (!mk) continue;
+    c.mark = mk;
+    const after = P && mk.at && new Date(P) > new Date(mk.at);
+    if (mk.state === 'done') c.state = c.status === 'pass' ? 'verified' : after && !c.unread ? 'reopened' : 'awaiting';
+    else if (mk.state === 'attested') c.state = c.status !== 'none' || c.unread ? 'superseded' : now - new Date(mk.at) > 365 * DAY ? 'expired' : 'attested';
+    else if (mk.state === 'exception') c.state = c.status === 'pass' ? 'superseded' : RULES_.markExpiry(mk, GATES) < now ? 'expired' : 'exception';
+  }
   // L6 (local patch): every partial check whose evaluated items all pass carries a machine-readable reason.
   for (const c of checks) if (c.status === 'partial' && c.pop && c.pop.passing === c.pop.evaluated && !c.reason) c.reason = REASON.seeEvidence(c.evidence);
   // Scores are built from Liongard data only: an attestation is shown beside a check, never counted as a pass.
@@ -398,27 +414,38 @@ function compute(input) {
   const controlsOf = fw => CATALOGUE[fw].map(ct => {
     const mk = marks[ctlKey(fw, ct.id)] || null;
     const strict = k => (STRICT[fw] || []).includes(k);
-    const st = c => { const v = c.unread ? 'none' : c.status; return v === 'partial' && strict(c.key) ? 'fail' : v; };
+    const st = c => RULES_.strictStatus(c, strict(c.key), GATES);   // R1: "all" means all
     const res = ct.checks.map(k => checks.find(c => c.key === k)).filter(Boolean);
     const withData = ['full', 'partial'].includes(ct.rating) ? res.filter(c => st(c) !== 'none') : [];
     let status, why = '';
     if (ct.rating === 'attest') status = 'awaiting';
-    else if (ct.rating === 'not_assessed') status = 'na';
-    else if (!withData.length) { status = 'na'; why = 'No data: the tool behind this control isn’t connected to Liongard or couldn’t be read'; }
+    // Two different "no result" cases, never mixed up: outside what Liongard can see at all, or a tool that didn't report.
+    else if (ct.rating === 'not_assessed') { status = 'na'; why = 'Not tested by Liongard: outside what Liongard can see'; }
+    else if (!withData.length) { status = 'na'; why = res.some(c => c.staleSource) ? RULES_.WHY.stale : res.some(c => c.zeroPop) ? RULES_.WHY.zero : RULES_.WHY.noData; }
     else if (withData.some(c => st(c) === 'fail')) status = 'fail';
     else if (withData.some(c => st(c) === 'partial')) status = 'partial';
     else status = ct.rating === 'full' && withData.length === res.length ? 'pass' : 'inpart';
     let mark = null;
     if (mk) {
-      const expired = !!(mk.until && new Date(mk.until) < now);
+      const expired = RULES_.markExpiry(mk, GATES) < now;   // R3: attestations and accepted risks last 12 months at most
       mark = { ...mk, expired };
       if (mk.state === 'exception' && ['fail', 'partial'].includes(status) && !expired) status = 'risk';
       else if ((mk.state === 'attested' || mk.state === 'recorded') && ['awaiting', 'na'].includes(status)) status = expired ? 'expired' : mk.state;
+      else if (mk.state === 'attested' || mk.state === 'recorded') mark.superseded = true;   // Liongard's evidence wins
     }
-    return { id: ct.id, key: ctlKey(fw, ct.id), name: ct.name, summary: ct.summary, rating: ct.rating, group: groupOf(fw, ct), ra: ct.ra, tested: ct.tested, gap: ct.gap, source: ct.source,
-      checks: withData.length ? withData.map(c => c.key) : ct.checks, status, why, mark, strict: res.some(c => strict(c.key) && c.status === 'partial') };
+    // Evidence age: AGING when any check behind the result is 31-90 days old; STALE when the only data was stale.
+    const noEv = status === 'na' && ['full', 'partial'].includes(ct.rating);
+    const band = withData.some(c => c.band === 'aging') ? 'aging' : withData.some(c => c.band === 'current') ? 'current' : noEv && res.some(c => c.staleSource) ? 'stale' : 'unknown';
+    const dev = withData.filter(c => c.estate);
+    const estate = dev.length ? { ...dev[0].estate, evaluated: Math.min(...dev.map(c => c.estate.evaluated)) } : null;
+    if (estate) estate.notChecked = Math.max(0, estate.seen - estate.evaluated);
+    return { id: ct.id, key: ctlKey(fw, ct.id), name: ct.name, summary: ct.summary, rating: ct.rating, group: groupOf(fw, ct), ra: ct.ra, tested: ct.tested, gap: ct.gap, source: ct.source, xref: ct.xref, caveats: ct.caveats,
+      checks: withData.length ? withData.map(c => c.key) : ct.checks, status, why, mark, outside: ct.rating === 'not_assessed' && status === 'na',
+      strict: res.some(c => strict(c.key) && st(c) === 'fail' && c.status !== 'fail'), band, modifier: RULES_.modifierOf(band),
+      reasons: [...new Set(withData.flatMap(c => c.reasons || []))], estate };
   });
-  // Each framework: coverage (how many of its controls Liongard evidences) and the results over those, always together.
+  // Each framework: coverage (how many of its controls Liongard tests part of: no control is fully tested) and the results
+  // over those, always together. `outside` counts controls Liongard can't see at all; `noEvidence` those whose tool didn't report.
   // `score` is an internal technical-posture figure over evidenced controls (pass 1, partial 0.5, fail 0), for trends only.
   const CW = { pass: 1, partial: .5, inpart: .5, fail: 0, risk: 0 };
   const frameworks = FRAMEWORKS.map(f => {
@@ -429,7 +456,7 @@ function compute(input) {
     const unread = rel.filter(c => c.unread).length;
     const qs = POLICY.filter(q => (q.refs[f.key] || []).length);
     return { ...f, controls, total: controls.length, evidenced: ev.length, pass: cnt('pass'), part: cnt('partial', 'inpart'), fail: cnt('fail', 'risk'), risk: cnt('risk'),
-      attested: cnt('attested'), recorded: cnt('recorded'), awaiting: cnt('awaiting'), expired: cnt('expired'), na: cnt('na'),
+      attested: cnt('attested'), recorded: cnt('recorded'), awaiting: cnt('awaiting'), expired: cnt('expired'), na: cnt('na'), aging: ev.filter(c => c.band === 'aging').length, stale: controls.filter(c => c.band === 'stale').length, outside: controls.filter(c => c.outside).length, noEvidence: cnt('na') - controls.filter(c => c.outside).length,
       score: ev.length ? Math.round(ev.reduce((a, c) => a + CW[c.status], 0) / ev.length * 100) : null, provisional: unread > 0, unread,
       checks: rel.map(c => ({ name: c.name, status: c.status, ref: c.refs[f.key].join(', ') })),
       policy: { total: qs.length, yes: qs.filter(q => (marks[`q:${q.key}`] || {}).state === 'yes').length, answered: qs.filter(q => marks[`q:${q.key}`]).length } };
@@ -491,7 +518,7 @@ function compute(input) {
   const byCov = [...inScope].sort((a, b) => a.evidenced / a.total - b.evidenced / b.total);
   const summary = [
     `${n('pass')} of ${checks.length - n('none')} technical checks pass${n('partial') ? `, ${n('partial')} partly` : ''}. ${fails.length ? `Failing: ${fails.map(c => c.name).join('; ')}.` : 'Nothing is failing.'}`,
-    ...inScope.slice(0, 3).map(f => `${f.name}: Liongard evidences ${f.evidenced} of ${f.total} ${f.unit}; ${f.pass} pass, ${f.part} in part, ${f.fail} fail. ${f.attested + f.recorded} recorded by you, ${f.awaiting + f.na + f.expired} still to answer.`),
+    ...inScope.slice(0, 3).map(f => `${f.name}: Liongard tests part of ${f.evidenced} of ${f.total} ${f.unit}; ${f.pass} pass, ${f.part} in part, ${f.fail} fail. ${f.attested + f.recorded} recorded by you, ${f.awaiting + f.na + f.expired} still to answer.`),
     n('none') ? `No evidence for: ${checks.filter(c => c.status === 'none').map(c => c.name).join('; ')}. Connect the right tool to Liongard to cover ${n('none') > 1 ? 'them' : 'it'}.` : '',
     posture != null ? `Security posture ${posture.toFixed(1)} out of 10${base && base.posture != null ? ` (${posture >= base.posture ? 'up' : 'down'} ${Math.abs(posture - base.posture).toFixed(1)} since ${String(base.at).slice(0, 10)})` : ''}.` : '',
     checks.some(c => c.state === 'reopened') ? `${checks.filter(c => c.state === 'reopened').length} check${checks.filter(c => c.state === 'reopened').length > 1 ? 's were' : ' was'} marked done but Liongard’s data still shows ${checks.filter(c => c.state === 'reopened').length > 1 ? 'them' : 'it'} failing.` : '',
@@ -509,8 +536,8 @@ function compute(input) {
     kpis: [
       { k: 'Checks passing', v: `${n('pass')} / ${checks.length - n('none')}`, s: `${n('partial')} partial, ${n('fail')} failing`, sev: n('fail') ? 'bad' : n('partial') ? 'warn' : 'ok' },
       { k: 'No evidence', v: n('none'), s: n('none') ? checks.filter(c => c.status === 'none').map(c => c.name).join('; ') : 'Every check had data', sev: 'info' },
-      // Coverage and results per framework, never a single percentage: "evidences X of Y", then pass / in part / fail.
-      { k: 'Least covered', v: byCov[0] ? `${byCov[0].evidenced} of ${byCov[0].total}` : '—', s: byCov[0] ? `${byCov[0].name} ${byCov[0].unit} evidenced by Liongard` : 'No framework in scope', sev: 'info' },
+      // Coverage and results per framework, never a single percentage: "tests part of X of Y", then pass / in part / fail.
+      { k: 'Least covered', v: byCov[0] ? `${byCov[0].evidenced} of ${byCov[0].total}` : '—', s: byCov[0] ? `${byCov[0].name} ${byCov[0].unit} Liongard tests part of` : 'No framework in scope', sev: 'info' },
       // Distinct failing checks, not a sum over frameworks (practitioner #5): per-framework failures stay in the framework rows.
       { k: 'Checks failing', v: n('fail'), s: `of ${checks.length - n('none')} checks with evidence${riskN ? `, ${riskN} with accepted risk` : ''} · per framework below`, sev: n('fail') - riskN > 0 ? 'bad' : 'ok' },
     ],
