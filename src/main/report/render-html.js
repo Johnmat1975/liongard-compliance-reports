@@ -561,7 +561,7 @@ function summary(x, s) {
   const ask = s.ask && s.ask.text ? html`<p class="rpt-note" data-origin="liongard"><strong>${s.ask.label || t('model.askLabel')}.</strong> ${s.ask.text}</p>` : '';
   // L18: the closing sentence ("This is evidence of technical controls Liongard can see…") is a locked statement. It
   // prints inside the At a glance panel, never as the last paragraph of the starter summary, where a page break could
-  // leave it alone on a page (live Contoso client p9).
+  // leave it alone on a page (found on a live client PDF).
   const nar = s.narrative ? starterWithoutClosing(x, m.blocks.narrative) : null;
   return section(x, s, html`${ready}${risks}${plan}${ask}
 <div class="rpt-locked rpt-locked--glance" data-origin="liongard"><span class="rpt-label">${t('render.summary.atAGlance')}</span><div class="rpt-glance">${kpis}</div>${outTiles.length ? html`<div class="rpt-glance rpt-glance--out">${outTiles}</div>` : ''}
@@ -632,8 +632,11 @@ ${row('PASS', g('pass'))}${row('IN PART', g('part'))}${row('FAIL', g('fail'), g(
 ${row('ATTESTED', g('attestedAll'), t('render.results.notTechPass'))}${row('AWAITING ATTESTATION', g('awaitingAll'), g('expired') ? t('render.results.expired', { count: g('expired') }) : '')}
 ${row('NOT ASSESSED', g('notAssessed'))}${row('NO EVIDENCE', g('noEvidence'), t('render.results.neverPass'))}
 ${totalRow}</tbody>`;
+    // 4 Dec 2026: a pack can ask for its banner under the framework heading here too (SOC 2: the 2027 criteria notice).
+    const fwb = x.fw(r.packId) || {};
+    const banner = rep && rep.bannerInResults && fwb.banner ? html`<p class="rpt-note">${fwb.banner}</p>` : '';
     return html`<div class="rpt-fwres" data-origin="liongard">${head}
-${cov}${mo && mo.warning ? html`<p class="rpt-warn">${boldText(mo.warning)}</p>` : ''}${bar}${rep && r.strategy ? strategyTable(x, r) : ''}
+${cov}${banner}${mo && mo.warning ? html`<p class="rpt-warn">${boldText(mo.warning)}</p>` : ''}${bar}${rep && r.strategy ? strategyTable(x, r) : ''}
 <table class="rpt-restab"><caption>${t('render.results.caption', { name: r.name, unit: unit(2) })}</caption><thead><tr><th scope="col">${rep ? RESULT_HEADER(x) : t('render.col.result')}</th><th scope="col" class="rpt-n">${unitHead}</th></tr></thead>${tbody}</table>
 ${counts}${rep && r.grid ? gridTable(x, r) : ''}</div>`;
   });
@@ -1021,8 +1024,11 @@ function appendixTechnical(x, s) {
     if (!c) return '';
     const age = c.ageSource ? html`<p class="rpt-small rpt-muted">${t('render.tech.age', { source: c.ageSource, when: Number.isFinite(c.days) ? t('render.daysAgo', { count: c.days }) : t('render.never') })}${(c.excludedSources || []).length ? html`${t('render.tech.excluded', { list: c.excludedSources.join(', ') })}` : ''}.</p>` : '';   // FIX-A A6
     // Must-fix report-content (cybersecurity M5): every source behind the check, each with its as-of date and system ID.
-    const srcs = (c.sourceItems || []).length ? html`<table class="rpt-srcitems"><caption>${t('render.tech.sourcesCaption', { name: c.name })}</caption><thead><tr><th scope="col">${t('render.src.inspector')}</th><th scope="col">${t('render.src.system')}</th><th scope="col">${t('render.tech.systemId')}</th><th scope="col">${t('render.tech.asOf')}</th></tr></thead><tbody>${c.sourceItems.map(i => html`<tr><th scope="row">${i.inspector || '–'}</th><td>${i.name || '–'}${i.role ? html` <span class="rpt-muted">(${t(`render.tech.role.${i.role}`)})</span>` : ''}${i.used === false ? html` <span class="rpt-muted">${t('render.tech.notUsed')}</span>` : ''}</td><td class="rpt-mono">${i.id || '–'}</td><td class="rpt-date">${i.asOf ? x.date(i.asOf) : t('render.never')}</td></tr>`)}</tbody></table>` : '';
-    if (!(c.items || []).length) return html`<div class="rpt-item"><div class="rpt-item-head"><h3>${c.name}</h3>${x.chip(c.word, { size: 'sm' })}</div>${c.evidence ? html`<p>${c.evidence}</p>` : ''}${age}${srcs}</div>`;
+    const srcs = (c.sourceItems || []).length ? html`<table class="rpt-srcitems${c.sourceItems.length <= KEEP_ROWS ? ' rpt-srcitems--keep' : ''}"><caption>${t('render.tech.sourcesCaption', { name: c.name })}</caption><thead><tr><th scope="col">${t('render.src.inspector')}</th><th scope="col">${t('render.src.system')}</th><th scope="col">${t('render.tech.systemId')}</th><th scope="col">${t('render.tech.asOf')}</th></tr></thead><tbody>${c.sourceItems.map(i => html`<tr><th scope="row">${i.inspector || '–'}</th><td>${i.name || '–'}${i.role ? html` <span class="rpt-muted">(${t(`render.tech.role.${i.role}`)})</span>` : ''}${i.used === false ? html` <span class="rpt-muted">${t('render.tech.notUsed')}</span>` : ''}</td><td class="rpt-mono">${i.id || '–'}</td><td class="rpt-date">${i.asOf ? x.date(i.asOf) : t('render.never')}</td></tr>`)}</tbody></table>` : '';
+    // Live fix (4 Dec 2026, found on a live technical PDF): an entry with no item list and a short sources table is kept in one piece,
+    // so its sources table never lands alone on the next page.
+    const keep = (c.sourceItems || []).length <= KEEP_ROWS;
+    if (!(c.items || []).length) return html`<div class="rpt-item${keep ? ' rpt-item--keep' : ''}"><div class="rpt-item-head"><h3>${c.name}</h3>${x.chip(c.word, { size: 'sm' })}</div>${c.evidence ? html`<p>${c.evidence}</p>` : ''}${age}${srcs}</div>`;
     return html`<div class="rpt-item"><div class="rpt-item-head"><h3>${c.name}</h3>${x.chip(c.word, { size: 'sm' })}</div>${c.evidence ? html`<p>${c.evidence}</p>` : ''}${age}${srcs}
 <table><caption>${t('render.tech.caption', { name: c.name, cap: s.cap })}</caption><thead><tr><th scope="col">${t('render.tech.kind')}</th><th scope="col">${t('render.tech.name')}</th><th scope="col">${t('render.col.detail')}</th></tr></thead><tbody>${(c.items || []).map(i => html`<tr><td>${i.kind}</td><th scope="row">${i.t}</th><td>${i.d}${i.tool ? html` (${i.tool})` : ''}</td></tr>`)}</tbody></table>${c.more ? html`<p class="rpt-small">${t('render.tech.more', { count: c.more })}</p>` : ''}</div>`;
   });

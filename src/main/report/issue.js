@@ -83,6 +83,16 @@ function preflight(model, { lint = null, brand = null } = {}) {
     warnings.push({ code: 'upkeep', message: `${parts.join(' and ')} in Liongard${up.notScheduled ? ` (${up.notScheduled} not scheduled)` : ''}. Fix them and collect the evidence again before issuing, so the evidence is current. This is not shown to the client.`,
       fix: { kind: 'run' }, items: [], counts: { overdue: up.overdue, failing: up.failing, notScheduled: up.notScheduled || 0 } });
   }
+  // Your input (4 Dec 2026): controls outside Liongard's view (every framework; assessor tests left out) with neither a
+  // statement nor the MSP's note print as awaiting. A warning, never a block.
+  {
+    const reg = (model.register && model.register.attestations) || {};
+    const keys = [...new Set(model.locked.frameworks.flatMap(f => f.controls))];
+    const open = keys.map(k => model.locked.controls[k]).filter(c => c && c.monitored === false && !c.assessorTest && !(reg[c.key] && !(c.mark && c.mark.expired))
+      && !(model.blocks && model.blocks[`commentary:${c.key}`] && model.blocks[`commentary:${c.key}`].origin === 'msp'));
+    add(warnings, 'yourInput', open.map(c => ({ key: c.key, label: ctlLabel(model, c.key) })),
+      `${plural(open.length, 'control')} outside Liongard's view ${open.length === 1 ? 'has' : 'have'} no statement or note from you yet. They print as awaiting your input.`, { kind: 'control' });
+  }
   add(warnings, 'missingFrameworks', (is.missingFrameworks || []).map(id => ({ key: id, label: id })),
     'A chosen framework is unavailable on this computer and is left out of the report.', { kind: 'frameworks' });
   return { ok: blockers.length === 0, blockers, warnings, unread: { count, checks, parts } };

@@ -402,13 +402,13 @@ h5.rpt-group{font-size:var(--r-fs-body);margin:3.6mm 0 1.6mm}
 }
 @media print{
   /* L18: printToPDF prints the same provenance, report ID and version in the page footer, so the in-flow document
-     footer is screen-only (it made a page of its own in the live Astro technical PDF). */
+     footer is screen-only (it made a page of its own in a live technical PDF). */
   .rpt-skip,.rpt-toc,.rpt-docfoot{display:none}
   .rpt-paper{padding:0;margin:0;max-width:none;box-shadow:none}
   a{text-decoration:none;color:inherit}
 }
 
-/* Lead (live Wayne run, 1 Dec 2026): never strand a table's last row alone on a new page; carry the row before it too. */
+/* Lead (live test run, 1 Dec 2026): never strand a table's last row alone on a new page; carry the row before it too. */
 .rpt-sec tbody tr:last-child { break-before: avoid; page-break-before: avoid; }
 
 /* ---------- i18n: language and direction ----------
@@ -502,6 +502,10 @@ h5.rpt-group{font-size:var(--r-fs-body);margin:3.6mm 0 1.6mm}
    what follows. */
 .rpt-item:has(table){break-inside:auto;page-break-inside:auto;padding-bottom:0}
 .rpt-item-head{break-after:avoid;page-break-after:avoid}
+/* Live fix 4 Dec 2026: a short appendix entry (no item list, a few sources) stays in one piece; a short sources table
+   never splits from its caption or strands its last rows. */
+.rpt-item.rpt-item--keep{break-inside:avoid;page-break-inside:avoid}
+.rpt-srcitems--keep{break-inside:avoid;page-break-inside:avoid}
 @media print{
   /* Sign-off was left alone on a page (about 70% blank) before Appendix A's forced break: the first appendix follows
      the sign-off on the same page instead, after the usual gap, and its in-flow header is not drawn mid-page. */

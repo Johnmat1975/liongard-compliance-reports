@@ -13,7 +13,7 @@ const { rollup } = require('./rollup');
 const T = 'T', F = 'F', U = 'U';
 const TIER_RANK = { baseline: 0, required: 1, recommended: 2, possible: 3, notApplicable: 4 };
 const TIERS = Object.keys(TIER_RANK);
-const YESNO_FIELDS = ['cards', 'insurance', 'nis2Entity', 'regulatedFinancial', 'publicSectorSupplier', 'usFederalSupplier'];
+const YESNO_FIELDS = ['cards', 'insurance', 'nis2Entity', 'regulatedFinancial', 'publicSectorSupplier', 'usFederalSupplier', 'dodSupplierFci'];   // dodSupplierFci: 4 Dec 2026 (CMMC review F10)
 const UNSURE = 'unsure';
 const CAP_IDS = new Set(CAPABILITIES.map(c => c.id));
 
@@ -24,7 +24,7 @@ const optionIds = (rec, id) => (question(rec, id).options || []).map(o => o.id);
 // ---------- Profile ----------
 // normaliseProfile(input, rec) → a clean profile, or throws a plain-language error. A missing answer is "Not sure".
 // Shape: { schema: 1, countries: ['GB', …] | 'unsure', vertical, size, cards, insurance, certifications: [] | 'unsure',
-//          nis2Entity, regulatedFinancial, publicSectorSupplier, usFederalSupplier }  (yes/no fields: 'yes'|'no'|'unsure')
+//          nis2Entity, regulatedFinancial, publicSectorSupplier, usFederalSupplier, dodSupplierFci }  (yes/no fields: 'yes'|'no'|'unsure')
 function normaliseProfile(input, rec) {
   if (input == null) input = {};
   if (typeof input !== 'object' || Array.isArray(input)) bad('The profile should be a set of answers.');
@@ -49,6 +49,9 @@ function normaliseProfile(input, rec) {
     if (!['yes', 'no', UNSURE].includes(v)) bad(`Answer ${k} with yes, no or not sure.`);
     p[k] = v;
   }
+  // CMMC review F10 (4 Dec 2026): a DoD contractor is a federal supplier, so "No" to supplying the US federal government
+  // answers the DoD question too (it never shows as "Possibly applies" for a client that said No).
+  if (p.usFederalSupplier === 'no' && p.dodSupplierFci === UNSURE) p.dodSupplierFci = 'no';
   const certs = input.certifications;
   if (certs == null || certs === UNSURE) p.certifications = UNSURE;
   else if (Array.isArray(certs) && certs.length <= 10) {
@@ -236,7 +239,7 @@ function recommend(profileInput, { loaded, capabilities = null, snapshot = null 
     const cover = covered.get(fw.id) || null;
     const best = cover ? null : best0;
     // L13: one baseline leads; any further (non-alongside) baseline is Recommended, so it never takes a pre-selected
-    // slot from a "Likely required" framework (Contoso, IE + GB: CE leads, CIS is Recommended, GDPR 32 is picked).
+    // slot from a "Likely required" framework (for example IE + GB: CE leads, CIS is Recommended, GDPR 32 is picked).
     const second = !!(best && best.tier === 'baseline' && fw.id !== primary && fw.id !== regionBaseline && !best.rule.alongside);
     const tier = best ? (second ? 'recommended' : best.tier) : 'notApplicable';
     if (!fw.pack && tier === 'notApplicable') continue;   // a planned framework the profile doesn't point to
