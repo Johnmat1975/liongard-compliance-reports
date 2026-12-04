@@ -23,12 +23,14 @@ npm ci
 
 ## 2. Test
 
+> **Note:** the `test/` folder (suites, synthetic data and golden reports) is kept in the private development copy and is not published in this repository; the commands below run there.
+
 ```bash
 npm test                 # every test/**/*.test.js (about 330 tests, ~10 s)
 npm run test:tz          # the whole suite in Helsinki, Sydney, Los Angeles, UTC, Kolkata (+05:30) and Chatham (+12:45)
 ```
 
-- The tests use **synthetic** data only: `test/fixtures-synth/`, a made-up client called "Northwind Demo", built into scenarios by `test/helpers/scenarios.js` (`northwind`, `empty-env`, `all-errored`, `stale-91d`, `aging-89d`, `mfa-46-of-47`, `backup-2019` and more). No Liongard access is needed.
+- The tests use **synthetic** data only: `test/fixtures-synth/`, a made-up client, built into scenarios by `test/helpers/scenarios.js` (`northwind`, `empty-env`, `all-errored`, `stale-91d`, `aging-89d`, `mfa-46-of-47`, `backup-2019` and more). No Liongard access is needed.
 - **Golden reports:** `test/golden/<scenario>/<pack>.json` (6 scenarios × 13 packs: counts and every control's status and word) and `test/golden/<scenario>/model.json` (a 4-framework report model and the rendered HTML's structure), at a fixed clock. If a change is deliberate:
 
   ```bash
@@ -46,7 +48,7 @@ npm run qa:pdf     # prints 3 scenarios x A4/Letter through the real PDF path an
 npm run qa:e2e     # the whole flow in the real app on synthetic data, then checks the exported PDF (below)
 ```
 
-`qa:e2e` (`test/golden/e2e-synth.js`) starts the app with `LGCR_SYNTH=1` and a fresh profile in `.qa/wp14/ud`, clicks through Connect → pick Northwind Demo → profile → frameworks → Collect evidence → builder → **Export DRAFT PDF**, then checks the PDF with PyMuPDF: every control ID, "Page N of M" and DRAFT on every page, the Compliance basis and provenance line, no `undefined`/`NaN`/`null`, tagged-PDF flags, and **no synthetic person, device or domain name** in the client edition. A second run exports the Technical appendix edition and checks it does name them, with the warning. Output and screenshots stay in `.qa/wp14/` (git-ignored).
+`qa:e2e` (`test/golden/e2e-synth.js`) starts the app with `LGCR_SYNTH=1` and a fresh profile in `.qa/wp14/ud`, clicks through Connect → pick the made-up client → profile → frameworks → Collect evidence → builder → **Export DRAFT PDF**, then checks the PDF with PyMuPDF: every control ID, "Page N of M" and DRAFT on every page, the Compliance basis and provenance line, no `undefined`/`NaN`/`null`, tagged-PDF flags, and **no synthetic person, device or domain name** in the client edition. A second run exports the Technical appendix edition and checks it does name them, with the warning. Output and screenshots stay in `.qa/wp14/` (git-ignored).
 
 ## 3. Run from source
 
@@ -63,7 +65,7 @@ These only work when running from source. In an installed app `qa()` returns `un
 
 | Variable | Does |
 |---|---|
-| `LGCR_SYNTH=1` | Replaces the Liongard API with the synthetic client in `test/helpers/synth-api.js` (Northwind Demo, Harbour Lane Dental, Riverside Freight). Never packaged |
+| `LGCR_SYNTH=1` | Replaces the Liongard API with the synthetic client in `test/helpers/synth-api.js` (made-up clients). Never packaged |
 | `LGCR_USERDATA=<dir>` | Uses an isolated profile folder (use one for every QA run) |
 | `LGCR_EXPORT_DIR=<dir>` | Exports write there instead of opening the save dialog |
 | `LGCR_LOGO_FILE=<file>` | Answers the logo open dialog |

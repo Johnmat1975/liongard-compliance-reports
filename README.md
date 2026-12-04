@@ -49,7 +49,7 @@ These come from the product brief and the v0.1 build spec (guard-rails GR-1 to G
 | `src/main/` | Main process: `main.js` (wiring), `ipc/` (one module per channel group), `secure/` (key, encryption, logo intake), `report/` (roll-up, model, linter, renderer, PDF, CSV, issue), `packs/` (frameworks as data) |
 | `src/main/engine/` | A frozen, byte-identical copy of the Ops Portal 0.7.0 evidence engine. Never edited by hand; `scripts/vendor-sync.js` checks it |
 | `src/renderer/` | The app's screens (plain scripts, sandboxed, strict CSP) |
-| `test/` | `node:test` suites on synthetic data only (`test/fixtures-synth/`, kept off GitHub); `test/golden/` holds the golden reports and release guards |
+| `test/` | `node:test` suites, golden reports and release guards on synthetic data only. Kept in the private development copy, not published here: this repository and the installers carry no test data |
 | `docs/build/` | Build notes per work package, shared contracts, the release checklist |
 
 ## Status
