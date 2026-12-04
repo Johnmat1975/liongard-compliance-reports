@@ -1,6 +1,6 @@
 {
   "name": "liongard-compliance-reports",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Desktop app that builds MSP-branded cyber compliance reports from Liongard data (REST API, no MCP credits).",
   "main": "src/main/main.js",
