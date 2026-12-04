@@ -142,8 +142,8 @@ The roll-up ports `engine/panels/compliance.js:280-325` rule for rule. These add
 | R2 | `zeroPopulation` | A check that passes over 0 evaluated items is No evidence ("0 of 0"), in every framework. | GR-2: 0 of 0 is never a pass (e.g. "Leavers removed" with no disabled accounts at all). |
 | R3 | `attestCap` | An attestation expires 12 months after its `at` date (or at its own `until`, if sooner), measured from the report clock; one with no readable `at` has expired. | GR-3, D19. The engine reads only `until`. |
 | R3 (FIX-A A5) | `attestCap` | An accepted risk (exception) also ends 12 months after its `at` date, if its `until` is later. The register refuses an `until` more than 12 months ahead. | Review A5: accepted risks had no maximum horizon. |
-| R4 (live fix L3) | `coverage` | A check whose population read fewer items than were in scope (`pop.evaluated < pop.inScope`, or the engine's `pop.noData` count) is never a plain pass: PASS becomes IN PART with the reason "not every <device> could be read". FAIL and IN PART keep their status. Under a STRICT rule the capped check stays IN PART (an unread item is unknown, not a failure) unless what was read shows a gap (R1). The report prints the unread count beside every such result. | Owner decision Q5 (1 Dec 2026): live Dunder printed host firewall PASS "10 of 10" with 13 managed endpoints in scope. |
-| R5 (live should-fix L17) | `patchAge` | A `patch` check that FAILs with no age signal (`pop.pastWindow` absent or 0) is IN PART (`partial`, `patchCap: true`, `was: 'fail'`); every non-pass patch result carries the reason "updates waiting; age and severity unknown". With `pop.pastWindow` > 0 (endpoints with an update older than the window, a future engine field) the FAIL stands. The one rule that moves a FAIL; it never makes a pass and never touches NO EVIDENCE. | Cybersecurity-specialist F4 (1 Dec 2026): the engine has no update age or severity, so the CE 14-day, E8 and PCI one-month windows can't be applied; one optional update waiting failed Dunder's CE A6.R3. |
+| R4 (live fix L3) | `coverage` | A check whose population read fewer items than were in scope (`pop.evaluated < pop.inScope`, or the engine's `pop.noData` count) is never a plain pass: PASS becomes IN PART with the reason "not every <device> could be read". FAIL and IN PART keep their status. Under a STRICT rule the capped check stays IN PART (an unread item is unknown, not a failure) unless what was read shows a gap (R1). The report prints the unread count beside every such result. | Owner decision Q5 (1 Dec 2026): a live test run printed host firewall PASS "10 of 10" with 13 managed endpoints in scope. |
+| R5 (live should-fix L17) | `patchAge` | A `patch` check that FAILs with no age signal (`pop.pastWindow` absent or 0) is IN PART (`partial`, `patchCap: true`, `was: 'fail'`); every non-pass patch result carries the reason "updates waiting; age and severity unknown". With `pop.pastWindow` > 0 (endpoints with an update older than the window, a future engine field) the FAIL stands. The one rule that moves a FAIL; it never makes a pass and never touches NO EVIDENCE. | Cybersecurity-specialist F4 (1 Dec 2026): the engine has no update age or severity, so the CE 14-day, E8 and PCI one-month windows can't be applied; one optional update waiting failed CE A6.R3 in a live test run. |
 | R6 (must-fix M4, 2 Dec 2026) | `estate` | The managed-only device checks (`malware`, `edrAll`, `patch`, `hostFw`, `encrypt`) count managed endpoints only. When the `assets` check has a current result showing endpoints seen with no management, a PASS on one of them is IN PART (`estateCap: { code: 'unmanagedDevices', n, of, text }`, reason "27 of 40 endpoints seen are not managed and were not checked"). Every device check (and `os`) carries `estate = { seen, managed, unmanaged, evaluated, notChecked }`; each control its device checks back carries `estate` too. FAIL and IN PART keep their status; a stale or unread `assets` check caps nothing. | Cybersecurity-specialist M4 (2 Dec 2026): CE A8.R1 printed "13 of 13" PASS beside 27 unmanaged endpoints; the in-scope denominator is every device seen. |
 
 ## 2026.12 · Live should-fix (1 Dec 2026, `docs/reviews/2026-12-01-live`, items L13 and L17; frameworks package)
@@ -170,7 +170,7 @@ Not done here (needs an engine check, noted for collect-engine): split `boundary
 
 ### Recommender (`recommend.json` 2026.12, L13; owner decision Q6)
 - `supersedes`: NIS2 is "Covered by DORA for this entity (NIS2 Art 4)" when DORA is Baseline or Likely required and the client answered Yes to "regulated financial entity". NIS2 then sits under Not applicable with that reason and an `override` line; the MSP can still tick it.
-- A second (non-alongside) baseline is Recommended, not Baseline (`secondBaseline` text): Contoso (IE + GB) gets CE as the lead baseline and CIS as Recommended.
+- A second (non-alongside) baseline is Recommended, not Baseline (`secondBaseline` text): a client in Ireland and the UK (IE + GB) gets CE as the lead baseline and CIS as Recommended.
 - Every rule has `possibly`: the reason as a conditional ("If the client supplies the US federal government: …"), used under Possibly applies. DORA and NIS2 have `answered`: the reason names the MSP's Yes.
 - `alsoRelevant`: "Also relevant, available on request." for a Recommended framework left out with no reason.
 
@@ -234,3 +234,92 @@ Refs are the review's own item numbers (**M1**, **M2**, **M3**, **M6**, **M8**).
 | N1 | pci | 9, 11 | `outside`: Req 9 physical, client; Req 11 assessor test, third party ("ASV or penetration tester"), evidence the ASV scan and pen-test reports (M7) | No |
 | N1 | popia | s20, 21(2) | `outside`: owner MSP (the operator) | No |
 | — | ce-plus | TS.* test cases (hand-written) | `tested` starts "Not tested by Liongard: the Certification Body tests this." (was "Not assessed: performed by …") | No |
+
+## 2026.12 · v0.2 content: `cmmc-l1` and `soc2` (4 Dec 2026)
+
+Owner request: build CMMC Level 1 and SOC 2 readiness. The packs are hand-written content, like `gdpr32`: `scripts/new-packs-cmmc-soc2.js` writes them, and `build-packs.js` doesn't touch them. Rows cite common controls (`lccs`) only. `recommend.json`: both frameworks now point at their packs (the `v0.2` placeholders are gone); the rules were already there (`usFederalSupplier` → CMMC L1 required; SOC 2 certification → SOC 2 recommended). `validate.js` allows `www.aicpa-cima.com` as a source host.
+
+### Sources read (4 Dec 2026)
+- FAR 52.204-21(b)(1)(i)-(xv), clause dated Nov 2021: exact wording, from the eCFR (current to 2 Dec 2026; the web page refuses automated reads, so the eCFR versioner API was used).
+- 32 CFR Part 170 (CMMC Program, 89 FR 83092, effective 16 Dec 2024): 170.14(c) identifier format and Level 1 scope; 170.15 Level 1 self-assessment (all requirements MET, annual, affirmation in SPRS; no POA&M, also 170.21(a)(1)); 170.15(c)(1)(ii) Table 2, the identifiers and NIST SP 800-171 r2 mapping. DFARS acquisition rule effective 10 Nov 2025 (90 FR 43560), so Phase 1 started then (**Inferred** from 170.3(e)(1)).
+- **Not read:** the DoD CIO Level 1 Assessment Guide (dodcio.defense.gov refuses automated reads). Its short practice titles aren't used; the row names are this pack's plain wording of the FAR text.
+- AICPA 2017 Trust Services Criteria with revised points of focus (2022): the AICPA PDF needs a login, so the 33 Common Criteria IDs and topics were checked against secondary listings and against EY's note that the 2022 revision did not change the criteria. Criterion names are **paraphrased** (the AICPA text is licensed). The AICPA published exposure drafts of proposed 2027 criteria on 16 Nov 2026; the pack banner says so.
+
+### Row-by-row source check
+**Verified** = the requirement exists with this ID and the row matches its substance. For SOC 2 that means the ID and topic match two independent listings of the AICPA criteria (the primary text could not be opened); no SOC 2 row quotes the AICPA wording.
+
+#### cmmc-l1 (15 rows: 0 full, 8 partial, 2 attest, 5 not assessed)
+| Pack | Row | Check | Note |
+|---|---|---|---|
+| cmmc-l1 | AC.L1-b.1.i | Verified | FAR (b)(1) wording and NIST SP 800-171 r2 3.1.1 confirmed in 32 CFR 170.15 Table 2. `partial` (LCC-ID-06, LCC-ID-07, LCC-EP-01). |
+| cmmc-l1 | AC.L1-b.1.ii | Verified | FAR (b)(1) wording and NIST SP 800-171 r2 3.1.2 confirmed in 32 CFR 170.15 Table 2. `partial` (LCC-ID-04). |
+| cmmc-l1 | AC.L1-b.1.iii | Verified | FAR (b)(1) wording and NIST SP 800-171 r2 3.1.20 confirmed in 32 CFR 170.15 Table 2. `not_assessed`. |
+| cmmc-l1 | AC.L1-b.1.iv | Verified | FAR (b)(1) wording and NIST SP 800-171 r2 3.1.22 confirmed in 32 CFR 170.15 Table 2. `not_assessed`. |
+| cmmc-l1 | IA.L1-b.1.v | Verified | FAR (b)(1) wording and NIST SP 800-171 r2 3.5.1 confirmed in 32 CFR 170.15 Table 2. `partial` (LCC-EP-01). |
+| cmmc-l1 | IA.L1-b.1.vi | Verified | FAR (b)(1) wording and NIST SP 800-171 r2 3.5.2 confirmed in 32 CFR 170.15 Table 2. `not_assessed`. MFA results deliberately not mapped: Level 1 does not require MFA. |
+| cmmc-l1 | MP.L1-b.1.vii | Verified | FAR (b)(1) wording and NIST SP 800-171 r2 3.8.3 confirmed in 32 CFR 170.15 Table 2. `not_assessed`. |
+| cmmc-l1 | PE.L1-b.1.viii | Verified | FAR (b)(1) wording and NIST SP 800-171 r2 3.10.1 confirmed in 32 CFR 170.15 Table 2. `attest` (LCC-GV-09). |
+| cmmc-l1 | PE.L1-b.1.ix | Verified | FAR (b)(1) wording and NIST SP 800-171 r2 3.10.3, 3.10.4, 3.10.5 confirmed in 32 CFR 170.15 Table 2. `attest` (LCC-GV-09). One FAR requirement, three NIST requirements (3.10.3, 3.10.4, 3.10.5). |
+| cmmc-l1 | SC.L1-b.1.x | Verified | FAR (b)(1) wording and NIST SP 800-171 r2 3.13.1 confirmed in 32 CFR 170.15 Table 2. `partial` (LCC-NW-01). |
+| cmmc-l1 | SC.L1-b.1.xi | Verified | FAR (b)(1) wording and NIST SP 800-171 r2 3.13.5 confirmed in 32 CFR 170.15 Table 2. `not_assessed`. |
+| cmmc-l1 | SI.L1-b.1.xii | Verified | FAR (b)(1) wording and NIST SP 800-171 r2 3.14.1 confirmed in 32 CFR 170.15 Table 2. `partial` (LCC-EP-05, LCC-EP-04). |
+| cmmc-l1 | SI.L1-b.1.xiii | Verified | FAR (b)(1) wording and NIST SP 800-171 r2 3.14.2 confirmed in 32 CFR 170.15 Table 2. `partial` (LCC-EP-02). |
+| cmmc-l1 | SI.L1-b.1.xiv | Verified | FAR (b)(1) wording and NIST SP 800-171 r2 3.14.4 confirmed in 32 CFR 170.15 Table 2. `partial` (LCC-EP-02). |
+| cmmc-l1 | SI.L1-b.1.xv | Verified | FAR (b)(1) wording and NIST SP 800-171 r2 3.14.5 confirmed in 32 CFR 170.15 Table 2. `partial` (LCC-EP-02). |
+
+#### soc2 (33 rows: 0 full, 10 partial, 18 attest, 5 not assessed)
+| Pack | Row | Check | Note |
+|---|---|---|---|
+| soc2 | CC1.1 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-02). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC1.2 | Verified | ID and topic match the secondary listings; name paraphrased. `not_assessed`. The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC1.3 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-06). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC1.4 | Verified | ID and topic match the secondary listings; name paraphrased. `not_assessed`. The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC1.5 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-06). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC2.1 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-07, LCC-GV-11). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC2.2 | Verified | ID and topic match the secondary listings; name paraphrased. `partial` (LCC-PE-01). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC2.3 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-12). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC3.1 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-01). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC3.2 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-01). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC3.3 | Verified | ID and topic match the secondary listings; name paraphrased. `not_assessed`. The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC3.4 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-10). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC4.1 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-08). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC4.2 | Verified | ID and topic match the secondary listings; name paraphrased. `not_assessed`. The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC5.1 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-02). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC5.2 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-02). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC5.3 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-02). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC6.1 | Verified | ID and topic match the secondary listings; name paraphrased. `partial` (LCC-EP-01, LCC-ID-02, LCC-EP-07). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC6.2 | Verified | ID and topic match the secondary listings; name paraphrased. `partial` (LCC-ID-07, LCC-ID-06). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC6.3 | Verified | ID and topic match the secondary listings; name paraphrased. `partial` (LCC-ID-04). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC6.4 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-09). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC6.5 | Verified | ID and topic match the secondary listings; name paraphrased. `not_assessed`. The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC6.6 | Verified | ID and topic match the secondary listings; name paraphrased. `partial` (LCC-NW-01, LCC-ID-01, LCC-EM-01). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC6.7 | Verified | ID and topic match the secondary listings; name paraphrased. `partial` (LCC-EP-07). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC6.8 | Verified | ID and topic match the secondary listings; name paraphrased. `partial` (LCC-EP-02). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC7.1 | Verified | ID and topic match the secondary listings; name paraphrased. `partial` (LCC-EP-05, LCC-EP-04). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC7.2 | Verified | ID and topic match the secondary listings; name paraphrased. `partial` (LCC-EP-03). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC7.3 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-03). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC7.4 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-03). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC7.5 | Verified | ID and topic match the secondary listings; name paraphrased. `partial` (LCC-BK-01). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC8.1 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-10). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC9.1 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-01, LCC-GV-04). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+| soc2 | CC9.2 | Verified | ID and topic match the secondary listings; name paraphrased. `attest` (LCC-GV-05). The LCC choice is this pack's mapping (**Inferred**); the criteria list no controls. |
+
+### Review corrections (4 Dec 2026, `docs/reviews/2026-12-04-cmmc-soc2`, cybersecurity-specialist: 4 Must, 18 Should)
+Applied in `scripts/new-packs-cmmc-soc2.js` and recorded in each pack's `corrections`. Ratings that changed, so the source-check lines above read as before for these rows:
+- **cmmc-l1 SI.L1-b.1.xiv:** `partial` (EP-02) → `not_assessed`. The malware check reads presence and on/off, never signature currency (F3).
+- **cmmc-l1 IA.L1-b.1.v:** `partial` (EP-01) → `not_assessed`. A device a discovery tool lists is identified, so EP-01 can't fail 3.5.1 (F4).
+- **soc2 CC1.1:** `attest` (GV-02) → `not_assessed`. A security policy isn't a code of conduct (F16).
+- **soc2 CC3.4:** GV-10 → GV-01 (significant-change assessment belongs to risk assessment) (F17). GV-10 now cross-walks CC8.1 only.
+- **soc2 CC6.6:** EM-01 (DMARC) removed (F19).
+
+Other changes:
+- **Outside blocks:** every `not_assessed` row now has an `outside` block saying who closes it and with what. Without one, rows such as board oversight and media destruction printed "an export or screenshot from the tool, the IT provider" (F2).
+- **IN PART terms:** neither pack prints NOT MET or "Gap to close" when Liongard found nothing wrong but tests only part (F1). The engine split between "a check found a gap" and "partial coverage" is still open, and affects PCI too.
+- **CMMC wording:** Specialized Assets and FCI scope (F6); final-not-draft and six-year retention (F9); risk, attested and notes per 32 CFR 170.24(b) (F7, F8); 3.1.2 wording (F12); 3.14.5 wording (F5); "result", not "score" (F23); 170.14(c)(2) citation (F24); more lint phrases.
+- **Boundary rows** (SC.L1-b.1.x, CC6.6): the check covers switches, access points and network monitors as well as firewalls (F11). The engine change to firewall roles only, and to counting bad rows, is still open.
+- **SOC 2 banner:** corrected to the AICPA's announcement of 28 Oct 2026, comments to 15 Jan 2027, application to engagements beginning on or after 31 Dec 2027; it also prints under the framework on the results page (`report.bannerInResults`, new schema flag). `reviewBy` is now 2027-02-01 (F14).
+- **SOC 2 wording:** Type 1 disclaimer (F15); BitLocker-alert wording on CC6.1 and CC6.7 (F18); CC7.5 gap (F20); CC6.5 name (F21); CC3.1, CC6.4 and lead wording (F28, F29, F30); risk term (F31); lint phrases and the "SOC 2 report" option label (F32).
+- **Recommender:** a new question, "Holds or bids for DoD contracts that involve Federal Contract Information (FCI)" (`dodSupplierFci`), makes CMMC L1 required. A plain US federal supplier now gets CMMC L1 as recommended (F10), and "No" to federal supply answers the DoD question too.
+- **Coverage tile:** now reads "need evidence from another source", in all nine languages. There is no assessor at Level 1, and a CPA never supplies evidence (F13).
+- **SOC 2 source trail (F34):** the secondary listings used are opensecurityarchitecture.org (source check, 4 Dec 2026) and cyberday.ai and watchdogsecurity.io (review, 4 Dec 2026). The AICPA PDF still needs a login.
+- **Left:** the engine split for IN PART (F1, also PCI) and the firewall-only boundary check (F11), for the architect. The evidence-date mismatch on the cover (F22). Recheck FAR 52.204-21 when the Revolutionary FAR Overhaul Part 4/52 rule is final (F27). GV-11 on AC.L1-b.1.i is there for the scope statement, not as evidence for 3.1.1 (F26). Not applied (Nice to have): CC7.1 + EP-01 (F33), a "Not applicable" answer for statements (F35).

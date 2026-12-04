@@ -41,11 +41,12 @@
     { "id": "insurance", "label": "Holds or is renewing cyber insurance", "type": "yesno" },
     { "id": "certifications", "label": "Certifications held or targeted", "type": "multi", "options": [
       { "id": "ce", "label": "Cyber Essentials" }, { "id": "ce-plus", "label": "Cyber Essentials Plus" },
-      { "id": "iso27001", "label": "ISO 27001" }, { "id": "soc2", "label": "SOC 2" }, { "id": "none", "label": "None" } ] },
+      { "id": "iso27001", "label": "ISO 27001" }, { "id": "soc2", "label": "SOC 2 report" }, { "id": "none", "label": "None" } ] },
     { "id": "nis2Entity", "label": "An essential or important entity under EU NIS2", "type": "yesno" },
     { "id": "regulatedFinancial", "label": "A regulated financial entity (bank, insurer, payment or investment firm)", "type": "yesno" },
     { "id": "publicSectorSupplier", "label": "Supplies the NHS or the public sector", "type": "yesno" },
-    { "id": "usFederalSupplier", "label": "Supplies the US federal government or DoD", "type": "yesno" }
+    { "id": "usFederalSupplier", "label": "Supplies the US federal government (any agency)", "type": "yesno" },
+    { "id": "dodSupplierFci", "label": "Holds or bids for DoD contracts that involve Federal Contract Information (FCI)", "type": "yesno" }
   ],
 
   "tiers": [
@@ -70,9 +71,9 @@
     { "id": "popia", "name": "POPIA (South Africa)", "pack": "popia", "notApplicable": "Only for organisations processing personal information in South Africa." },
     { "id": "ins", "name": "Cyber insurance readiness", "pack": "ins", "notApplicable": "The client doesn't hold or plan cyber insurance." },
     { "id": "gdpr32", "name": "GDPR / UK GDPR Article 32", "pack": "gdpr32", "notApplicable": "Only for organisations processing personal data in the UK or EU." },
-    { "id": "soc2", "name": "SOC 2 readiness", "pack": null, "wave": "v0.2" },
+    { "id": "soc2", "name": "SOC 2 readiness (Security)", "pack": "soc2", "notApplicable": "The client doesn't hold or plan a SOC 2 report." },
     { "id": "dspt", "name": "NHS Data Security and Protection Toolkit", "pack": null, "wave": "v0.2" },
-    { "id": "cmmc-l1", "name": "CMMC Level 1", "pack": null, "wave": "v0.2" },
+    { "id": "cmmc-l1", "name": "CMMC Level 1", "pack": "cmmc-l1", "notApplicable": "Only for US federal or DoD contractors that handle Federal Contract Information." },
     { "id": "glba", "name": "GLBA Safeguards Rule", "pack": null, "wave": "v0.2" }
   ],
 
@@ -118,7 +119,8 @@
 
     { "framework": "soc2", "tier": "recommended", "when": { "cert": ["soc2"] }, "because": "Holds or is working towards SOC 2.", "possibly": "If the client holds or is working towards SOC 2." },
     { "framework": "dspt", "tier": "required", "when": { "all": [{ "region": ["UK"] }, { "vertical": ["healthcare"] }, { "yes": "publicSectorSupplier" }] }, "because": "UK healthcare supplier to the NHS.", "possibly": "If the client is a UK healthcare organisation that supplies the NHS." },
-    { "framework": "cmmc-l1", "tier": "required", "when": { "yes": "usFederalSupplier" }, "because": "US federal or DoD supplier (FAR 52.204-21).", "possibly": "If the client supplies the US federal government or DoD (FAR 52.204-21)." },
+    { "framework": "cmmc-l1", "tier": "required", "when": { "yes": "dodSupplierFci" }, "because": "DoD contracts with Federal Contract Information need CMMC Level 1 status (32 CFR 170, DFARS).", "possibly": "If the client holds or bids for DoD contracts that involve Federal Contract Information." },
+    { "framework": "cmmc-l1", "tier": "recommended", "when": { "yes": "usFederalSupplier" }, "because": "FAR 52.204-21 basic safeguarding applies to federal contracts with FCI; CMMC status itself is a DoD requirement.", "possibly": "If the client supplies the US federal government: FAR 52.204-21 applies to contracts with FCI." },
     { "framework": "glba", "tier": "required", "when": { "all": [{ "region": ["US"] }, { "vertical": ["finance"] }] }, "because": "US financial institution: the FTC Safeguards Rule applies.", "possibly": "If the client is a US financial institution: the FTC Safeguards Rule applies." }
   ],
 
