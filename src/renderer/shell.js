@@ -97,9 +97,12 @@
       ic ? icon(ic) : null, h('span', { text: label }));
   }
   // The page header every screen starts with: one h1, an optional lead line, optional actions on the right.
+  // Guide (3 Dec 2026): the screen's "What this screen does" panel (guide.js HELP) sits under the title and lead, inside
+  // the header block, so every screen gets its help from one place and pageHead still returns one element.
   function pageHead(title, lead, actions) {
+    const help = window.LGCR_GUIDE && doc.body.dataset.screen ? window.LGCR_GUIDE.helpFor(doc.body.dataset.screen) : null;
     return h('div', { class: 'app-head' },
-      h('div', { class: 'app-head-t' }, h('h1', { id: 'screenTitle', tabindex: '-1', text: title }), lead ? h('p', { class: 'app-lead', text: lead }) : null),
+      h('div', { class: 'app-head-t' }, h('h1', { id: 'screenTitle', tabindex: '-1', text: title }), lead ? h('p', { class: 'app-lead', text: lead }) : null, help),
       actions && actions.length ? h('div', { class: 'app-actions' }, actions) : null);
   }
   function loading(text) {

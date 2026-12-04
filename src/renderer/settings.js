@@ -61,7 +61,19 @@
         h('dt', { text: 'Version' }), h('dd', { text: `${s.version}${s.packaged ? '' : ' (development build)'}` }),
         h('dt', { text: 'Evidence' }), h('dd', { text: 'Read-only, from the Liongard REST API with your key. Nothing is sent anywhere else.' })));
 
-    put(view, conn, look, data, about);
+    // ---------- Guide (3 Dec 2026): bring the Home "Getting started" card back after hiding it ----------
+    const guideStatus = h('p', { class: 'app-status', role: 'status' });
+    const guideBtn = btn('Show Getting started on Home', () => {
+      window.LGCR_GUIDE.setHidden(false);
+      guideBtn.disabled = true;
+      guideStatus.textContent = 'The Getting started guide is back on Home.';
+      announce('The Getting started guide is back on Home.');
+    }, { id: 'guideShow', disabled: window.LGCR_GUIDE && !window.LGCR_GUIDE.hidden() ? true : undefined });
+    const guide = window.LGCR_GUIDE ? h('section', { class: 'app-card', 'aria-labelledby': 'setGuide' },
+      h('h2', { id: 'setGuide', text: 'Help' }),
+      h('p', { class: 'app-hint', text: 'Every screen has a “What this screen does” panel under its title. The Getting started guide on Home walks through the steps to your first issued report and ticks them off as you go.' }),
+      h('div', { class: 'app-actions' }, guideBtn), guideStatus) : null;
+    put(view, conn, look, guide, data, about);
     await paintData(dataSlot, s, nav);
   }
 

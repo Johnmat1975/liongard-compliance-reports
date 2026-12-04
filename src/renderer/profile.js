@@ -24,7 +24,7 @@
   // A radio group: options + "Not sure". Yes/no questions get Yes / No / Not sure.
   function radios(q, value) {
     const opts = q.type === 'yesno' ? [{ id: 'yes', label: 'Yes' }, { id: 'no', label: 'No' }] : q.options;
-    const cur = value == null ? UNSURE : value;
+    const cur = value == null ? null : value;   // 4 Dec 2026 (owner): nothing is pre-selected, not even Not sure
     return h('fieldset', { class: 'app-q', dataset: { q: q.id } }, h('legend', { text: q.label }),
       h('div', { class: q.type === 'yesno' ? 'app-opts app-opts--row' : 'app-opts' },
         [...opts, { id: UNSURE, label: 'Not sure' }].map(o => h('div', { class: 'app-opt' },
@@ -100,7 +100,7 @@
 
   async function render(view, _params, nav) {
     const s = nav.settings;
-    put(view, steps('profile', { done: ['client'] }), pageHead(`Profile: ${s.env.Name}`, 'A few facts about the client decide which frameworks the app recommends. Pick the countries; for everything else “Not sure” is fine.'));
+    put(view, steps('profile', { done: ['client'] }), pageHead(`Profile: ${s.env.Name}`, 'Your answers decide which frameworks the app recommends and highlights. Nothing is pre-selected: pick what applies. The countries are required; anything you leave blank counts as “Not sure”.'));
     const slot = h('div', null, loading('Loading the profile…'));
     put(view, slot);
     let rec, out;
@@ -110,7 +110,11 @@
     }
     if (!nav.alive()) return;
     const questions = out.questions || [];
-    const value = rec.profile || {};
+    // 4 Dec 2026 (owner): the form starts with nothing selected. The MSP makes every choice; answers saved for this
+    // client earlier are offered with a button ("Use the answers saved …"), never filled in automatically. A read-only
+    // profile (another client record) still shows its answers, since it can't be edited.
+    const savedProfile = rec.profile || null;
+    const value = rec.readOnly && savedProfile ? savedProfile : {};
     const countries = (out.countries || []).map(c => ({ id: c.code, label: c.label }));
     const build = q => (q.type === 'multi' ? checks(q, q.optionsFrom === 'countries' ? countries : q.options, value[q.id]) : radios(q, value[q.id]));
 
@@ -119,7 +123,9 @@
       h('p', { text: 'The profile is saved for this client and reused on every later report. You can also skip it and see every framework.' }),
       h('div', { class: 'app-actions' }, btn('Skip: show all frameworks', () => { window.App.wizardFor(s.env.ID).skip = true; if (window.App.saveWizard) window.App.saveWizard(s.env.ID); go('frameworks', { skip: '1' }); }))) : null;
     const ro = rec.readOnly ? banner('warn', 'This profile opens read-only.', 'The saved profile belongs to a different client record (another instance or environment), so it can’t be changed here. Pick the right client, or start from this one’s answers in a new profile.') : null;
-    const saved = rec.profile && rec.updatedAt ? h('p', { class: 'app-hint', text: `Saved ${ST.ageText(rec.updatedAt)}. Change anything that’s out of date, then continue.` }) : null;
+    const saved = savedProfile && !rec.readOnly ? h('div', { class: 'app-note app-pf-saved' },
+      h('p', { text: `This client has answers saved${rec.updatedAt ? ` ${ST.ageText(rec.updatedAt)}` : ''}. They aren’t filled in: answer afresh, or start from them.` }),
+      h('div', { class: 'app-actions' }, btn('Use the saved answers', () => fillFrom(savedProfile), { id: 'useSavedProfile' }))) : null;
 
     // Must-fix language-picker: the client's default report language (saved with the profile; '' = automatic).
     const L = window.LGCR_LANG;
@@ -162,6 +168,26 @@
         go('frameworks');
       } catch (err) { status.textContent = errorText(err); status.className = 'app-status is-error'; saveBtn.disabled = false; }
     });
+    // Fill the form from the saved answers, on request only ("Not sure" saved = the Not sure option chosen).
+    function fillFrom(p) {
+      for (const q of questions) {
+        const v = p[q.id];
+        if (q.type === 'multi') {
+          const set = new Set(Array.isArray(v) ? v : []);
+          form.querySelectorAll(`input[type=checkbox][name="${q.id}"]`).forEach(i => { i.checked = set.has(i.value); });
+          const fs = form.querySelector(`fieldset[data-q="${q.id}"]`);
+          if (fs && fs.lgcrSync) fs.lgcrSync();
+        } else if (v != null) {
+          const r = form.querySelector(`#${idOf(q.id, v)}`);
+          if (r) r.checked = true;
+        }
+      }
+      linkCertsToCountries(form);
+      relabel();
+      announce('Saved answers filled in. Check them, then save.');
+      const first = form.querySelector('input:checked') || form.querySelector('input');
+      if (first) first.focus();
+    }
     linkCertsToCountries(form);
     // The automatic language option follows the first ticked country (in list order, as main reads it).
     const relabel = () => {

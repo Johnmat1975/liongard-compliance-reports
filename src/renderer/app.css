@@ -564,3 +564,51 @@ body.is-builder .app-banners{max-width:none}
 .app-drift-kpi--good .app-drift-n{color:var(--sev-ok-ink)}
 .app-drift-line{margin:0 0 4px}
 .app-drift-progress{width:100%}
+
+/* ---------- Getting started card and screen help (guide.js, 3 Dec 2026) ---------- */
+.app-gs{border-color:var(--action);border-width:1px 1px 1px 4px}
+.app-gs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.app-gs-head h2{font:700 var(--fs-lead)/1.3 var(--f-app);margin:0 0 4px}
+.app-gs-bar{height:6px;border-radius:3px;background:var(--surface-sunken);border:1px solid var(--line-soft);margin:10px 0 14px;overflow:hidden}
+.app-gs-bar>span{display:block;height:100%;background:var(--action-fill)}
+.app-gs-steps{list-style:none;margin:0;padding:0}
+.app-gs-step{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line-soft)}
+.app-gs-step:first-child{border-top:0}
+.app-gs-mark{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--f-app);border:1.5px solid var(--line-input);color:var(--text-muted)}
+.app-gs-mark svg{width:15px;height:15px}
+.app-gs-step.is-done .app-gs-mark{background:var(--ok-tint);border-color:var(--ok);color:var(--ok-ink)}
+.app-gs-step.is-next .app-gs-mark{border-color:var(--action);color:var(--action);background:var(--action-tint)}
+.app-gs-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.app-gs-title{font-weight:700}
+.app-gs-step.is-done .app-gs-title{color:var(--text-muted)}
+.app-gs-why{color:var(--text-muted);font-size:13px}
+.app-gs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.app-gs-later{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft)}
+.app-gs-later h3{font:700 14px/1.3 var(--f-app);margin:0 0 6px}
+.app-gs-later ul{margin:0;padding-inline-start:18px}
+.app-gs-later li{margin:0 0 6px;color:var(--text)}
+.app-gs-small{padding:3px 10px;min-height:0;font-size:13px}
+.app-help{margin:10px 0 0;max-width:820px;border:1px solid var(--line-frame);border-radius:var(--radius-card);background:var(--surface-card)}
+.app-help>summary{cursor:pointer;padding:8px 14px;font-weight:700;color:var(--link);list-style-position:inside}
+.app-help>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.app-help-b{padding:0 16px 12px}
+.app-help-b p{margin:0 0 6px}
+.app-help-b ul{margin:0;padding-inline-start:18px}
+.app-help-b li{margin:0 0 4px;color:var(--text-muted)}
+
+/* ---------- Your input: controls outside Liongard's view (builder, 4 Dec 2026) ---------- */
+.app-bld-yi{display:inline-flex;align-items:center;gap:4px;font:700 11px/1.5 var(--f-app);color:var(--action);border:1px solid var(--action);background:var(--action-tint);border-radius:999px;padding:0 8px;white-space:nowrap}
+.app-bld-yi--done{color:var(--ok-ink);border-color:var(--ok);background:var(--ok-tint)}
+.app-bld-yi-panel{padding:14px 16px;margin:0 0 14px;border:1px solid var(--action);border-left:6px solid var(--action);border-radius:8px;background:var(--action-tint)}
+.app-bld-yi-panel.is-done{border-color:var(--ok);border-left-color:var(--ok);background:var(--ok-tint)}
+.app-bld-yi-panel .app-bld-box-t{font-size:16px}
+.app-bld-yi-ic{font-size:15px}
+.app-bld-yi-sub{margin:0 0 10px;color:var(--text-muted);font-size:13.5px}
+.app-bld-yi-panel .app-kv{margin:0 0 12px}
+.app-bld-yi-rec{margin:0 0 8px;padding:8px 12px;border-radius:6px;background:var(--surface-card);border:1px solid var(--line-soft);font-size:13.5px}
+.app-bld-yi-panel .app-muted{color:var(--text-muted);font-weight:400}
+.app-bld-yiprog{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);padding:4px 12px;border:1px solid var(--line-frame);border-radius:999px;background:var(--surface-card);white-space:nowrap}
+.app-bld-yiprog b{color:var(--text)}
+.app-bld-yiprog-m{width:90px;height:6px;border-radius:3px;background:var(--surface-sunken);border:1px solid var(--line-soft);overflow:hidden}
+.app-bld-yiprog-m>span{display:block;height:100%;background:var(--action-fill)}
+.app-bld-yiprog.is-done .app-bld-yiprog-m>span{background:var(--ok)}
