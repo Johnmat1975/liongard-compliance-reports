@@ -36,9 +36,12 @@ const CHANNELS = [
   'drift:get', 'drift:export',
   // evidence annex (3 Dec 2026): every item each check evaluated, for the assessor (ipc/annex.js).
   'annex:status', 'annex:export',
+  // about (4 Dec 2026): the About screen's details, "Copy details for support", release notes and licences (ipc/about.js).
+  'app:about', 'app:copyDetails', 'app:open',
 ];
 // Events main sends to the renderer (not invokable).
-const EVENTS = ['run:progress'];
+// app:show (4 Dec 2026): the app menu's About item asks the page to open the About screen.
+const EVENTS = ['run:progress', 'app:show'];
 
 // Is this IPC event from one of our own pages, in the top-level frame?
 function fromOwnPage(e, own = OWN) {
