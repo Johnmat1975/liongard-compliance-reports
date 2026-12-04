@@ -79,7 +79,7 @@
       "description": "Framework-native presentation (spec 2026-12-01 S1). Optional: a pack without it renders exactly as before. The renderer branches on `view`, never on the pack id (G8). Statuses still come only from the roll-up.",
       "required": ["view", "notOfficial"],
       "properties": {
-        "view": { "enum": ["table", "grid", "strategy", "soa", "profile"] },
+        "view": { "enum": ["table", "grid", "strategy", "soa", "profile"] }, "bannerInResults": {"type": "boolean", "description": "4 Dec 2026: print the pack banner under the framework heading on the results page too (SOC 2: the 2027 criteria notice)."},
         "rowNoun": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The pack's word for a row, for column headers (Requirement, Outcome, Strategy…)." },
         "refLabel": { "type": "string", "minLength": 1, "maxLength": 300, "description": "Explains the reference line (row `xref`) or the display ID prefix, once per framework." },
         "idPrefix": { "type": "string", "pattern": "^[A-Z][A-Za-z]{0,7}\\.$", "description": "Prefix for displayed row IDs only (ISO 'A.'); row IDs and cross-walk refs are unchanged." },
@@ -192,7 +192,7 @@
         { "additionalProperties": false, "required": ["always"], "properties": { "always": { "const": true } } }
       ]
     },
-    "yesNoField": { "enum": ["cards", "insurance", "nis2Entity", "regulatedFinancial", "publicSectorSupplier", "usFederalSupplier"] },
+    "yesNoField": { "enum": ["cards", "insurance", "nis2Entity", "regulatedFinancial", "publicSectorSupplier", "usFederalSupplier", "dodSupplierFci"] },
 
     "recommend": {
       "type": "object",
