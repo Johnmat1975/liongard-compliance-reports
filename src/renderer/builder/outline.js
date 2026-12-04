@@ -47,6 +47,7 @@
     { id: 'fail', label: 'Fail', kind: 'status' },
     { id: 'part', label: 'In part', kind: 'status' },
     { id: 'none', label: 'No evidence', kind: 'status' },
+    { id: 'outside', label: 'Outside Liongard’s view', kind: 'extra' },   // 4 Dec 2026: the controls only your input completes
     { id: 'nocomment', label: 'No commentary', kind: 'extra' },
     { id: 'carried', label: 'Carried', kind: 'extra' },
   ]);
@@ -67,10 +68,36 @@
       || (x.id === 'part' && ['inpart', 'partial'].includes(c.status))
       || (x.id === 'none' && c.noEvidence))) return false;
     const b = S.model && S.model.blocks[`commentary:${c.key}`];
+    if (f.has('outside') && c.monitored !== false) return false;
     if (f.has('nocomment') && b && b.origin === 'msp') return false;
     if (f.has('carried') && !(b && b.carried && !b.carried.confirmed)) return false;
     return true;
   };
+
+  // ---------- Your input (4 Dec 2026, owner request) ----------
+  // A control Liongard has no test for (model `monitored: false`, every framework) is completed by the MSP's input: a
+  // statement (attestation) or a note (commentary). B.inputOf → null for a monitored control, else
+  //   { state: 'statement' | 'note' | 'assessor' | 'needed' }   ('assessor': a test only the assessor performs)
+  // B.inputProgress → { total, done } over the report's controls that the MSP can complete (assessor tests left out).
+  B.inputOf = (S, c) => {
+    if (!c || c.monitored !== false) return null;
+    const m = S.model;
+    const att = m && m.register && m.register.attestations[c.key];
+    const b = m && m.blocks[`commentary:${c.key}`];
+    if (att && !(c.mark && c.mark.expired)) return { state: 'statement' };
+    if (b && b.origin === 'msp' && String(b.text || '').trim()) return { state: 'note' };
+    if (c.assessorTest) return { state: 'assessor' };
+    return { state: 'needed' };
+  };
+  B.inputProgress = S => {
+    const m = S.model;
+    if (!m) return { total: 0, done: 0 };
+    const keys = [...new Set(m.locked.frameworks.flatMap(f => f.controls))];
+    const states = keys.map(k => B.inputOf(S, m.locked.controls[k])).filter(x => x && x.state !== 'assessor');
+    return { total: states.length, done: states.filter(x => x.state !== 'needed').length };
+  };
+  const INPUT_MARK = { needed: ['✎ Needs your input', 'app-bld-yi'], statement: ['✓ Statement recorded', 'app-bld-yi app-bld-yi--done'], note: ['✓ Note added', 'app-bld-yi app-bld-yi--done'], assessor: ['Assessor test', 'app-bld-badge'] };
+  B.inputMark = (S, c) => { const i = B.inputOf(S, c); if (!i) return null; const [text, cls] = INPUT_MARK[i.state]; return h('span', { class: cls, text }); };
 
   // The body band in the draft's order (for "position k of n").
   const bodyOrder = draft => draft.sections.filter(s => (B.SECTION[s.id] || {}).band === 'body').map(s => s.id);
@@ -177,14 +204,15 @@
           h('span', { class: 'app-bld-ctl-id', text: c.id }),
           h('span', { class: 'app-bld-ctl-n', text: c.name }),
           h('span', { class: 'app-bld-ctl-m' }, B.chipOf(c),
-            b && b.origin === 'msp' ? h('span', { class: 'app-bld-badge', text: b.carried && !b.carried.confirmed ? 'Carried' : 'Commentary' }) : null,
+            B.inputMark(S, c),
+            b && b.origin === 'msp' && (c.monitored !== false || (b.carried && !b.carried.confirmed)) ? h('span', { class: 'app-bld-badge', text: b.carried && !b.carried.confirmed ? 'Carried' : 'Commentary' }) : null,
             c.hidden ? h('span', { class: 'app-bld-badge', text: 'Group hidden' }) : null)), `ctl:${key}`)));
       }
       return items.length ? h('div', { class: 'app-bld-fw' }, h('h3', { class: 'app-bld-fw-t', text: fw.name }), h('ul', { class: 'app-bld-ctls' }, items)) : null;
     });
     S.visibleControls = fws.flatMap(fw => fw.groups.flatMap(g => g.rows)).filter(k => m.locked.controls[k] && B.matches(S, m.locked.controls[k]));
     return [
-      h('p', { class: 'app-hint', id: 'ctlCount', text: S.filters.size ? `Showing ${shown} of ${total} controls.` : `${total} controls.` }),
+      h('p', { class: 'app-hint', id: 'ctlCount', text: `${S.filters.size ? `Showing ${shown} of ${total} controls.` : `${total} controls.`}${S.filters.has('outside') ? (() => { const p = B.inputProgress(S); return ` ${p.total - p.done} still need your input.`; })() : ''}` }),
       shown ? blocks : h('p', { class: 'app-bld-empty', text: 'No control matches these filters.' }),
     ];
   }

@@ -118,7 +118,15 @@
       if (window.App.refreshNav) window.App.refreshNav();
       go('drafts', {}, { replace: true });
     }, { id: 'deleteDraft', cls: 'app-btn--quiet' }), 'tb:delete');
-    const headEl = pageHead('Report builder', lead(), [statusEl, warnBtn, exportBtn, issueBtn, pvToggle, deleteBtn]);
+    // Your input (4 Dec 2026): how many controls outside Liongard's view (every framework) have the MSP's statement or
+    // note. A button: it shows just those controls in the outline.
+    const yiProg = B.fk(h('button', { type: 'button', class: 'app-bld-yiprog', id: 'yiProgress', on: { click: () => {
+      S.filters = new Set(['outside']);
+      B.renderOutline(S);
+      say('Showing the controls outside Liongard’s view.');
+      B.refocus('flt:outside');
+    } } }), 'tb:yi');
+    const headEl = pageHead('Report builder', lead(), [yiProg, statusEl, warnBtn, exportBtn, issueBtn, pvToggle, deleteBtn]);
     // Must-fix language-picker: the report language, in view at the top, with Change (the Cover field stays too).
     const LP = window.LGCR_LANG;
     const langText = () => (S.draft.language ? LP.labelOf(S.draft.language, S.view.languages) : `Not set (client default: ${LP.resolvedText(S.clientLang || { language: 'en-GB', source: 'default' }, S.view.languages)})`);
@@ -132,6 +140,11 @@
     if (langChange) B.fk(langChange, 'tb:lang');
 
     function paintToolbar() {
+      const yp = B.inputProgress(S);
+      yiProg.hidden = !yp.total;
+      yiProg.classList.toggle('is-done', yp.total > 0 && yp.done === yp.total);
+      yiProg.replaceChildren(h('span', null, h('b', { text: `${yp.done} of ${yp.total}` }), h('span', { text: ' controls outside Liongard’s view have your input' })),
+        h('span', { class: 'app-bld-yiprog-m', 'aria-hidden': 'true' }, h('span', { style: `width:${yp.total ? Math.round(yp.done / yp.total * 100) : 0}%` })));
       const open = S.lint ? S.lint.unacknowledged : 0;
       warnBtn.replaceChildren(h('span', { text: open ? `Wording warnings (${open})` : 'Wording warnings' }));
       warnBtn.classList.toggle('app-bld-hasw', !!open);

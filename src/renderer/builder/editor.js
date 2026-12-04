@@ -34,7 +34,7 @@
     const el = o.options
       ? h('select', { id: o.id, disabled: S.readOnly, 'aria-describedby': hints.length ? hintId : null }, o.options.map(([v, l]) => h('option', { value: v, text: l, selected: String(o.value ?? '') === v })))
       : o.multiline
-        ? h('textarea', { id: o.id, rows: String(o.rows || 6), maxlength: String(o.max || 20000), disabled: S.readOnly, 'aria-describedby': hints.length ? hintId : null })
+        ? h('textarea', { id: o.id, rows: String(o.rows || 6), maxlength: String(o.max || 20000), disabled: S.readOnly, placeholder: o.placeholder || null, 'aria-describedby': hints.length ? hintId : null })
         : h('input', { type: 'text', id: o.id, maxlength: String(o.max || 200), disabled: S.readOnly, autocomplete: 'off', 'aria-describedby': hints.length ? hintId : null });
     if (!o.options) el.value = o.value || '';
     el._saved = el.value;
@@ -211,6 +211,40 @@
 
   // ---------- A control ----------
   // Attest where the control awaits an attestation, isn't assessed, or has no evidence (not CE+ assessor tests).
+  // ---------- Your input panel ----------
+  const WHO = { client: ['The client', 'you can record their statement for them'], msp: ['You (the IT provider)', ''], thirdParty: ['A third party (assessor or tester)', ''], third: ['A third party (assessor or tester)', ''] };
+  function inputPanel(S, c, input, att) {
+    const o = c.outside || {};
+    const [who, whoNote] = WHO[o.owner] || WHO.client;
+    const focusNote = () => { const el = document.getElementById('ctlComment'); if (el) { el.focus(); if (el.scrollIntoView) el.scrollIntoView({ block: 'center' }); } };
+    if (input.state === 'statement' || input.state === 'note') {
+      return h('section', { class: 'app-bld-yi-panel is-done', 'aria-labelledby': 'yiT' },
+        h('h3', { id: 'yiT', class: 'app-bld-box-t' }, icon('check'), h('span', { text: 'Your input is recorded' })),
+        input.state === 'statement' && att
+          ? h('p', { class: 'app-bld-yi-rec', text: `Attested by ${att.who}${att.role ? `, ${att.role}` : ''}${att.document ? ` · Document: ${att.document}` : ''} · ${att.date} · expires ${att.expires}` })
+          : h('p', { class: 'app-bld-yi-rec', text: 'Your note is beside the result in the report. Record a statement as well if the client confirms it.' }),
+        h('p', { class: 'app-hint', text: input.state === 'statement' ? 'Prints as ATTESTED: a statement, never a technical pass. It also appears in the attestation register.' : 'Prints in a block labelled as yours, beside NOT ASSESSED. It can’t change the result.' }),
+        !S.readOnly && input.state === 'note' && canAttest(c) ? h('div', { class: 'app-actions' }, B.fk(btn('Record a statement (attest)…', () => attestDialog(S, c)), 'yi:attest')) : null);
+    }
+    if (input.state === 'assessor') {
+      return h('section', { class: 'app-bld-yi-panel', 'aria-labelledby': 'yiT' },
+        h('h3', { id: 'yiT', class: 'app-bld-box-t' }, h('span', { text: 'An assessor performs this test' })),
+        h('p', { class: 'app-hint', text: 'Liongard can’t check it and it can’t be attested. You can add a note, for example what the Liongard pre-checks show.' }));
+    }
+    return h('section', { class: 'app-bld-yi-panel', 'aria-labelledby': 'yiT' },
+      h('h3', { id: 'yiT', class: 'app-bld-box-t' }, h('span', { class: 'app-bld-yi-ic', 'aria-hidden': 'true', text: '✎' }), h('span', { text: 'Liongard can’t check this. Your input completes it.' })),
+      h('p', { class: 'app-bld-yi-sub', text: 'Nothing in Liongard’s data shows this control, so the report prints it as outside Liongard’s view until you record a statement or a note. Your input prints as yours, beside Liongard’s result: a statement shows as ATTESTED, never as a pass.' }),
+      kv([
+        ['Who completes it', h('span', null, h('b', { text: who }), whoNote ? h('span', { class: 'app-muted', text: ` (${whoNote})` }) : null)],
+        ['Evidence to supply', o.evidence || null],
+        ['In the report', 'A statement prints as ATTESTED with who, role, document and expiry. A note prints beside the result, labelled as yours.'],
+      ]),
+      S.readOnly ? null : h('div', { class: 'app-actions' },
+        canAttest(c) ? B.fk(btn('Record a statement (attest)…', () => attestDialog(S, c), { kind: 'primary' }), 'yi:attest') : null,
+        B.fk(btn('Add a note instead', focusNote), 'yi:note'),
+        canAttest(c) ? h('p', { class: 'app-hint', text: 'A statement lasts up to 12 months.' }) : null));
+  }
+
   const canAttest = c => !c.assessorTest && (['awaiting', 'expired', 'na', 'attested', 'recorded'].includes(c.status) || c.noEvidence);
   // Accept risk only where Liongard shows FAIL or IN PART on a control it tests.
   const canRisk = c => ['full', 'partial'].includes(c.rating) && ['fail', 'partial', 'inpart', 'risk'].includes(c.status) && !c.noEvidence;
@@ -230,6 +264,10 @@
     const risk = m.register.risks[key];
     const linked = m.findings.filter(f => (f.controls || []).includes(key));
 
+    // Your input (4 Dec 2026, owner request): a control Liongard has no test for, in any framework, gets a panel saying
+    // who completes it and with what (the model's `outside` block, from the pack), with Attest as the main action.
+    const input = B.inputOf(S, c);
+    const yourInput = input ? inputPanel(S, c, input, att) : null;
     const evidence = lockedBox('Liongard evidence (locked)',
       h('p', { class: 'app-hint', text: 'This comes from Liongard and the framework pack. You can’t change it; your text sits beside it.' }),
       kv([
@@ -259,13 +297,27 @@
     }
     if (c.assessorTest) actions.push(h('p', { class: 'app-hint', text: 'Performed by the Certification Body: this test can’t be attested.' }));
 
+    // A note typed here completes the control: once the text field is saved (blur), the panel shows "recorded" straight
+    // away (the editor isn't redrawn after a text-field save, so focus and the text stay put).
+    if (yourInput && input.state !== 'assessor') queueMicrotask(() => {
+      const ta = document.getElementById('ctlComment');
+      if (!ta) return;
+      ta.addEventListener('blur', () => setTimeout(() => {
+        const cur = document.querySelector('.app-bld-yi-panel');
+        if (!cur || !cur.isConnected) return;
+        const now = att ? 'statement' : ta.value.trim() ? 'note' : 'needed';
+        if (now !== (cur.classList.contains('is-done') ? (att ? 'statement' : 'note') : 'needed')) cur.replaceWith(inputPanel(S, c, { state: now }, att));
+      }, 0));
+    });
     return [
       head(S, `${c.id} ${c.name}`, `${fw.name || c.packKey} · ${(fw.groups && fw.groups[c.group]) || c.group}`, B.chipOf(c)),
       c.hidden ? banner('info', 'This control’s group is hidden.', `It still prints, in Appendix D (${['fail', 'risk', 'partial', 'inpart'].includes(c.status) ? 'Open findings' : 'Excluded'}). Show the group again from the Control-by-control evidence section.`) : null,
+      yourInput,
       evidence,
       mspBox(S, `Your blocks (shown as “${mspName(S)}”)`,
         b ? carriedBanner(S, b.carried, b.id, 'This commentary') : null,
         field(S, { id: 'ctlComment', label: `Commentary from ${mspName(S)}`, value: mspText, multiline: true, hint: MD_HINT, guard: true, warn: `commentary:${key}`, fk: `cm:${key}`,
+          placeholder: input && input.state !== 'assessor' ? `Describe how the client meets this, and where the evidence is kept.${c.outside && c.outside.evidence ? ` Evidence to name: ${c.outside.evidence}` : ''}` : null,
           op: v => ({ op: 'commentary', controlKey: key, text: v.trim() ? v : null }) }),
         actions.length ? h('div', { class: 'app-actions' }, actions) : null,
         linked.length ? h('div', { class: 'app-bld-linked' }, h('h4', { text: 'Findings linked to this control' }),
