@@ -49,6 +49,8 @@ const EXTERNAL_HOSTS = new Set([
   'ico.org.uk', 'www.eiopa.europa.eu', 'www.esma.europa.eu', 'www.eba.europa.eu', 'www.enisa.europa.eu', 'www.legislation.gov.uk',
   // Added by WP5: official hosts the legacy packs cite (NIST CSF DOI, eCFR for HIPAA, gov.za for POPIA, ASD blueprint for E8)
   'doi.org', 'www.ecfr.gov', 'www.gov.za', 'blueprint.asd.gov.au', 'pcisecuritystandards.org',
+  // Added 4 Dec 2026 (SOC 2 readiness pack): the AICPA, publisher of the Trust Services Criteria.
+  'www.aicpa-cima.com',
 ]);
 const LIONGARD_INSTANCE = /^[a-z0-9-]+\.app\.liongard\.com$/;
 function externalUrl(url) {
