@@ -13,9 +13,13 @@ It reads the **Liongard REST API** directly (no MCP, no MCP credits) and ships w
 5. **Build the report:** sections on and off, executive narrative, per-control commentary, findings, recommendations, attestations, accepted risks, sign-off, with a live preview.
 6. **Issue and export:** pre-flight checks, then an immutable, numbered, hashed version. PDF (A4 or Letter), a self-contained HTML file, and remediation or gap CSVs. Drafts export with a DRAFT watermark.
 7. **History:** open issued versions read-only, **Run again** next quarter, and compare what changed.
+8. **Drift report:** what changed since the last report, from the evidence alone, with coverage kept apart from fixes.
+9. **Evidence annex:** for the assessor, every item each check evaluated (passing and failing), with the value read, an as-of date, Liongard IDs and a SHA-256 over the content.
 
-### v0.1 frameworks
-Cyber Essentials v3.3 and CE+ mode, CIS Controls v8.1 IG1, NIST CSF 2.0, ISO 27001:2022 Annex A, PCI DSS 4.0.1, HIPAA Security Rule, NIS2 Article 21, DORA, Essential Eight ML1, POPIA, cyber insurance readiness, and GDPR / UK GDPR Article 32. Each is a data-only pack in `src/main/packs/` with a version, effective date, review date and sources.
+New in 0.2.0: a Getting started guide on Home and a "What this screen does" panel on every screen; a "Your input completes this" panel in the builder for every control outside Liongard's view (who completes it, the evidence to supply, and a filter and progress count); the Profile step starts with nothing selected.
+
+### Frameworks
+Cyber Essentials v3.3 and CE+ mode, CIS Controls v8.1 IG1, NIST CSF 2.0, ISO 27001:2022 Annex A, PCI DSS 4.0.1, HIPAA Security Rule, NIS2 Article 21, DORA, Essential Eight ML1, POPIA, cyber insurance readiness, GDPR / UK GDPR Article 32, and (new in 0.2.0) CMMC Level 1 and SOC 2 readiness (Security). Each is a data-only pack in `src/main/packs/` with a version, effective date, review date and sources.
 
 ## Honesty rules (built into the code and tested)
 
@@ -45,7 +49,7 @@ These come from the product brief and the v0.1 build spec (guard-rails GR-1 to G
 | `src/main/` | Main process: `main.js` (wiring), `ipc/` (one module per channel group), `secure/` (key, encryption, logo intake), `report/` (roll-up, model, linter, renderer, PDF, CSV, issue), `packs/` (frameworks as data) |
 | `src/main/engine/` | A frozen, byte-identical copy of the Ops Portal 0.7.0 evidence engine. Never edited by hand; `scripts/vendor-sync.js` checks it |
 | `src/renderer/` | The app's screens (plain scripts, sandboxed, strict CSP) |
-| `test/` | `node:test` suites on synthetic data only (`test/fixtures-synth/`, "Northwind Demo"); `test/golden/` holds the golden reports and release guards |
+| `test/` | `node:test` suites on synthetic data only (`test/fixtures-synth/`, kept off GitHub); `test/golden/` holds the golden reports and release guards |
 | `docs/build/` | Build notes per work package, shared contracts, the release checklist |
 
 ## Status
