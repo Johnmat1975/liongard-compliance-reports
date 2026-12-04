@@ -59,7 +59,8 @@
       h('h2', { id: 'setAbout', text: 'About' }),
       h('dl', { class: 'app-kv' },
         h('dt', { text: 'Version' }), h('dd', { text: `${s.version}${s.packaged ? '' : ' (development build)'}` }),
-        h('dt', { text: 'Evidence' }), h('dd', { text: 'Read-only, from the Liongard REST API with your key. Nothing is sent anywhere else.' })));
+        h('dt', { text: 'Evidence' }), h('dd', { text: 'Read-only, from the Liongard REST API with your key. Nothing is sent anywhere else.' })),
+      h('div', { class: 'app-actions' }, btn('About this app', () => go('about'), { id: 'aboutOpen' })));
 
     // ---------- Guide (3 Dec 2026): bring the Home "Getting started" card back after hiding it ----------
     const guideStatus = h('p', { class: 'app-status', role: 'status' });

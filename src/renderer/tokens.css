@@ -45,6 +45,8 @@
   --chrome-menu-active: rgba(255,255,255,.12);
   --chrome-menu-line:   rgba(255,255,255,.14);             /* rules inside the menu */
   --chrome-focus:       #ffffff;
+  --chrome-ink:         #ffffff;                         /* headings on a navy chrome surface (About hero, 4 Dec 2026) */
+  --chrome-ink-soft:    rgba(255,255,255,.92);             /* body text on a navy chrome surface (About hero) */
   --chrome-menu-edge:   light-dark(transparent, var(--line-frame));   /* dark: 1px edge, the menu is 1.10:1 on the page */
 
   /* ---------- Semantic: actions ---------- */
