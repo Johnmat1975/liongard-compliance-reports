@@ -135,7 +135,7 @@
 /* ---------- 2026 redesign (docs/reviews/2026-10-29: M4, M5, S1, S3, S5, X2) ---------- */
 :root{
   /* Type scale (M5): every font size maps onto one of these. Lato ships 400/700/900 only. */
-  --fs-xs:11px; --fs-sm:12.5px; --fs-body:14px; --fs-lead:16px; --fs-h3:16px; --fs-h1:24px; --fs-kpi:32px;
+  --fs-mark:10px; --fs-xs:11px; --fs-sm:12.5px; --fs-body:14px; --fs-lead:16px; --fs-h3:16px; --fs-h1:24px; --fs-kpi:32px;
   --row-pad:8px;                         /* table rows: comfortable; body.compact makes them 5px (S3) */
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px;
   /* One risk scale (M4): Critical solid red, High red tint, Medium amber, Low grey. Never blue. */

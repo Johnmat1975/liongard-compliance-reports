@@ -39,9 +39,10 @@
       launcher({ id: 'lcHistory', title: 'Report history', ic: 'history', desc: 'Issued versions per client: open, run again next quarter, compare.', onClick: () => go('history') }),
       launcher({ id: 'lcBrand', title: 'Brand', ic: 'brand', desc: 'Your MSP name, logo, brand colour, disclaimer and sign-off defaults.', onClick: () => go('brand') }),
     ];
-    // Guide (3 Dec 2026): the Getting started card goes above the launcher once its progress is read (guide.js).
+    // Guide (3 Dec 2026): the Getting started card, once its progress is read (guide.js). UI review 2026-12-09 F1:
+    // it goes UNDER the launcher, so the cards are the first thing on Home at any window size.
     const gsSlot = h('div', { id: 'gsSlot' });
-    put(view, gsSlot, h('ul', { class: 'app-launcher', 'aria-label': 'Start' }, cards.map(c => c.el)));
+    put(view, h('ul', { class: 'app-launcher', 'aria-label': 'Start' }, cards.map(c => c.el)), gsSlot);
     if (window.LGCR_GUIDE) window.LGCR_GUIDE.card(nav).then(el => { if (el && nav.alive()) gsSlot.replaceChildren(el); }).catch(() => {});
     put(view, h('p', { class: 'app-foot-note', text: 'Statuses come only from Liongard evidence. Your commentary sits beside a result and never changes it.' }));
 

@@ -16,18 +16,20 @@
 </head>
 <body>
 <a class="app-skip" href="#main">Skip to content</a>
-<!-- Top bar (navy, both themes): Home (the logo), a dev-only synthetic-data flag and the theme switch. The client
-     switcher, Settings and the rest of the navigation live in the left nav (UI review 2026-12-01 §2.7).
-     With no key only the logo shows (body.is-firstrun): every screen but Connect is locked (AC-01). -->
+<!-- Top bar (navy, both themes): Home (the app name), a dev-only synthetic-data flag, the "Powered by Liongard's
+     Data Lake" text mark (as in the Ops Portal: no Liongard logo image) and the theme switch. The client switcher,
+     Settings and the rest of the navigation live in the left nav (UI review 2026-12-01 §2.7).
+     With no key only the app name shows (body.is-firstrun): every screen but Connect is locked (AC-01). -->
 <header class="app-bar">
   <button type="button" class="app-bar-menu" id="navMenuBtn" aria-controls="appNav" aria-expanded="false">
     <span>Menu</span>
   </button>
   <button type="button" class="app-brand" id="homeBtn" aria-label="Home: Liongard Compliance Reports">
-    <img src="logo.png" alt="" width="122" height="28"><span class="app-brand-t">Compliance Reports</span>
+    <span class="app-brand-t">Compliance Reports</span>
   </button>
   <span class="app-bar-sp"></span>
   <span class="app-flag" id="synthFlag" hidden>Synthetic data · development</span>
+  <div class="powered" role="img" aria-label="Powered by Liongard’s Data Lake"><small>Powered by</small><span>Liongard’s <em>Data Lake</em></span></div>
   <span id="themeSlot"></span>
 </header>
 <!-- The left nav sits between the header and main in the DOM (tab order: skip link, bar, nav, content); the shell

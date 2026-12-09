@@ -18,7 +18,7 @@ a{color:var(--link)}
 /* Focus: a 2px ring in the action colour (≥3:1 on page, card and sunken surfaces in both themes; test/renderer-contrast). */
 :focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px}
 /* WCAG 2.4.11: focused items never hide under the sticky bar. */
-html{scroll-padding-top:calc(var(--bar-h) + 12px)}
+html{scroll-padding-top:calc(var(--bar-h) + 12px);scrollbar-gutter:stable}   /* review 2026-12-09 F6: no shift when a screen scrolls */
 
 /* ---------- Skip link ---------- */
 .app-skip{position:absolute;left:12px;top:-60px;z-index:100;padding:8px 14px;border-radius:var(--radius-control);background:var(--surface-card);color:var(--link);font-weight:700;box-shadow:var(--shadow-pop)}
@@ -34,8 +34,13 @@ html{scroll-padding-top:calc(var(--bar-h) + 12px)}
 .app-brand:hover{background:rgba(255,255,255,.08)}
 .app-brand:focus-visible{outline:var(--focus-w) solid #fff;outline-offset:2px}
 .app-brand:disabled{cursor:default;background:none}
-.app-brand img{height:28px;width:auto;display:block}
-.app-brand-t{font:700 15px/1 var(--f-app);color:#fff;padding-left:10px;border-left:1px solid rgba(255,255,255,.25);white-space:nowrap}
+.app-brand-t{font:700 15px/1 var(--f-app);color:#fff;white-space:nowrap}
+/* "Powered by Liongard's Data Lake": the text mark that replaces the Liongard logo image (same mark as the Ops Portal),
+   right-aligned after a 1px divider. */
+.app-bar .powered{flex:none;display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;padding-left:14px;border-left:1px solid rgba(255,255,255,.2);white-space:nowrap}
+.app-bar .powered small{font:700 var(--fs-mark)/1.2 var(--f-app);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.app-bar .powered span{font:700 13px/1.2 var(--f-app);color:#fff}
+.app-bar .powered em{font-style:normal;color:var(--brand-gold)}
 /* The picked client: a button that opens the client picker (one place to change client). */
 .app-pill{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;max-width:min(420px,40vw);padding:4px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.3);color:#fff}
 .app-pill:hover{background:rgba(255,255,255,.08)}
@@ -47,7 +52,7 @@ html{scroll-padding-top:calc(var(--bar-h) + 12px)}
 .app-bar-btn{all:unset;cursor:pointer;min-height:32px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);font:700 13px/1.6 var(--f-app);color:#fff}
 .app-bar-btn:hover{background:rgba(255,255,255,.08)}
 .app-bar-btn:focus-visible{outline:var(--focus-w) solid #fff;outline-offset:2px}
-/* First run: just the logo (nothing to navigate to yet). */
+/* First run: just the app name (nothing to navigate to yet). */
 body.is-firstrun .app-brand{pointer-events:none}
 
 /* Light / Match system / Dark (in the bar and in Settings). 28×28 targets (≥24, WCAG 2.5.8). */
@@ -62,7 +67,7 @@ body.is-firstrun .app-brand{pointer-events:none}
 .app-bar .app-theme-b:hover{color:#fff}
 .app-bar .app-theme-b:focus-visible{outline-color:#fff}
 .app-bar .app-theme-b[aria-pressed="true"]{background:rgba(255,255,255,.2);color:#fff}
-@media (max-width:760px){.app-brand-t,.app-pill-m,.app-flag{display:none}}
+@media (max-width:760px){.app-pill-m,.app-flag,.app-bar .powered small{display:none}.app-bar .powered span{font-size:11.5px}.app-bar .powered{padding-left:8px}}
 
 /* ---------- Icons ---------- */
 .app-ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

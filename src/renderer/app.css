@@ -566,7 +566,11 @@ body.is-builder .app-banners{max-width:none}
 .app-drift-progress{width:100%}
 
 /* ---------- Getting started card and screen help (guide.js, 3 Dec 2026) ---------- */
-.app-gs{border-color:var(--action);border-width:1px 1px 1px 4px}
+.app-gs{border-color:var(--line-frame);border-left:4px solid var(--action);margin-top:20px}
+.app-gs:not(.is-open) .app-gs-step:not(.is-next),.app-gs:not(.is-open) .app-gs-later{display:none}
+.app-gs:not(.is-open) .app-gs-step.is-next{border-top:0}
+.app-gs-foot{margin-top:10px}
+.app-gs-after{font-size:13px;color:var(--text-muted);white-space:nowrap}
 .app-gs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .app-gs-head h2{font:700 var(--fs-lead)/1.3 var(--f-app);margin:0 0 4px}
 .app-gs-bar{height:6px;border-radius:3px;background:var(--surface-sunken);border:1px solid var(--line-soft);margin:10px 0 14px;overflow:hidden}
@@ -615,7 +619,7 @@ body.is-builder .app-banners{max-width:none}
 
 /* ---------- About the app (4 Dec 2026; about.js, mockup .qa/mockups/about.html) ----------
    The hero is navy in both themes (like the top bar), so its text is white; gold is only its top edge. */
-.app-ab-hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:28px;border-radius:var(--radius-card);background:var(--chrome-bar);color:var(--chrome-ink);margin:0 0 16px;border-top:4px solid var(--accent)}
+.app-ab-hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:28px;border-radius:var(--radius-card);background:var(--chrome-bar);color:var(--chrome-ink);margin:0 0 16px;border:1px solid var(--chrome-menu-edge);border-top:4px solid var(--accent)}
 .app-ab-hero img{width:96px;height:96px;border-radius:22px;flex:none;box-shadow:var(--shadow-pop)}
 .app-ab-hero-b{flex:1 1 380px;min-width:0}
 .app-ab-eyebrow{font:700 12px/1 var(--f-app);letter-spacing:.1em;text-transform:uppercase;color:var(--chrome-menu-ink);margin:0 0 8px}
@@ -630,8 +634,9 @@ body.is-builder .app-banners{max-width:none}
 .app-ab-tile{padding:14px 16px;border:1px solid var(--line-soft);border-radius:8px;background:var(--surface-sunken)}
 .app-ab-tile h3{font:700 15px/1.3 var(--f-app);margin:0 0 4px}
 .app-ab-tile p{margin:0;font-size:13.5px;color:var(--text-muted)}
+.app-ab-ic svg{width:17px;height:17px}
 .app-ab-ic{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--action-tint);color:var(--action);font-weight:700;margin:0 0 8px}
-.app-ab-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:abs}
+.app-ab-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;counter-reset:abs}
 .app-ab-steps li{counter-increment:abs;position:relative;padding:38px 12px 12px;border:1px solid var(--line-soft);border-radius:8px;background:var(--surface-card);font-size:13.5px;color:var(--text-muted)}
 .app-ab-steps li::before{content:counter(abs);position:absolute;top:10px;left:12px;width:22px;height:22px;border-radius:50%;background:var(--action-fill);color:var(--on-action-fill);font:700 12px/22px var(--f-app);text-align:center}
 .app-ab-steps b{display:block;color:var(--text);font-size:14.5px;margin:0 0 2px}

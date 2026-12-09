@@ -17,6 +17,7 @@
   const App = () => window.App;
   const HIDE_KEY = 'lgcr.guide.hidden';
   const OPEN_KEY = 'lgcr.help.open';
+  const ALL_KEY = 'lgcr.guide.all';
   // localStorage where the page has it; an in-memory copy for this session where it doesn't (a convenience only).
   const mem = new Map();
   const store = {
@@ -141,6 +142,8 @@
     const done = list.filter(x => p[x.key]).length;
     const next = list.find(x => !p[x.key]);
     const all = done === list.length;
+    const clientStep = list.findIndex(x => x.key === 'client') + 1;
+    const afterClient = h('span', { class: 'app-gs-after', text: `After step ${clientStep}` });
     const bar = h('div', { class: 'app-gs-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(list.length), 'aria-valuenow': String(done), 'aria-label': 'Getting started progress' },
       h('span', { style: `width:${Math.round(done / list.length * 100)}%` }));
     const items = list.map((x, i) => {
@@ -153,16 +156,18 @@
           h('span', { class: 'app-gs-sr', text: isDone ? ' (done)' : isNext ? ' (next step)' : '' }),
           h('span', { class: 'app-gs-why', text: x.why })),
         isDone && x.key !== 'issued' && x.key !== 'brand' ? null
-          : btn(isDone ? 'Open' : x.label, x.run, { kind: isNext ? 'primary' : 'secondary', disabled: blocked && !isNext ? true : undefined, cls: 'app-gs-go' }));
+          // UI review 2026-12-09 F2: a step that can't run yet says when it can, instead of a greyed-out button.
+          : blocked && !isNext ? h('span', { class: 'app-gs-after', text: `After step ${clientStep}` })
+          : btn(isDone ? 'Open' : x.label, x.run, { kind: isNext ? 'primary' : 'secondary', cls: 'app-gs-go' }));
     });
     const later = h('div', { class: 'app-gs-later' },
       h('h3', { text: 'When you have a report' }),
       h('ul', null,
         h('li', null, h('strong', { text: 'Drift report: ' }), h('span', { text: 'after a fresh evidence pull, see what changed since the last report. ' }),
-          btn('Open drift report', () => App().go('drift'), { kind: 'secondary', cls: 'app-gs-small', disabled: p.client ? undefined : true })),
+          p.client ? btn('Open drift report', () => App().go('drift'), { kind: 'secondary', cls: 'app-gs-small' }) : afterClient.cloneNode(true)),
         h('li', null, h('strong', { text: 'Evidence annex: ' }), h('span', { text: 'for an assessor, every item each check looked at, passing and failing. Export it from a report’s Issue and export screen.' })),
         h('li', null, h('strong', { text: 'Run again: ' }), h('span', { text: 'next quarter, open Report history and run the same report on fresh evidence. ' }),
-          btn('Report history', () => App().go('history'), { kind: 'secondary', cls: 'app-gs-small', disabled: p.client ? undefined : true }))));
+          p.client ? btn('Report history', () => App().go('history'), { kind: 'secondary', cls: 'app-gs-small' }) : afterClient.cloneNode(true))));
     const hideBtn = btn('Hide this guide', () => {
       setHidden(true);
       el.remove();
@@ -170,6 +175,20 @@
       const t = document.querySelector('#lcNew');
       if (t) t.focus();
     }, { kind: 'secondary', cls: 'app-gs-small', id: 'gsHide' });
+    // UI review 2026-12-09 F1: Home is a launcher first. The guide sits under the cards and shows only the next step;
+    // "Show all steps" unfolds the rest (the choice is remembered). With every step done it shows the "later" notes.
+    const openNow = () => all || store.get(ALL_KEY) === '1';
+    const toggle = btn('', () => {
+      const open = !el.classList.contains('is-open');
+      store.set(ALL_KEY, open ? '1' : null);
+      paintOpen(open);
+    }, { kind: 'secondary', cls: 'app-gs-small app-gs-toggle', id: 'gsAll' });
+    toggle.setAttribute('aria-controls', 'gsSteps');
+    const paintOpen = open => {
+      el.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Show only the next step' : `Show all ${list.length} steps`;
+    };
     const el = h('section', { class: 'app-card app-gs', id: 'gettingStarted', 'aria-labelledby': 'gsTitle' },
       h('div', { class: 'app-gs-head' },
         h('div', null,
@@ -177,8 +196,10 @@
           h('p', { class: 'app-hint', id: 'gsCount', text: all ? 'Every step is done. The guide stays here until you hide it.' : `${done} of ${list.length} steps done. Each step ticks itself off when it’s done in the app.` })),
         hideBtn),
       bar,
-      h('ol', { class: 'app-gs-steps' }, items),
-      later);
+      h('ol', { class: 'app-gs-steps', id: 'gsSteps' }, items),
+      later,
+      all ? null : h('div', { class: 'app-gs-foot' }, toggle));
+    paintOpen(openNow());
     return el;
   }
 

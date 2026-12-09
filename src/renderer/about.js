@@ -6,7 +6,7 @@
 'use strict';
 
 (function () {
-  const { h, btn, put, announce, errorText, go } = window.App;
+  const { h, btn, put, announce, errorText, go, icon } = window.App;
 
   // Frameworks by where they apply. A pack not listed here goes under International, so a new pack still shows.
   const REGIONS = [
@@ -21,7 +21,7 @@
     popia: 'POPIA', iso: 'ISO/IEC 27001:2022', pci: 'PCI DSS v4.0.1', 'cis-ig1': 'CIS Controls v8.1 IG1', ins: 'Cyber insurance readiness',
   };
 
-  const tile = (ic, title, text) => h('div', { class: 'app-ab-tile' }, h('span', { class: 'app-ab-ic', 'aria-hidden': 'true', text: ic }), h('h3', { text: title }), h('p', { text: text }));
+  const tile = (ic, title, text) => h('div', { class: 'app-ab-tile' }, h('span', { class: 'app-ab-ic', 'aria-hidden': 'true' }, icon(ic)), h('h3', { text: title }), h('p', { text: text }));
   const section = (id, title, sub, ...kids) => h('section', { class: 'app-card', 'aria-labelledby': id },
     h('h2', { id, class: 'app-ab-h2', text: title }), sub ? h('p', { class: 'app-ab-sub', text: sub }) : null, kids);
 
@@ -67,9 +67,9 @@
 
       section('abWho', 'Who it’s for', 'One report, three audiences.',
         h('div', { class: 'app-ab-grid' },
-          tile('⚙', 'Your engineers', 'See exactly which settings fail, on which systems, with the evidence behind each finding.'),
-          tile('◎', 'Account managers and vCISOs', 'Turn a compliance conversation into a scoped, billable remediation plan.'),
-          tile('✦', 'Your client', 'Gets a clear, honest picture of their readiness, and the list of what they need to provide.'))),
+          tile('settings', 'Your engineers', 'See exactly which settings fail, on which systems, with the evidence behind each finding.'),
+          tile('user', 'Account managers and vCISOs', 'Turn a compliance conversation into a scoped, billable remediation plan.'),
+          tile('client', 'Your client', 'Gets a clear, honest picture of their readiness, and the list of what they need to provide.'))),
 
       section('abHow', 'How it works', 'Six steps from client to issued report. The Getting started guide on Home ticks them off as you go.',
         h('ol', { class: 'app-ab-steps' },
@@ -83,11 +83,11 @@
 
       section('abGet', 'What you get', null,
         h('div', { class: 'app-ab-grid' },
-          tile('▤', 'A branded report', 'PDF or HTML per framework, in your colours and logo, in 9 languages.'),
-          tile('⌕', 'Technical appendix', 'Every finding with the systems and settings behind it, for your engineers.'),
-          tile('#', 'Evidence annex', 'Each item checked, the value read, its date and a SHA-256 fingerprint, plus a CSV.'),
-          tile('✎', '“Your input” list', 'The controls Liongard can’t see, who completes each one, and what evidence to supply.'),
-          tile('↻', 'Drift report', 'What changed since the last report: the basis for a regular compliance review.'))),
+          tile('file', 'A branded report', 'PDF or HTML per framework, in your colours and logo, in 9 languages.'),
+          tile('search', 'Technical appendix', 'Every finding with the systems and settings behind it, for your engineers.'),
+          tile('hash', 'Evidence annex', 'Each item checked, the value read, its date and a SHA-256 fingerprint, plus a CSV.'),
+          tile('draft', '“Your input” list', 'The controls Liongard can’t see, who completes each one, and what evidence to supply.'),
+          tile('drift', 'Drift report', 'What changed since the last report: the basis for a regular compliance review.'))),
 
       section('abFw', 'Frameworks covered', `${v.packs.length} frameworks. The Profile step recommends the ones that fit each client.`, frameworks(v.packs)),
 
@@ -110,7 +110,7 @@
       h('p', { class: 'app-ab-legal', text: '© 2026 Liongard. Framework names belong to their owners; SOC 2 criterion names are paraphrased, not the AICPA’s licensed text. Lato and IBM Plex Mono fonts: SIL Open Font License 1.1.' }));
   }
 
-  window.App.register('about', { title: 'About', needs: 'none', render });
+  window.App.register('about', { title: 'About', needs: 'none', nav: 'settings', render });   // nav: Settings stays lit (review 2026-12-09 F7)
 
   // The app menu's About item (macOS app menu, Help menu on Windows) opens this screen.
   if (window.lgcr && window.lgcr.app && window.lgcr.app.onShow) window.lgcr.app.onShow(p => { if (p && p.screen === 'about') go('about'); });

@@ -70,6 +70,11 @@
     home: ['M3 11l9-8 9 8', 'M5 10v10h14V10', 'M10 20v-6h4v6'],
     menu: ['M4 6h16', 'M4 12h16', 'M4 18h16'],
     chevDown: ['M6 9l6 6 6-6'],
+    // About tiles (UI review 2026-12-09 F4: SVG icons, not Unicode glyphs)
+    user: ['M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2', 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'],
+    file: ['M14 3H6v18h12V7z', 'M14 3v4h4', 'M9 13h6', 'M9 17h6'],
+    search: ['M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z', 'M21 21l-5-5'],
+    hash: ['M4 9h16', 'M4 15h16', 'M10 3L8 21', 'M16 3l-2 18'],
   };
   function icon(name, cls) {
     const NS = 'http://www.w3.org/2000/svg';
