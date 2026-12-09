@@ -4,6 +4,7 @@
 const { app, BrowserWindow, ipcMain, safeStorage, shell, session, Menu } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
+const { createSettings } = require('./settings-store');
 const { createStore } = require('./store');
 const { LiongardApi } = require('./engine/api');
 const IPC = require('./ipc/handle');
@@ -23,21 +24,36 @@ app.enableSandbox();   // every renderer, including later print windows, runs sa
 const RENDERER = path.join(__dirname, '../renderer');
 let win = null;
 
+// A safeStorage stand-in for dev QA runs only (synthetic data): AES-256-GCM under a key derived from the QA folder's
+// path, so runs that share a throwaway folder can read each other's files. Never used for real data.
+function qaVault(dir) {
+  const c = require('crypto'), k = c.createHash('sha256').update(`lgcr-qa-vault:${dir}`).digest();
+  return {
+    isEncryptionAvailable: () => true,
+    encryptString: t => { const iv = c.randomBytes(12), x = c.createCipheriv('aes-256-gcm', k, iv); const b = Buffer.concat([x.update(String(t), 'utf8'), x.final()]); return Buffer.concat([iv, x.getAuthTag(), b]); },
+    decryptString: b => { const d = c.createDecipheriv('aes-256-gcm', k, b.subarray(0, 12)); d.setAuthTag(b.subarray(12, 28)); return Buffer.concat([d.update(b.subarray(28)), d.final()]).toString('utf8'); },
+  };
+}
+
 // The shared context every IPC module gets. Settings live in settings.json via the atomic .bak store.
 function buildCtx() {
   const dir = app.getPath('userData');
   fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
   const store = createStore(dir);
-  let settings = { instance: '', env: null };
-  try { settings = { ...settings, ...store.read('settings.json') }; } catch (err) { store.warnings.push(err.message); }
+  // Dev-only QA runs (synthetic data in a throwaway LGCR_USERDATA folder) use an in-memory vault, so screenshots never
+  // touch the Keychain (each Electron update otherwise re-asks for the login password). qa() is undefined when packaged.
+  const vault = qa('LGCR_SYNTH') && qa('LGCR_USERDATA') ? qaVault(dir) : safeStorage;
+  const SET = createSettings(store);   // the client's name is sealed, not in plain settings.json (review 2026-12-09 F5)
   const hooks = new Map();
   const ctx = {
     app, store, qa,
     now: () => new Date(),                                   // the one clock main hands out (tests inject their own)
     userFile: n => store.file(n),
-    settings: () => ({ ...settings }),
-    saveSettings: patch => { settings = { ...settings, ...patch }; store.write('settings.json', settings); return ctx.settings(); },
-    creds: createCreds({ safeStorage, store }),
+    settings: SET.settings,
+    saveSettings: SET.saveSettings,
+    sealPin: SET.sealPin,
+    creds: createCreds({ safeStorage: vault, store }),
+    safeStorage: vault,
     jobs: createJobs(),
     on: (ev, fn) => { hooks.set(ev, [...(hooks.get(ev) || []), fn]); },
     emit: async (ev, arg) => { for (const fn of hooks.get(ev) || []) await fn(arg); },
