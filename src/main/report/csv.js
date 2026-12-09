@@ -27,10 +27,20 @@ const tOf = m => I18N.translator((m.meta && m.meta.language) || 'en-GB');
 const BOM = '﻿';
 const EOL = '\r\n';
 
+// CSV/formula injection guard, shared by every CSV the app writes (report, technical appendix, evidence annex, drift).
+// A cell is prefixed with ' when, after any leading whitespace (spaces, NBSP, tabs, new lines: some spreadsheets strip
+// them on import), it starts like a formula (= + - @). Plain numbers such as -5 or +3% are left alone.
+// Security review 2026-12-09 F3: the annex and drift CSVs tested the raw string, so "  =HYPERLINK(…)" got through.
+const formulaSafe = v => {
+  const s = v == null ? '' : String(v);
+  const lead = s.replace(/^[\s\u00a0\u2000-\u200b\u3000\ufeff]+/, '');
+  if (/^[\t\r]/.test(s) || (/^[=+\-@]/.test(lead) && !/^[-+]?\d[\d,]*(\.\d+)?%?$/.test(lead.trim()))) return `'${s}`;
+  return s;
+};
+
 // Lifted from the Ops Portal; whitespace runs (including new lines) fold to one space so a cell is one line.
 const csvCell = v => {
-  let s = String(v ?? '').replace(/\s+/g, ' ').trim();
-  if (/^[=+\-@\t\r]/.test(s) && !/^[-+]?\d[\d,]*(\.\d+)?%?$/.test(s)) s = `'${s}`;
+  const s = formulaSafe(String(v ?? '').replace(/\s+/g, ' ').trim());
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 const row = cells => cells.map(csvCell).join(',');
@@ -180,4 +190,4 @@ function countOnly(model) {
 
 const LISTS = { remediation: remediationCsv, gaps: gapCsv };
 
-module.exports = { clientColumns, requirementOf, countOnly, csvCell, remediationCsv, gapCsv, LISTS, REMEDIATION_HEAD, GAP_HEAD, REMEDIATION_COLS, GAP_COLS, BOM, PRIORITY, priorityOf, freshnessOf, splitWord };
+module.exports = { clientColumns, requirementOf, countOnly, csvCell, formulaSafe, remediationCsv, gapCsv, LISTS, REMEDIATION_HEAD, GAP_HEAD, REMEDIATION_COLS, GAP_COLS, BOM, PRIORITY, priorityOf, freshnessOf, splitWord };

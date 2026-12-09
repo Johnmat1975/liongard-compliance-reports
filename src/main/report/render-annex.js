@@ -14,6 +14,7 @@ const RH = require('./render-html');
 const ANNEX = require('./annex');
 const { chip } = require('./glyphs');
 const { html, raw, esc } = require('./html');
+const { formulaSafe } = require('./csv');
 
 const PDF_ROW_CAP = 1500;   // per check in the PDF and HTML; the CSV carries every row
 const RESULT = { pass: 'PASS', fail: 'FAIL', nodata: 'NO EVIDENCE' };
@@ -175,7 +176,7 @@ function annexFooter(doc) {
 }
 
 // CSV: one row per item per check, every row kept (no PDF cap). Formula-looking cells are prefixed with ' (as csv.js).
-const cell = v => { let s = v == null ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+const cell = v => { const s = formulaSafe(v); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 function annexCsv(docs) {
   const first = docs[0];
   const x = ctxOf(first || { language: 'en-GB' });

@@ -13,6 +13,7 @@
 const I18N = require('./i18n');
 const RH = require('./render-html');
 const { html, raw, esc } = require('./html');
+const { formulaSafe } = require('./csv');
 
 const ITEM_CAP = 25;
 const WORD = { pass: 'PASS', partial: 'IN PART', fail: 'FAIL', none: 'NO EVIDENCE', na: 'NOT ASSESSED' };
@@ -150,7 +151,7 @@ function driftFooter(view) {
 }
 
 // CSV: one row per change. Formula-looking cells are prefixed with ' (CSV injection), as in csv.js.
-const cell = v => { let s = v == null ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+const cell = v => { const s = formulaSafe(v); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 function driftCsv(view) {
   const x = ctxOf(view);
   const t = x.t;
