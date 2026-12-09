@@ -42,7 +42,7 @@ function summary(ctx) {
   const by = new Map();
   for (const rel of ctx.store.walk(CLIENTS)) {
     const [, instance, envId, ...rest] = rel.split('/');
-    if (!instance || !envId || !rest.length) continue;
+    if (!instance || !envId || !rest.length || instance === '_app') continue;   // _app: the sealed picked-client name, not a client
     const k = `${instance}/${envId}`;
     if (!by.has(k)) {
       by.set(k, { instance, envId: Number(envId), current: pinned.instance === instance && !!pinned.env && String(pinned.env.ID) === envId,
@@ -118,6 +118,7 @@ function setup(ctx) {
   const safeStorage = ctx.safeStorage || require('electron').safeStorage;
   ctx.crypto = createCrypto({ safeStorage, store: ctx.store, available: ctx.creds && ctx.creds.available });
   ctx.store.useCipher(ctx.crypto);
+  if (ctx.sealPin) { try { ctx.sealPin(); } catch {} }
   ctx.purgeReports = opts => runPurge(ctx, opts);
   ctx.retentionMonths = () => retentionOf(ctx);
   if (ctx.on) {
