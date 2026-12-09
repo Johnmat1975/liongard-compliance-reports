@@ -11,7 +11,7 @@ How to set up, test, run and package the app from source. What the app is and th
 | macOS | 14 or later | Builds the Mac `.dmg`; can also build the Windows installer |
 | Python 3 + PyMuPDF | 3.9, PyMuPDF 1.26 | Only for the PDF checks (`npm run qa:pdf`, `npm run qa:e2e`). This Mac has no poppler or LibreOffice |
 
-Everything else comes from `npm`: Electron 44.4.5 and electron-builder 26.16.1, pinned in `package.json`, plus jsdom and axe-core for tests. The app has **no runtime dependencies**.
+Everything else comes from `npm`: Electron 44.12.2 and electron-builder 26.16.1, pinned in `package.json`, plus jsdom and axe-core for tests. The app has **no runtime dependencies**.
 
 ## 1. Install
 

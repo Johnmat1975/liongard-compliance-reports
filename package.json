@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "axe-core": "^4.14.1",
-    "electron": "44.4.5",
+    "electron": "44.12.2",
     "electron-builder": "26.16.1",
     "jsdom": "^29.1.1"
   },
